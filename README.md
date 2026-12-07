@@ -1,16 +1,15 @@
-# Embedded Linux Labs — Bootlin 课程实验实录（QEMU ARM vexpress-a9）
+# Embedded Linux Labs — QEMU ARM vexpress-a9 全链路实验教程
 
 在 WSL2 / Ubuntu 22.04 上用 QEMU 模拟 ARM Versatile Express（Cortex-A9）板卡，
-从零走完 Bootlin《Embedded Linux system development》课程的完整链路：
+从零构建一条完整的嵌入式 Linux 系统链路：
 **自建交叉工具链 → U-Boot → 内核 → BusyBox/NFS 根文件系统 → SD 卡块文件系统 →
 第三方库 → Buildroot → 应用开发与远程调试**。
 
-每个实验都保留了三样东西：可复现的脚本、完整的执行日志、以及结论性总结。
+每个实验都保留三样东西：可复现的脚本、完整的执行日志、以及结论性总结。
+目标不是"跑通一次"，而是把每一层的构建细节、失败现象与修复路径都留成证据。
 
-- 课程材料：Bootlin, *Embedded Linux system development*（CC BY-SA 3.0），
-  见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。材料本体不入库，只引用链接。
-- 许可：脚本与文档 MIT；`logs/` 作为课程材料的衍生作品以 CC BY-SA 3.0 共享。
-  见 [LICENSE](LICENSE)。
+- 许可：脚本与文档 MIT；`logs/` 的许可范围见 [LICENSE](LICENSE)。
+- 仓库只分发自建的脚本、日志与文档，不随附任何第三方教材或手册本体。
 
 ---
 
@@ -19,8 +18,8 @@
 ```
 .
 ├── README.md                 本文件：总览、环境、复现步骤、实验索引
-├── LICENSE                   MIT（脚本/文档）+ CC BY-SA 3.0（logs 衍生内容）
-├── THIRD-PARTY-NOTICES.md    课程材料署名、组件版本与许可
+├── LICENSE                   许可条款
+├── THIRD-PARTY-NOTICES.md    第三方组件版本与许可
 ├── .gitignore                排除 build/downloads/x-tools/nfsroot/镜像等大目录
 ├── docs/
 │   ├── lab-index.md          每个实验的日志文件索引与关键证据
@@ -47,12 +46,10 @@
 
 设计原则：**脚本、日志、文档三者分离**。`scripts/` 只放可复现动作，
 `logs/` 只放原始执行证据（不做事后修饰），`docs/` 只放解读与索引。
-构建产物（`build/`、`downloads/`、`x-tools/`、`nfsroot/`、`images/*.img` 等）
-全部由 `.gitignore` 排除，仓库只保存文本与脚本。
 
 ---
 
-## 环境要求
+## 运行环境
 
 | 项 | 版本 / 说明 |
 |---|---|
@@ -77,20 +74,18 @@ export TOOLCHAIN="$HOME/x-tools/arm-training-linux-musleabihf"
 
 ## 实验总览
 
-仓库编号 ↔ Bootlin 手册实验 ↔ 讲义章节的对应关系：
+| 仓库目录 | 主题 | 脚本 |
+|---|---|---|
+| `01-toolchain` | 用 Crosstool-NG 建 musl 交叉工具链，`qemu-arm` 运行级验证 | `scripts/lab01-toolchain/hello.c` |
+| `02-uboot` | U-Boot v2023.01 构建、FAT 环境持久化、TAP/TFTP 通信、SD 镜像分区 | `scripts/qemu-net/*` |
+| `03-kernel` | 内核源码获取（linux-6.1.y → 6.1.193）、`vexpress_defconfig`、交叉编译、TFTP + `bootz` | `scripts/lab05-kernel/build-kernel.sh`、`scripts/lab06-08-boot/lab5_boot.py` |
+| `04-busybox-nfs` | BusyBox 1.38.0 静态/动态构建、最小 rootfs、NFSv3 根启动、init/inittab、httpd | `scripts/lab06-08-boot/lab6_boot.py` |
+| `05-devices-blockfs` | `/dev` 与 `/sys` 探索、设备树属性定位；SquashFS 只读根 + ext4 数据区 + tmpfs，纯离线 SD 启动 | `scripts/lab06-08-boot/lab7*_boot.py`、`lab8*_boot.py` |
+| `06-libs` | zlib 1.3.1 交叉编译（Autotools）、staging/target 分离、静态与动态链接、musl `ld.so` 机制与负向测试 | 日志内 `l9-*.sh.txt` 存档 |
+| `07-buildroot` | Buildroot 2023.02.11 外部 musl 工具链、vexpress 内核 + DTB、alsa/mpd、依赖图 | `logs/07-buildroot/patches/` |
+| `08-app-debug` | ncurses 应用交叉编译、gdbserver + 主机 gdb 远程调试（断点/单步/变量/栈回溯） | `scripts/lab11-app/*`、`scripts/lab12-gdb/*` |
 
-| 仓库目录 | 主题 | 手册实验 | 讲义章节 | 脚本 |
-|---|---|---|---|---|
-| `01-toolchain` | 用 Crosstool-NG 建 musl 交叉工具链，`qemu-arm` 运行级验证 | 实验 2 | 第 7 章 | `scripts/lab01-toolchain/hello.c` |
-| `02-uboot` | U-Boot v2023.01 构建、FAT 环境持久化、TAP/TFTP 通信、SD 镜像分区 | 实验 3 | 第 8、10、11 章 | `scripts/qemu-net/*` |
-| `03-kernel` | 内核源码获取（linux-6.1.y → 6.1.193）、`vexpress_defconfig`、交叉编译、TFTP + `bootz` | 实验 4、5 | 第 12 章 | `scripts/lab05-kernel/build-kernel.sh`、`scripts/lab06-08-boot/lab5_boot.py` |
-| `04-busybox-nfs` | BusyBox 1.38.0 静态/动态构建、最小 rootfs、NFSv3 根启动、init/inittab、httpd | 实验 6 | 第 13、14 章 | `scripts/lab06-08-boot/lab6_boot.py` |
-| `05-devices-blockfs` | `/dev` 与 `/sys` 探索、设备树属性定位；SquashFS 只读根 + ext4 数据区 + tmpfs，纯离线 SD 启动 | 实验 7、8 | 第 15、17、19 章 | `scripts/lab06-08-boot/lab7*_boot.py`、`lab8*_boot.py` |
-| `06-libs` | zlib 1.3.1 交叉编译（Autotools）、staging/target 分离、静态与动态链接、musl `ld.so` 机制与负向测试 | 实验 9 | 第 21 章 | 日志内 `l9-*.sh.txt` 存档 |
-| `07-buildroot` | Buildroot 2023.02.11 外部 musl 工具链、vexpress 内核 + DTB、alsa/mpd、依赖图 | 实验 10 | 第 22 章 | `logs/07-buildroot/patches/` |
-| `08-app-debug` | ncurses 应用交叉编译、gdbserver + 主机 gdb 远程调试（断点/单步/变量/栈回溯） | 实验 11、12 | 第 25、26、27 章 | `scripts/lab11-app/*`、`scripts/lab12-gdb/*` |
-
-递进逻辑与课程一致：先"手工把每一层做一遍"暴露细节与坑，
+递进逻辑：先"手工把每一层做一遍"暴露细节与坑，
 再用 Buildroot 一次性自动化，最后落到应用开发与调试。
 逐实验的日志文件清单与关键证据见 [docs/lab-index.md](docs/lab-index.md)。
 
@@ -110,7 +105,7 @@ sudo apt install -y build-essential bc flex bison libncurses-dev libssl-dev \
                     gdb-multiarch python3
 ```
 
-**2. 交叉工具链（实验 1–2，日志 `logs/01-toolchain/`）**
+**2. 交叉工具链（日志 `logs/01-toolchain/`）**
 
 ```bash
 git clone https://github.com/crosstool-ng/crosstool-ng
@@ -132,7 +127,7 @@ qemu-arm -L "$TOOLCHAIN/arm-training-linux-musleabihf/sysroot" ./hello
 # 若报缺 ld-musl-armhf.so.1，说明需要 -L 指定 sysroot
 ```
 
-**3. U-Boot + 网络（实验 3，日志 `logs/02-uboot/`）**
+**3. U-Boot + 网络（日志 `logs/02-uboot/`）**
 
 ```bash
 git clone https://source.denx.de/u-boot/u-boot && cd u-boot
@@ -153,14 +148,14 @@ sudo bash scripts/qemu-net/wsl-net-up.sh      # br0 192.168.0.1/24 + tap0 + NAT
 sudo bash scripts/qemu-net/wsl-net-down.sh
 ```
 
-**4. 内核（实验 4–5，日志 `logs/03-kernel/`）**
+**4. 内核（日志 `logs/03-kernel/`）**
 
 ```bash
 bash scripts/lab05-kernel/build-kernel.sh     # vexpress_defconfig + zImage + dtbs
 python3 scripts/lab06-08-boot/lab5_boot.py    # TFTP 载入 + bootz（此处预期 panic：无 rootfs）
 ```
 
-**5. BusyBox 最小系统 + NFS 根（实验 6，日志 `logs/04-busybox-nfs/`）**
+**5. BusyBox 最小系统 + NFS 根（日志 `logs/04-busybox-nfs/`）**
 
 ```bash
 git clone https://git.busybox.net/busybox && cd busybox && git checkout 1_38_stable
@@ -170,19 +165,19 @@ make oldconfig && make -j"$(nproc)" && make CONFIG_PREFIX="$BASE/nfsroot" instal
 python3 scripts/lab06-08-boot/lab6_boot.py
 ```
 
-**6. 设备探索与块文件系统（实验 7–8，日志 `logs/05-devices-blockfs/`）**
+**6. 设备探索与块文件系统（日志 `logs/05-devices-blockfs/`）**
 
 ```bash
 python3 scripts/lab06-08-boot/lab7_boot.py
 python3 scripts/lab06-08-boot/lab8_boot.py     # SquashFS 根 + ext4 数据区 + tmpfs
 ```
 
-**7. 第三方库（实验 9，日志 `logs/06-libs/`）**
+**7. 第三方库（日志 `logs/06-libs/`）**
 
 zlib 1.3.1 走 Autotools，注意 `--host=` 与 `DESTDIR` 的 staging/target 分离：
 构建脚本全文存档于 `logs/06-libs/l9-*.sh.txt`。
 
-**8. Buildroot（实验 10，日志 `logs/07-buildroot/`）**
+**8. Buildroot（日志 `logs/07-buildroot/`）**
 
 ```bash
 git clone https://gitlab.com/buildroot.org/buildroot.git
@@ -192,7 +187,7 @@ cd buildroot && git checkout 2023.02.x
 make -j"$(nproc)"          # 注意 0001-allow-newer-gcc.patch 才允许新版 host GCC
 ```
 
-**9. 应用开发与远程调试（实验 11–12，日志 `logs/08-app-debug/`）**
+**9. 应用开发与远程调试（日志 `logs/08-app-debug/`）**
 
 ```bash
 bash scripts/lab11-app/build-app.sh     # ncurses app → SD 根文件系统镜像
@@ -230,9 +225,9 @@ bash scripts/lab12-gdb/run-lab12.sh     # QEMU hostfwd 127.0.0.1:12345 → guest
 
 ## 已知限制
 
-- QEMU 平台无真实 flash 与外设：U-Boot 环境变量必须存 FAT；实验 7 的硬件探索范围受限。
+- QEMU 平台无真实 flash 与外设：U-Boot 环境变量必须存 FAT；设备探索范围受限。
 - Ubuntu 22.04 下 QEMU 播放 `speaker-test` 无声音属已知问题，只判断命令无报错。
-- musl 工具链下 gdb/ltrace 功能不完整，实验 12 的完整调试需切到 glibc 工具链（Buildroot 内可选 Bootlin glibc 预编译工具链）。
+- musl 工具链下 gdb/ltrace 功能不完整，完整调试需切到 glibc 工具链（Buildroot 内可选上游 glibc 预编译工具链）。
 - 网络受限环境需替换内核/Buildroot 源码获取渠道（日志中记录了 github 不可达时的替代路径）。
 
 ## 日志脱敏说明
@@ -241,7 +236,6 @@ bash scripts/lab12-gdb/run-lab12.sh     # QEMU hostfwd 127.0.0.1:12345 → guest
 MAC、文件系统 UUID、磁盘标识全部替换为中性占位符，命令与输出语义不变。
 规则、命中数与残留校验结果见 [docs/sanitization-log.md](docs/sanitization-log.md)。
 
-## 致谢
+## 参考文献
 
-课程材料由 [Bootlin](https://bootlin.com/training/embedded-linux/) 以 CC BY-SA 3.0 发布，
-本仓库的实验设计、日志结构均以其为基准。
+- Bootlin, *Embedded Linux system development* — <https://bootlin.com/training/embedded-linux/>
