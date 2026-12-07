@@ -1,7 +1,7 @@
 /*
  * app.c - Lab 11: arrow-key mini game for the vexpress-a9 target.
  *
- * The Bootlin lab uses ncurses for this program. The toolchain used in this
+ * The upstream version of this program uses ncurses. The toolchain used in this
  * work (arm-training-linux-musleabihf) has no ncurses in its sysroot and the
  * SD-card root filesystem does not ship libncurses, so the same gameplay is
  * implemented with termios raw mode + ANSI escape sequences, i.e. zero

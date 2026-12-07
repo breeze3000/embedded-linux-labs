@@ -1,4 +1,4 @@
-# 阶段 P3：Linux 内核（Bootlin 实验 4 / 实验 5）
+# 阶段 P3：Linux 内核（实验 4 / 实验 5）
 
 执行时间：2026-12-06
 平台：WSL2 Ubuntu 22.04 + QEMU 6.2.0，目标板 vexpress-a9（ARM Versatile Express，Cortex-A9，128 MiB DRAM）
@@ -109,4 +109,4 @@
 
 ## 五、遗留事项
 1. P2 收尾遗留两个 qemu-system-arm 进程（PID 435、447，均挂载 sd.img，各占约 99% CPU），需终止后才能干净复用 sd.img（实验 8 需要）。
-2. 手册实验 5 末尾可选项（把 TFTP+bootz 流程写入 bootcmd 实现自动启动）未执行，因需 saveenv 改写 sd.img 内 FAT 环境区；建议在实验 6 完成 rootfs 后一并写入（届时 bootargs 还需带 root=/dev/nfs ...）。
+2. 实验 5 末尾可选项（把 TFTP+bootz 流程写入 bootcmd 实现自动启动）未执行，因需 saveenv 改写 sd.img 内 FAT 环境区；建议在实验 6 完成 rootfs 后一并写入（届时 bootargs 还需带 root=/dev/nfs ...）。

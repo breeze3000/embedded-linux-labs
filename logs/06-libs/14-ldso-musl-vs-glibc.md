@@ -1,8 +1,8 @@
-# 讲义中的 /etc/ld.so.conf 与 ld.so.cache 在本实验中的实际做法
+# /etc/ld.so.conf 与 ld.so.cache 在本实验中的实际做法
 
-## 1. 讲义指向的机制（glibc）
+## 1. glibc 的常规机制
 
-Bootlin 讲义"交叉编译用户态库"一节要求：共享库装到目标机后，需让动态加载器能找到它，常规做法是
+交叉编译用户态库的常规要求：共享库装到目标机后，需让动态加载器能找到它，常规做法是
 
 ```
 # 在 /etc/ld.so.conf 或 /etc/ld.so.conf.d/*.conf 中登记库目录

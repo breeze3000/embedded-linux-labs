@@ -4,7 +4,7 @@
 
 ---
 
-## 01-toolchain — 交叉工具链（Bootlin 手册实验 2 / 讲义第 7 章）
+## 01-toolchain — 交叉工具链（实验 2）
 
 摘要：`00-summary.md`
 
@@ -24,7 +24,7 @@
 
 ---
 
-## 02-uboot — U-Boot 与网络（实验 3 / 讲义第 8、10、11 章）
+## 02-uboot — U-Boot 与网络（实验 3）
 
 摘要：`00-summary.md`
 
@@ -43,7 +43,7 @@
 
 ---
 
-## 03-kernel — 内核源码与交叉编译（实验 4、5 / 讲义第 12 章）
+## 03-kernel — 内核源码与交叉编译（实验 4、5）
 
 摘要：`00-summary.md`
 
@@ -60,7 +60,7 @@
 
 ---
 
-## 04-busybox-nfs — BusyBox 最小系统与 NFS 根（实验 6 / 讲义第 13、14 章）
+## 04-busybox-nfs — BusyBox 最小系统与 NFS 根（实验 6）
 
 摘要：`08-summary.md`
 
@@ -76,7 +76,7 @@
 
 ---
 
-## 05-devices-blockfs — 设备访问与块文件系统（实验 7、8 / 讲义第 15、17、19 章）
+## 05-devices-blockfs — 设备访问与块文件系统（实验 7、8）
 
 索引：`00-INDEX.md`；摘要：`10-lab7-summary.md`、`11-lab8-summary.md`；
 对比笔记：`12-nfs-vs-block-root.md`
@@ -94,7 +94,7 @@
 
 ---
 
-## 06-libs — 第三方库交叉编译（实验 9 / 讲义第 21 章）
+## 06-libs — 第三方库交叉编译（实验 9）
 
 摘要：`13-lab9-summary.md`；机制笔记：`14-ldso-musl-vs-glibc.md`
 
@@ -111,7 +111,7 @@
 
 ---
 
-## 07-buildroot — Buildroot 全系统（实验 10 / 讲义第 22 章）
+## 07-buildroot — Buildroot 全系统（实验 10）
 
 摘要：`14-lab10-summary.md`
 
@@ -129,7 +129,7 @@
 
 ---
 
-## 08-app-debug — 应用开发与远程调试（实验 11、12 / 讲义第 25、26、27 章）
+## 08-app-debug — 应用开发与远程调试（实验 11、12）
 
 摘要：`00-summary.md`
 
