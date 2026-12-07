@@ -1,0 +1,78 @@
+=== lab9 wrap-up: clean data partition test leftovers + archive scripts 2026-12-06T19:57:06+08:00 ===
+no qemu running
+data partition before clean:
+total 44
+drwxr-xr-x  6 root root  4096 Dec  6 19:52 .
+drwxr-xr-x 12 root root  4096 Dec  6 19:57 ..
+-rw-r--r--  1 root root    71 Dec  6 17:42 README.txt
+-rw-r--r--  1 root root   206 Dec  6 19:01 lab8-persist.txt
+drwxr-xr-x  2 root root  4096 Dec  6 17:42 logs
+drwx------  2 root root 16384 Dec  6 17:42 lost+found
+drwxr-xr-x  5 root root  4096 Dec  6 19:52 t
+drwxr-xr-x  2 root root  4096 Dec  6 17:42 upload
+data partition after clean:
+total 40
+drwxr-xr-x  5 root root  4096 Dec  6 19:57 .
+drwxr-xr-x 12 root root  4096 Dec  6 19:57 ..
+-rw-r--r--  1 root root    71 Dec  6 17:42 README.txt
+-rw-r--r--  1 root root   206 Dec  6 19:01 lab8-persist.txt
+drwxr-xr-x  2 root root  4096 Dec  6 17:42 logs
+drwx------  2 root root 16384 Dec  6 17:42 lost+found
+drwxr-xr-x  2 root root  4096 Dec  6 17:42 upload
+loop detached
+
+--- archive helper scripts into log dir ---
+archived l9-build.sh
+archived l9-build2.sh
+archived l9-dbg.sh
+archived l9-demo-run.sh
+archived l9-demo.sh
+archived l9-deploy.sh
+archived l9-fetch.sh
+archived l9-image.sh
+archived l9-inherit.sh
+archived l9-inspect.sh
+archived l9-ldd.sh
+archived l9-probe.sh
+archived l9-qemu.sh
+archived l9-qemu2.sh
+archived l9-qemu3.sh
+archived l9-read.sh
+archived l9-ref.sh
+archived l9-wrap.sh
+
+--- log dir listing ---
+total 280
+-rw-r--r-- 1 root root  3474 Dec  6 19:19 01-probe.log
+-rw-r--r-- 1 root root  7155 Dec  6 19:20 02-inherit.log
+-rw-r--r-- 1 root root   819 Dec  6 19:31 03-fetch.log
+-rw-r--r-- 1 root root  4802 Dec  6 19:32 04-build.log
+-rw-r--r-- 1 root root  3023 Dec  6 19:34 05-demo.log
+-rw-r--r-- 1 root root  3447 Dec  6 19:36 06-deploy.log
+-rw-r--r-- 1 root root  2406 Dec  6 19:38 07-image.log
+-rw-r--r-- 1 root root 19730 Dec  6 19:43 08-target-verify.log
+-rw-r--r-- 1 root root  2958 Dec  6 19:46 09-ldd-and-image.log
+-rw-r--r-- 1 root root 19075 Dec  6 19:51 10-target-verify-round2.log
+-rw-r--r-- 1 root root 17344 Dec  6 19:56 11-target-negative-test.log
+-rw-r--r-- 1 root root  1413 Dec  6 19:57 12-wrapup.log
+-rwxr-xr-x 1 root root  1384 Dec  6 19:57 l9-build.sh.txt
+-rwxr-xr-x 1 root root  1155 Dec  6 19:57 l9-build2.sh.txt
+-rwxr-xr-x 1 root root   358 Dec  6 19:57 l9-dbg.sh.txt
+-rwxr-xr-x 1 root root   358 Dec  6 19:57 l9-demo-run.sh.txt
+-rwxr-xr-x 1 root root  3499 Dec  6 19:57 l9-demo.sh.txt
+-rwxr-xr-x 1 root root  2909 Dec  6 19:57 l9-deploy.sh.txt
+-rwxr-xr-x 1 root root  1026 Dec  6 19:57 l9-fetch.sh.txt
+-rwxr-xr-x 1 root root  1947 Dec  6 19:57 l9-image.sh.txt
+-rwxr-xr-x 1 root root   786 Dec  6 19:57 l9-inherit.sh.txt
+-rwxr-xr-x 1 root root   359 Dec  6 19:57 l9-inspect.sh.txt
+-rwxr-xr-x 1 root root  2483 Dec  6 19:57 l9-ldd.sh.txt
+-rwxr-xr-x 1 root root  1763 Dec  6 19:57 l9-probe.sh.txt
+-rwxr-xr-x 1 root root  2355 Dec  6 19:57 l9-qemu.sh.txt
+-rwxr-xr-x 1 root root  2281 Dec  6 19:57 l9-qemu2.sh.txt
+-rwxr-xr-x 1 root root  1492 Dec  6 19:57 l9-qemu3.sh.txt
+-rwxr-xr-x 1 root root  1094 Dec  6 19:57 l9-read.sh.txt
+-rwxr-xr-x 1 root root   399 Dec  6 19:57 l9-ref.sh.txt
+-rwxr-xr-x 1 root root  1090 Dec  6 19:57 l9-wrap.sh.txt
+-rw-r--r-- 1 root root    84 Dec  6 19:30 zlib-1.3.1.sha256
+-rw-r--r-- 1 root root  1340 Dec  6 19:57 zlib-demo.c
+-rw-r--r-- 1 root root 96829 Dec  6 19:57 zlib.h

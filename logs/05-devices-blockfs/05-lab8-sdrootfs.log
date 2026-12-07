@@ -1,0 +1,94 @@
+=== build sdrootfs 2026-12-06T17:26:47+08:00 ===
+--- original rcS ---
+#!/bin/sh
+# rcS - system initialization script (BusyBox lab 6)
+
+# mount pseudo filesystems
+if ! grep -q " /proc " /proc/mounts 2>/dev/null; then
+	mount -t proc none /proc
+fi
+if ! grep -q " /sys " /proc/mounts 2>/dev/null; then
+	mount -t sysfs none /sys
+fi
+# devtmpfs is normally mounted automatically by the kernel
+if ! grep -q " /dev " /proc/mounts 2>/dev/null; then
+	mount -t devtmpfs none /dev
+fi
+# writable scratch directories
+mkdir -p /var/run /var/log /tmp
+mdev -s 2>/dev/null || true
+
+# hostname
+[ -r /etc/hostname ] && hostname "$(cat /etc/hostname)"
+
+# web server with the uploaded files (started in background if www exists)
+if [ -d /www ]; then
+	/usr/sbin/httpd -h /www/ 2>/dev/null || true
+fi
+
+echo "rcS: pseudo filesystems mounted, system ready"
+--- original inittab ---
+# /etc/inittab - BusyBox init configuration
+# system initialization
+::sysinit:/etc/init.d/rcS
+
+# interactive shell on the serial console (ttyAMA0 gives job control)
+ttyAMA0::respawn:-/bin/sh
+tty2::askfirst:-/bin/sh
+
+# stuff to do when restarting the init process
+::restart:/sbin/init
+
+# stuff to do before rebooting
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/umount -a -r
+--- /www content ---
+/home/user/embedded-linux-labs/nfsroot/www
+/home/user/embedded-linux-labs/nfsroot/www/index.html
+--- /var tree ---
+/home/user/embedded-linux-labs/nfsroot/var
+/home/user/embedded-linux-labs/nfsroot/var/run
+/home/user/embedded-linux-labs/nfsroot/var/log
+/home/user/embedded-linux-labs/nfsroot/var/www
+--- new rcS ---
+#!/bin/sh
+# /etc/init.d/rcS - root filesystem is SquashFS (read-only) on /dev/mmcblk0p2
+echo "rcS: root filesystem is read-only SquashFS, setting up writable areas"
+
+# pseudo filesystems
+mount -t proc none /proc 2>/dev/null || echo "rcS: WARN cannot mount /proc"
+mount -t sysfs none /sys 2>/dev/null || echo "rcS: WARN cannot mount /sys"
+grep -q ' /dev ' /proc/mounts || mount -t devtmpfs none /dev 2>/dev/null || echo "rcS: WARN cannot mount /dev"
+
+# writable tmpfs areas
+for d in /run /var/run /var/log /tmp; do
+	mkdir -p $d
+	mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs $d 2>/dev/null || echo "rcS: WARN cannot mount tmpfs on $d"
+done
+chmod 1777 /tmp 2>/dev/null
+
+# data partition on the SD card (ext4, label data)
+i=0
+while [ $i -lt 50 ]; do
+	[ -b /dev/mmcblk0p3 ] && break
+	i=$((i+1)); sleep 0.2
+done
+mkdir -p /data
+if mount -t ext4 -o rw,noatime /dev/mmcblk0p3 /data 2>/dev/null; then
+	echo "rcS: /data mounted from /dev/mmcblk0p3 (ext4)"
+else
+	echo "rcS: WARN cannot mount /data from /dev/mmcblk0p3"
+fi
+
+mdev -s
+
+[ -f /etc/hostname ] && hostname -F /etc/hostname
+
+if [ -d /www ]; then
+	/usr/sbin/httpd -h /www/ 2>/dev/null && echo "rcS: httpd started on /www" || echo "rcS: WARN httpd not started"
+fi
+
+echo "rcS: pseudo filesystems mounted, system ready"
+--- tree size ---
+1.4M	/home/user/embedded-linux-labs/build/sdrootfs
+440

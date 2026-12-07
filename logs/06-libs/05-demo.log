@@ -1,0 +1,89 @@
+=== lab9 demo app: build + host-side qemu-arm check 2026-12-06T19:34:47+08:00 ===
+--- source ---
+/* zlib-demo.c - lab9: exercise a cross-compiled third-party library */
+#include <stdio.h>
+#include <string.h>
+#include <zlib.h>
+
+int main(int argc, char **argv)
+{
+	const char *msg = (argc > 1) ? argv[1] : "Bootlin embedded Linux lab9: zlib static/shared link test";
+	unsigned char comp[512];
+	uLongf compLen = sizeof(comp);
+	char back[512];
+	uLong backLen = sizeof(back);
+	uLong crc;
+	int ret;
+
+	printf("zlib version  : %s\n", zlibVersion());
+	printf("compile flags : 0x%08lx\n", (unsigned long)zlibCompileFlags());
+	printf("input (%u B)  : %s\n", (unsigned)strlen(msg), msg);
+
+	ret = compress2(comp, &compLen, (const Bytef *)msg, strlen(msg) + 1, 9);
+	if (ret != Z_OK) { printf("compress2 failed: %d\n", ret); return 1; }
+	printf("compressed    : %lu B (ratio %.0f%%)\n", (unsigned long)compLen,
+	       100.0 * (double)compLen / (double)(strlen(msg) + 1));
+
+	ret = uncompress((Bytef *)back, &backLen, comp, compLen);
+	if (ret != Z_OK) { printf("uncompress failed: %d\n", ret); return 1; }
+	if (backLen != strlen(msg) + 1 || memcmp(back, msg, backLen) != 0) {
+		printf("round-trip MISMATCH\n");
+		return 1;
+	}
+	printf("decompressed  : %lu B, round-trip OK\n", (unsigned long)backLen);
+
+	crc = crc32(0L, Z_NULL, 0);
+	crc = crc32(crc, (const Bytef *)msg, strlen(msg));
+	printf("crc32         : 0x%08lx\n", (unsigned long)crc);
+	return 0;
+}
+
+--- build via pkg-config (cross) ---
+0.29.2
+CFLAGS: 
+LIBS  : -lz
+
+--- 1) dynamic link (uses libz.so.1 at runtime) ---
+exit=0
+--- 2) static link (libz.a + static libc) ---
+exit=0
+
+--- sizes / types ---
+-rwxr-xr-x 1 root root   7696 Dec  6 19:34 zlib-demo-dyn
+-rwxr-xr-x 1 root root 104800 Dec  6 19:34 zlib-demo-static
+zlib-demo-dyn:    ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped
+zlib-demo-static: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, with debug_info, not stripped
+
+--- dynamic: NEEDED + interpreter ---
+ 0x00000001 (NEEDED)                     Shared library: [libz.so.1]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+  LOAD           0x000000 0x00010000 0x00010000 0x00a94 0x00a94 R E 0x1000
+
+--- static: NEEDED must be empty ---
+
+There is no dynamic section in this file.
+0
+
+--- symbols: static keeps zlib code, dynamic references it ---
+         U compress2
+         U crc32
+         U uncompress
+         U zlibVersion
+static:
+25
+
+--- host-side smoke test with qemu-arm ---
+zlib version  : 1.3.1
+compile flags : 0x00000095
+input (57 B)  : Bootlin embedded Linux lab9: zlib static/shared link test
+compressed    : 64 B (ratio 110%)
+decompressed  : 58 B, round-trip OK
+crc32         : 0x550e0f83
+dyn exit=0
+zlib version  : 1.3.1
+compile flags : 0x00000095
+input (57 B)  : Bootlin embedded Linux lab9: zlib static/shared link test
+compressed    : 64 B (ratio 110%)
+decompressed  : 58 B, round-trip OK
+crc32         : 0x550e0f83
+static exit=0

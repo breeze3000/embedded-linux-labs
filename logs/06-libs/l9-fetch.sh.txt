@@ -1,0 +1,34 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+SRC=$BASE/build
+cd "$SRC"
+{
+echo "=== zlib source fetch $(date -Is) ==="
+V=1.3.1
+F=zlib-$V.tar.gz
+try() {
+  echo "--- try $1"
+  curl -fsSL --retry 2 --max-time 180 -o "$F.part" "$1" && mv "$F.part" "$F" && echo "OK from $1" && return 0
+  rm -f "$F.part"; return 1
+}
+try "https://www.zlib.net/fossils/$F" \
+ || try "https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/z/zlib/zlib_1.3.1.dfsg.orig.tar.xz" \
+ || try "https://zlib.net/$F" || { echo "ALL SOURCES FAILED"; exit 1; }
+
+ls -l "$F"*
+echo "--- sha256 ---"
+sha256sum "$F" | tee "$LOGD/zlib-$V.sha256"
+echo
+echo "--- official sha256 reference attempt ---"
+curl -fsSL --max-time 30 "https://www.zlib.net/fossils/" 2>/dev/null | grep -i "1.3.1" | head -10 || echo "(no listing)"
+echo
+echo "--- extract ---"
+rm -rf "zlib-$V"
+tar xzf "$F"
+ls -d "zlib-$V"
+head -25 "zlib-$V/zlib.h" | grep -E "ZLIB_VERSION|ZLIB_VERNUM"
+echo
+echo "--- source tree size ---"
+du -sh "zlib-$V"
+} 2>&1 | tee "$LOGD/03-fetch.log"

@@ -1,0 +1,33 @@
+=== U-Boot source acquisition 2026-12-06T15:17:57+08:00 ===
+--- GitHub git clone attempt failed (RPC 92 / early EOF), fallback to official GitHub tarball ---
+error: RPC failed; curl 92 HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
+error: 2738 bytes of body are still expected
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+
+--- tarball verify ---
+-rw-rw-r-- 1 user user 23930466 Dec  6 15:16 /home/user/embedded-linux-labs/build/u-boot-v2023.01.tar.gz
+6214cfb022f1b99b1a021eae1e09a9671c464bfa012c43e440f49c19e3595c09  /home/user/embedded-linux-labs/build/u-boot-v2023.01.tar.gz
+
+--- extract ---
+TAR_RC=0
+u-boot-2023.01
+
+--- version evidence (Makefile head) ---
+# SPDX-License-Identifier: GPL-2.0+
+
+VERSION = 2023
+PATCHLEVEL = 01
+SUBLEVEL =
+EXTRAVERSION =
+NAME =
+
+
+make kernelversion analog:
+VERSION = 2023
+PATCHLEVEL = 01
+SUBLEVEL =
+
+--- tree size ---
+169M	u-boot
+=== done 2026-12-06T15:18:00+08:00 ===

@@ -1,0 +1,110 @@
+=== lab11/12 probe 2026-12-06T22:52:10+08:00 ===
+--- 1) QEMU leftovers ---
+no qemu-system-arm running
+no qemu-arm running
+
+--- 2) toolchain ---
+gcc: /home/user/x-tools/arm-training-linux-musleabihf/bin/arm-linux-gcc
+arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0
+--- gdb in toolchain? ---
+no gdb/gdbserver in toolchain bin
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/lib/libstdc++.so.6.0.36-gdb.py
+
+--- 3) host gdb availability ---
+
+--- 4) ncurses / headers in sysroot ---
+aio.h
+alloca.h
+ansidecl.h
+ar.h
+arpa
+asm
+asm-generic
+assert.h
+bfd.h
+bfdlink.h
+bits
+byteswap.h
+complex.h
+cpio.h
+crypt.h
+ctype.h
+diagnostics.h
+dirent.h
+dis-asm.h
+dlfcn.h
+Scrt1.o
+crt1.o
+crti.o
+crtn.o
+libbfd-2.47.20260726.so
+libbfd.a
+libbfd.la
+libbfd.so
+libc.a
+libc.so
+libcrypt.a
+libdl.a
+libiberty.a
+libm.a
+libopcodes-2.47.20260726.so
+libopcodes.a
+libopcodes.la
+libopcodes.so
+libpthread.a
+libresolv.a
+
+--- 5) buildroot presence (lab10 output) ---
+/home/user/embedded-linux-labs/build/buildroot-2023.02.11
+/home/user/embedded-linux-labs/build/buildroot-overlay
+
+--- 6) sd.img + sdrootfs state ---
+-rw-r--r-- 1 user user    1306624 Dec  6 19:46 /home/user/embedded-linux-labs/images/rootfs.squashfs
+-rw-r--r-- 1 user user 1073741824 Dec  6 19:57 /home/user/embedded-linux-labs/images/sd.img
+bin
+data
+dev
+etc
+lib
+linuxrc
+mnt
+opt
+proc
+root
+run
+sbin
+sys
+tmp
+usr
+var
+www
+--- busybox applets relevant ---
+httpd
+ifconfig
+nc
+netstat
+route
+telnet
+udhcpc
+wget
+
+--- 7) network state ---
+no br0
+no tap0
+
+--- 8) gdb source availability (mirrors) ---
+HTTP/2 200 
+server: nginx/1.22.1
+date: Sun, 06 Dec 2026 14:52:10 GMT
+content-type: application/octet-stream
+content-length: 24111936
+
+--- 9) apt candidates ---
+gdb-multiarch:
+  Installed: (none)
+  Candidate: 12.1-0ubuntu1~22.04.2
+  Version table:
+     12.1-0ubuntu1~22.04.2 500
+
+--- 10) disk space ---
+/dev/sdd       1007G   24G  933G   3% /

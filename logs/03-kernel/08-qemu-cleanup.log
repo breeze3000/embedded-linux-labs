@@ -1,0 +1,138 @@
+=== qemu cleanup verify 2026-12-06T16:30:20+08:00 ===
+--- candidate processes (qemu-system-arm) ---
+    435     337 user    100    01:03:57 Sun Dec  6 15:26:22 2026 qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd
+    447     442 user    100    01:03:46 Sun Dec  6 15:26:33 2026 qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd
+
+--- identity details ---
+PID=435
+  exe : /usr/bin/qemu-system-arm
+  cwd : /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp
+  cmd : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
+  start: Sun Dec  6 15:26:22 2026
+  parent: /init
+  open sd.img: 1 fd(s)
+  open tun  : 0 fd(s)
+PID=447
+  exe : /usr/bin/qemu-system-arm
+  cwd : /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp
+  cmd : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
+  start: Sun Dec  6 15:26:33 2026
+  parent: /init
+  open sd.img: 1 fd(s)
+  open tun  : 0 fd(s)
+
+--- sd.img holders ---
+                     USER        PID ACCESS COMMAND
+/home/user/embedded-linux-labs/images/sd.img:
+                     user      435 F.... qemu-system-arm
+                     user      447 F.... qemu-system-arm
+
+--- CPU load before ---
+ 16:30:20 up  1:04,  1 user,  load average: 2.21, 2.44, 3.71
+12
+
+=== TERMINATE 2026-12-06T16:31:01+08:00 ===
+SIGTERM -> 435 : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
+SIGTERM -> 447 : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
+SIGTERM sent to: 435 447
+  wait 1s, still alive: 447
+SIGKILL sent to: (none)
+TERMED_PIDS:435 447
+KILLED_PIDS:none
+
+=== POST-CHECK 2026-12-06T16:32:00+08:00 ===
+--- 1) qemu-system-arm survivors ---
+NONE
+
+--- 2) PID 435/447 existence ---
+435 ALIVE
+447 gone
+
+--- 3) sd.img holders ---
+lsof: no holder
+exclusive rw open test:
+  OK: open r+b succeeded (not exclusively locked), size=1073741824
+
+--- 4) CPU load / top procs ---
+ 16:32:01 up  1:05,  1 user,  load average: 0.92, 1.99, 3.42
+    PID %CPU %MEM COMMAND
+      1 16.7  0.0 /sbin/init
+    238  5.5  0.1 /usr/lib/snapd/snapd
+     95  5.3  0.0 /lib/systemd/systemd-udevd
+     72  4.6  0.0 /lib/systemd/systemd-journald
+    274  4.0  0.0 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+
+--- 5) network interfaces ---
+[links]
+lo: UNKNOWN
+eth0: UP
+br0: DOWN
+tap0: br0
+[br0/tap state]
+lo               UNKNOWN        127.0.0.1/8 10.255.255.254/32 ::1/128 
+eth0             UP             172.24.163.145/20 fe80::215:5dff:fe8f:e0e3/64 
+br0              DOWN           192.168.0.1/24 fe80::15:f1ff:fed7:ce05/64 
+tap0             DOWN           fe80::ac71:47ff:fefa:f6a0/64 
+[bridge members]
+4: tap0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 master br0 state disabled priority 32 cost 2 
+[tuntap list]
+4: tap0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel master br0 state DOWN mode DEFAULT group default qlen 1000
+    link/ether ae:71:47:fa:f6:a0 brd ff:ff:ff:ff:ff:ff promiscuity 1 minmtu 68 maxmtu 65521 
+    tun type tap pi off vnet_hdr on persist on user user 
+    bridge_slave state disabled priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:15:f1:d7:ce:5 designated_root 8000.2:15:f1:d7:ce:5 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 
+[non-standard ifaces besides lo/eth0/br0/tap0]
+  none
+
+--- 6) sd.img integrity (partitions readable) ---
+Disk /home/user/embedded-linux-labs/images/sd.img: 1 GiB, 1073741824 bytes, 2097152 sectors
+Disk identifier: 0x00000000
+/home/user/embedded-linux-labs/images/sd.img1 *      2048  133119  131072   64M  e W95 FAT16 (LBA)
+/home/user/embedded-linux-labs/images/sd.img2      133120  149503   16384    8M 83 Linux
+/home/user/embedded-linux-labs/images/sd.img3      149504 2097151 1947648  951M 83 Linux
+
+=== POST-CHECK DONE 2026-12-06T16:32:01+08:00 ===
+
+=== PID 435 STATE DETAIL 2026-12-06T16:32:47+08:00 ===
+435 fully gone
+
+--- stat (pid,comm,state,ppid) ---
+
+--- ps view incl zombies ---
+    PID    PPID STAT %CPU COMMAND
+    405     339 S+    0.0 tee -a /home/user/embedded-linux-labs/logs/03-kernel/08-qemu-cleanup.log
+    416     404 R+    0.0 awk NR==1 || /qemu/ || /defunct/ || /Z/
+
+--- parent 337 ---
+    PID STAT COMMAND
+337 gone
+--- is 435 still holding sd.img? ---
+no sd.img fd
+--- cgroup-visible process count in lab ---
+1
+
+=== FINAL CONFIRM 2026-12-06T16:33:48+08:00 ===
+1) qemu-system-arm count: 0
+0
+   pgrep -af qemu  : [432 tee -a /home/user/embedded-linux-labs/logs/03-kernel/08-qemu-cleanup.log]
+2) /proc for 435 447:
+   435 gone
+   447 gone
+3) defunct/zombie qemu: []
+4) sd.img: 1073741824 bytes, mtime=2026-12-06 15:29:38.474557137 +0800
+   -> no holder
+5) load: 0.39 1.47 3.08 1/320 443
+6) top5 cpu:
+    PID %CPU COMMAND
+      1 14.7 systemd
+     75  6.5 systemd-journal
+     98  6.0 systemd-udevd
+    234  5.5 snapd
+    231  4.5 networkd-dispat
+7) ifaces: [lo eth0 br0 tap0 ]
+   extra ifaces(non lo/eth0/br0/tap0): []
+   br0: br0              DOWN           192.168.0.1/24 fe80::15:f1ff:fed7:ce05/64 
+   tap0: tap0             DOWN           fe80::ac71:47ff:fefa:f6a0/64 
+   tun/tap devices: [tap0 ]
+8) dangling MASQUERADE rules:
+-A POSTROUTING -s 192.168.0.0/24 -o eth0 -j MASQUERADE
+=== CLEANUP VERIFIED 2026-12-06T16:33:48+08:00 ===

@@ -1,0 +1,45 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+R=$BASE/build/sdrootfs
+{
+echo "=== lab9: rebuild p2 SquashFS rootfs image $(date -Is) ==="
+echo "--- guard: any qemu / loop holder on sd.img ---"
+pgrep -a qemu-system-arm || echo "no qemu-system-arm running"
+losetup -a | grep -i sd.img || echo "no loop device attached to sd.img"
+echo
+echo "--- mksquashfs ---"
+rm -f "$BASE/images/rootfs.squashfs"
+mksquashfs "$R" "$BASE/images/rootfs.squashfs" -comp gzip -noappend -all-root 2>&1 | tail -12
+ls -l "$BASE/images/rootfs.squashfs"
+echo "part size p2 = 8192 * 512 = $((8192*512)) bytes"
+echo
+echo "--- sanity: contents of new squashfs (libs + apps + path file) ---"
+unsquashfs -l "$BASE/images/rootfs.squashfs" 2>/dev/null | grep -E "opt/vendor|zlib-demo|libc.so|ld-musl|ld-musl-armhf.path" || true
+echo
+echo "--- write to sd.img p2 ---"
+LOOP=$(losetup -f --show --partscan "$IMG"); echo "loop=$LOOP"
+sleep 1; ls -l "${LOOP}p1" "${LOOP}p2" "${LOOP}p3"
+P2SZ=$((8192*512))
+SZ=$(stat -c %s "$BASE/images/rootfs.squashfs")
+if [ "$SZ" -gt "$P2SZ" ]; then echo "ERROR: image $SZ > p2 $P2SZ"; losetup -d "$LOOP"; exit 1; fi
+dd if="$BASE/images/rootfs.squashfs" of="${LOOP}p2" bs=1M conv=notrunc 2>&1 | tail -3
+sync
+echo
+echo "--- verify p2 magic + sha of written area ---"
+dd if="$IMG" bs=512 skip=$((133120)) count=2 2>/dev/null | hexdump -C | head -3
+echo "written sha256 (first ${SZ} bytes of p2):"
+dd if="${LOOP}p2" bs=1 count="$SZ" 2>/dev/null | sha256sum
+sha256sum "$BASE/images/rootfs.squashfs"
+echo
+echo "--- FAT p1 content (kernel/dtb/env untouched) ---"
+mkdir -p /mnt/lab9boot
+mount "${LOOP}p1" /mnt/lab9boot && ls -l /mnt/lab9boot && umount /mnt/lab9boot
+losetup -d "$LOOP"; echo "loop detached"
+echo
+echo "--- p3 data partition label check ---"
+LOOP2=$(losetup -f --show --partscan "$IMG"); sleep 1
+blkid "${LOOP2}p1" "${LOOP2}p2" "${LOOP2}p3" 2>&1
+losetup -d "$LOOP2"
+} 2>&1 | tee "$LOGD/07-image.log"

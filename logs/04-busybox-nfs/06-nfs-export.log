@@ -1,0 +1,41 @@
+=== nfs export exphook 2026-12-06T16:56:56+08:00 ===
+backup: /etc/exports.bak-20261206-165656
+appended: /home/user/embedded-linux-labs/nfsroot 192.168.0.100(rw,no_root_squash,no_subtree_check)
+--- /etc/exports (effective lines) ---
+/home/user/embedded-linux-labs/nfsroot 192.168.0.100(rw,no_root_squash,no_subtree_check)
+
+--- path permissions (nfsd must traverse) ---
+f: /home/user/embedded-linux-labs/nfsroot
+drwxr-xr-x root   root   /
+drwxr-xr-x root   root   home
+drwxr-x--- user user user
+drwxr-xr-x user user embedded-linux-labs
+drwxr-xr-x user user nfsroot
+
+--- exportfs -ra ---
+exportfs rc=0
+--- exportfs -v ---
+/home/user/embedded-linux-labs/nfsroot
+		192.168.0.100(sync,wdelay,hide,no_subtree_check,sec=sys,rw,secure,no_root_squash,no_all_squash)
+--- showmount -e localhost ---
+Export list for localhost:
+/home/user/embedded-linux-labs/nfsroot 192.168.0.100
+--- rpc services ---
+    100000    4   tcp    111  portmapper
+    100000    3   tcp    111  portmapper
+    100000    2   tcp    111  portmapper
+    100000    4   udp    111  portmapper
+    100000    3   udp    111  portmapper
+    100000    2   udp    111  portmapper
+    100005    1   udp  51672  mountd
+    100005    1   tcp  38781  mountd
+    100005    2   udp  48679  mountd
+    100005    2   tcp  57001  mountd
+--- nfs server state ---
+active
+● nfs-server.service - NFS server and services
+     Loaded: loaded (/lib/systemd/system/nfs-server.service; enabled; vendor preset: enabled)
+     Active: active (exited) since Sun 2026-12-06 16:56:42 CST; 13s ago
+    Process: 235 ExecStartPre=/usr/sbin/exportfs -r (code=exited, status=0/SUCCESS)
+    Process: 241 ExecStart=/usr/sbin/rpc.nfsd (code=exited, status=0/SUCCESS)
+   Main PID: 241 (code=exited, status=0/SUCCESS)

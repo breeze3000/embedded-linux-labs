@@ -1,0 +1,12 @@
+=== tftp deploy 2026-12-06T16:14:27+08:00 ===
+total 5420
+-rw-r--r-- 1 root root      79 Dec  6 15:26 textfile.txt
+-rw-r--r-- 1 root root   14081 Dec  6 16:14 vexpress-v2p-ca9.dtb
+-rw-r--r-- 1 root root 5525688 Dec  6 16:14 zImage
+
+--- local tftp fetch self-test ---
+/home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/k-tftp.sh: line 15: tftp: command not found
+
+--- tap/bridge now ---
+br0              DOWN           192.168.0.1/24 fe80::15:f1ff:fed7:ce05/64 
+tap0             DOWN           ae:71:47:fa:f6:a0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 

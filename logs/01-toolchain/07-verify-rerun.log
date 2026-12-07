@@ -1,0 +1,23 @@
+=== rerun 2026-12-06T13:32:03+08:00 ===
+--- host ---
+Linux wsl-host 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+--- gcc ---
+arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0
+--- target ---
+arm-training-linux-musleabihf
+--- sysroot ---
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot
+--- kernel headers ---
+#define LINUX_VERSION_CODE 393647
+--- hello file ---
+/home/user/embedded-linux-labs/lab/lab1/toolchain-hello/hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped
+--- hello.static file ---
+/home/user/embedded-linux-labs/lab/lab1/toolchain-hello/hello.static: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, with debug_info, not stripped
+--- qemu-arm run ---
+Hello world!
+QEMU_RC=0
+--- qemu-arm static run ---
+Hello world!
+STATIC_RC=0
+--- toolchain size ---
+317M	/home/user/x-tools/arm-training-linux-musleabihf

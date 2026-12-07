@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------
+# Build trees, downloaded sources and toolchains (rebuilt by scripts)
+# ---------------------------------------------------------------
+/build/
+/downloads/
+/x-tools/
+/nfsroot/
+
+# ---------------------------------------------------------------
+# Generated images and binary artefacts (multi-hundred MB)
+# ---------------------------------------------------------------
+/images/*.img
+/images/*.tar.xz
+/images/*.tar
+/images/*.squashfs
+/images/*.ext2
+/images/*.dtb
+/images/zImage*
+/images/vmlinux*
+/images/u-boot-*
+/images/buildroot-*
+/images/sha256sums.asc
+
+# ---------------------------------------------------------------
+# Leftovers from earlier lab runs (compiled ELF, python bytecode)
+# ---------------------------------------------------------------
+lab/
+*.pyc
+__pycache__/
+
+# ---------------------------------------------------------------
+# Transient files created by the QEMU driver scripts
+# ---------------------------------------------------------------
+logs/**/.lab11.in
+logs/**/.lab12.in
+*.tmp
+*.log.swp

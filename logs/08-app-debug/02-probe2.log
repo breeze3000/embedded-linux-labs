@@ -1,0 +1,96 @@
+=== probe2 2026-12-06T22:52:55+08:00 ===
+--- buildroot output ---
+build
+host
+images
+staging
+target
+rootfs.ext2
+rootfs.tar
+vexpress-v2p-ca9.dtb
+zImage
+2.9G	/home/user/embedded-linux-labs/build/buildroot-2023.02.11/output
+
+--- sdrootfs init scripts ---
+# /etc/inittab - BusyBox init configuration
+# system initialization
+::sysinit:/etc/init.d/rcS
+
+# interactive shell on the serial console (ttyAMA0 gives job control)
+ttyAMA0::respawn:-/bin/sh
+tty2::askfirst:-/bin/sh
+
+# stuff to do when restarting the init process
+::restart:/sbin/init
+
+# stuff to do before rebooting
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/umount -a -r
+---
+#!/bin/sh
+# /etc/init.d/rcS - root filesystem is SquashFS (read-only) on /dev/mmcblk0p2
+echo "rcS: root filesystem is read-only SquashFS, setting up writable areas"
+
+# pseudo filesystems
+mount -t proc none /proc 2>/dev/null || echo "rcS: WARN cannot mount /proc"
+mount -t sysfs none /sys 2>/dev/null || echo "rcS: WARN cannot mount /sys"
+grep -q ' /dev ' /proc/mounts || mount -t devtmpfs none /dev 2>/dev/null || echo "rcS: WARN cannot mount /dev"
+
+# writable tmpfs areas
+for d in /run /var/run /var/log /tmp; do
+	mkdir -p $d
+	mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs $d 2>/dev/null || echo "rcS: WARN cannot mount tmpfs on $d"
+done
+chmod 1777 /tmp 2>/dev/null
+
+# data partition on the SD card (ext4, label data)
+i=0
+while [ $i -lt 50 ]; do
+	[ -b /dev/mmcblk0p3 ] && break
+	i=$((i+1)); sleep 0.2
+done
+mkdir -p /data
+if mount -t ext4 -o rw,noatime /dev/mmcblk0p3 /data 2>/dev/null; then
+	echo "rcS: /data mounted from /dev/mmcblk0p3 (ext4)"
+else
+	echo "rcS: WARN cannot mount /data from /dev/mmcblk0p3"
+fi
+
+mdev -s
+
+[ -f /etc/hostname ] && hostname -F /etc/hostname
+
+if [ -d /www ]; then
+	/usr/sbin/httpd -h /www/ 2>/dev/null && echo "rcS: httpd started on /www" || echo "rcS: WARN httpd not started"
+fi
+
+echo "rcS: pseudo filesystems mounted, system ready"
+
+--- sd.img partitions ---
+label: dos
+label-id: 0x00000000
+device: /home/user/embedded-linux-labs/images/sd.img
+unit: sectors
+sector-size: 512
+
+/home/user/embedded-linux-labs/images/sd.img1 : start=        2048, size=      131072, type=e, bootable
+/home/user/embedded-linux-labs/images/sd.img2 : start=      133120, size=       16384, type=83
+/home/user/embedded-linux-labs/images/sd.img3 : start=      149504, size=     1947648, type=83
+
+--- boot partition content (offset mount) ---
+total 5668
+-rwxr-xr-x 1 root root  262144 Jan  1  1980 uboot.env
+-rwxr-xr-x 1 root root   14081 Dec  6 17:42 vexpress-v2p-ca9.dtb
+-rwxr-xr-x 1 root root 5525688 Dec  6 17:42 zImage
+
+--- expect / pexpect ---
+no expect
+no pexpect
+
+--- existing lab scripts for reference ---
+no scripts dir
+
+--- nfsroot vs sdrootfs busybox ---
+-rwxr-xr-x 1 user user 1242276 Dec  6 16:56 /home/user/embedded-linux-labs/build/sdrootfs/bin/busybox
+lrwxrwxrwx 1 user user      18 Dec  6 13:20 /home/user/embedded-linux-labs/build/sdrootfs/lib/ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib

@@ -1,0 +1,45 @@
+=== lab10 probe 2026-12-06T20:46:47+08:00 ===
+--- disk ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   19G  938G   2% /
+--- nproc/mem ---
+12
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          29           0           1          30
+--- existing buildroot ---
+none
+--- existing host tools ---
+git: /usr/bin/git
+make: /usr/bin/make
+gcc: /usr/bin/gcc
+g++: /usr/bin/g++
+bc: /usr/bin/bc
+bison: /usr/bin/bison
+flex: /usr/bin/flex
+rsync: /usr/bin/rsync
+wget: /usr/bin/wget
+cpio: /usr/bin/cpio
+unzip: /usr/bin/unzip
+patch: /usr/bin/patch
+perl: /usr/bin/perl
+python3: /usr/bin/python3
+file: /usr/bin/file
+tar: /usr/bin/tar
+--- host gcc ---
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+--- external toolchain ---
+/home/user/x-tools/arm-training-linux-musleabihf
+arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0
+--- qemu ---
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)
+--- net probes (HEAD, 20s timeout) ---
+https://buildroot.org/downloads/buildroot-2023.02.12.tar.gz -> 404 0
+https://buildroot.org/downloads/buildroot-2023.02.11.tar.gz -> 200 0
+https://codeload.github.com/buildroot/buildroot/tar.gz/refs/tags/2023.02.12 -> 404 0
+https://mirrors.tuna.tsinghua.edu.cn/buildroot/ -> 404 0
+https://mirrors.ustc.edu.cn/buildroot/ -> 404 0
+--- dns ---
+2a01:4f8:173:1526::2 buildroot.org
+127.0.0.1       github.com
+2402:f000:1:400::2 mirrors.tuna.tsinghua.edu.cn
+=== probe done ===

@@ -1,0 +1,9 @@
+BASE=/home/user/embedded-linux-labs
+echo "=== lab8 qemu invocation reference ==="
+grep -rn "qemu-system-arm" "$BASE/logs/05-devices-blockfs/" 2>/dev/null | head -10
+echo
+echo "=== lab8 boot session head ==="
+head -30 "$BASE/logs/05-devices-blockfs/07-lab8-sd-boot-session.log" 2>/dev/null
+echo
+echo "=== u-boot binary location ==="
+ls -l "$BASE/images/u-boot-vexpress-v2023.01/" 2>/dev/null | head

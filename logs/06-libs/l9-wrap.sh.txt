@@ -1,0 +1,27 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+{
+echo "=== lab9 wrap-up: clean data partition test leftovers + archive scripts $(date -Is) ==="
+pgrep -a qemu-system-arm || echo "no qemu running"
+LOOP=$(losetup -f --show --partscan "$IMG"); sleep 1
+mkdir -p /mnt/lab9data
+mount "${LOOP}p3" /mnt/lab9data
+echo "data partition before clean:"; ls -la /mnt/lab9data
+rm -rf /mnt/lab9data/t /mnt/lab9data/l2
+sync
+echo "data partition after clean:"; ls -la /mnt/lab9data
+umount /mnt/lab9data
+losetup -d "$LOOP"; echo "loop detached"
+echo
+echo "--- archive helper scripts into log dir ---"
+for f in /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/l9-*.sh; do
+  [ -f "$f" ] && cp "$f" "$LOGD/$(basename "$f" .sh).sh.txt" && echo "archived $(basename "$f")"
+done
+cp "$BASE/build/lab9-app/zlib-demo.c" "$LOGD/zlib-demo.c"
+cp "$BASE/build/zlib-1.3.1/zlib.h" "$LOGD/" 2>/dev/null
+echo
+echo "--- log dir listing ---"
+ls -l "$LOGD"
+} 2>&1 | tee "$LOGD/12-wrapup.log"

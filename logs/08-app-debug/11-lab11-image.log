@@ -1,0 +1,25 @@
+=== lab11 image rebuild 2026-12-06T22:56:25+08:00 ===
+--- rebuild squashfs (read-only root) ---
+Number of symbolic links 409
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 26
+Number of ids (unique uids + gids) 2
+Number of uids 2
+	user (1000)
+	root (0)
+Number of gids 2
+	user (1000)
+	root (0)
+-rw-r--r-- 1 root root 1306624 Dec  6 22:56 /home/user/embedded-linux-labs/images/rootfs.squashfs
+a999fa57f0e846fdf15d256173ba317104abd912ce39003aaecc8b8a81f2bfa1  /home/user/embedded-linux-labs/images/rootfs.squashfs
+squashfs size=1306624 bytes, p2 capacity=8388608 bytes
+--- write squashfs into p2 (start sector 133120) ---
+p2 written
+--- populate ext4 data partition p3 with debug build + source ---
+total 56
+-rwxr-xr-x 1 root root 45592 Dec  6 22:56 app-dbg
+-rwxr-xr-x 1 root root  4827 Dec  6 22:56 app.c
+/dev/loop0      918M  104K  855M   1% /mnt/p3
+p3 populated

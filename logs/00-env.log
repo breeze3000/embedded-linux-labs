@@ -1,0 +1,120 @@
+================================================================
+ Bootlin Embedded Linux Labs - Environment Snapshot (P0 baseline)
+================================================================
+2026-12-06T11:04:03+08:00
+
+--- WSL / distro ---
+Linux version 6.18.33.2-microsoft-standard-WSL2 (root@f1bbfb02316b) (gcc (GCC) 13.2.0, GNU ld (GNU Binutils) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026
+distro: Ubuntu 22.04.5 LTS (jammy)
+kernel: 6.18.33.2-microsoft-standard-WSL2
+arch  : x86_64 / dpkg:amd64
+cpu   : 12 vCPU
+        model name	: 13th Gen Intel(R) Core(TM) i7-1365U
+
+--- memory ---
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       501Mi        29Gi       3.0Mi       1.2Gi        30Gi
+Swap:          8.0Gi          0B       8.0Gi
+
+--- disk usage (host path) ---
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sdd       ext4 1007G  3.7G  953G   1% /
+C:\            9p    586G  391G  195G  67% /mnt/c
+D:\            9p    489G  113G  377G  23% /mnt/d
+E:\            9p    831G  605G  226G  73% /mnt/e
+
+--- build toolchain ---
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+GNU Make 4.3
+git version 2.34.1
+
+--- qemu ---
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+qemu-arm version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)
+qemu-system-arm path: /usr/bin/qemu-system-arm
+qemu-arm path       : /usr/bin/qemu-arm
+
+--- NFS server ---
+exportfs path: /usr/sbin/exportfs
+  exportfs: exportfs: could not open /var/lib/nfs/.etab.lock for locking: errno 13 (Permission denied)
+nfs-kernel-server service: active / enabled: alias
+nfsd                  749568  5
+nfs_acl                12288  1 nfsd
+
+--- TFTP server ---
+tftpd-hpa service: active / enabled: tftpd-hpa.service is not a native service, redirecting to systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install is-enabled tftpd-hpa
+enabled
+  TFTP_USERNAME="tftp"
+  TFTP_DIRECTORY="/srv/tftp"
+  TFTP_ADDRESS=":69"
+  TFTP_OPTIONS="--secure"
+
+--- installed package versions ---
+  qemu-system-arm          1:6.2+dfsg-2ubuntu6.32             install ok installed
+  qemu-user                1:6.2+dfsg-2ubuntu6.32             install ok installed
+  nfs-kernel-server        1:2.6.1-1ubuntu1.2                 install ok installed
+  tftpd-hpa                5.2+20150808-1.2build2             install ok installed
+  build-essential          12.9ubuntu3                        install ok installed
+  git                      1:2.34.1-1ubuntu1.20               install ok installed
+  bc                       1.07.1-3build1                     install ok installed
+  bison                    2:3.8.2+dfsg-1ubuntu0.22.04.1      install ok installed
+  flex                     2.6.4-8build2                      install ok installed
+  libssl-dev               3.0.2-0ubuntu1.31                  install ok installed
+  gperf                    3.1-1build1                        install ok installed
+  texinfo                  6.8-4build1                        install ok installed
+  help2man                 1.49.1                             install ok installed
+  libtool-bin              2.4.6-15build2                     install ok installed
+  libncurses5-dev          6.3-2ubuntu0.3                     install ok installed
+  libncursesw5-dev         6.3-2ubuntu0.3                     install ok installed
+  python3-dev              3.10.6-1~22.04.1                   install ok installed
+  unzip                    6.0-26ubuntu3.2                    install ok installed
+  autoconf                 2.71-2                             install ok installed
+  automake                 1:1.16.5-1.3                       install ok installed
+  gawk                     1:5.1.0-1ubuntu0.2                 install ok installed
+  gettext                  0.21-4ubuntu4                      install ok installed
+  squashfs-tools           1:4.5-3build1                      install ok installed
+  xz-utils                 5.2.5-2ubuntu1.2                   install ok installed
+  cpio                     2.13+dfsg-7ubuntu0.2               install ok installed
+  rsync                    3.2.8-0ubuntu0.22.04.1             install ok installed
+  wget                     1.21.2-2ubuntu1.5                  install ok installed
+  curl                     7.81.0-1ubuntu1.30                 install ok installed
+  dosfstools               4.2-1build3                        install ok installed
+  mtools                   4.0.33-1+really4.0.32-1build1      install ok installed
+  fdisk                    2.37.2-4ubuntu3.6                  install ok installed
+  parted                   3.4-2build1                        install ok installed
+  graphviz                 2.42.2-6ubuntu0.1                  install ok installed
+  iproute2                 5.15.0-1ubuntu2.2                  install ok installed
+  net-tools                1.60+git20181103.0eebece-1ubuntu5.4 install ok installed
+  tcpdump                  4.99.1-3ubuntu0.2                  install ok installed
+
+--- missing check ---
+  all requested packages installed
+
+--- dir layout ---
+~/embedded-linux-labs
+~/embedded-linux-labs/build
+~/embedded-linux-labs/images
+~/embedded-linux-labs/lab
+~/embedded-linux-labs/lab/lab1
+~/embedded-linux-labs/lab/lab2
+~/embedded-linux-labs/lab/lab3
+~/embedded-linux-labs/lab/lab4
+~/embedded-linux-labs/lab/lab5
+~/embedded-linux-labs/lab/lab6
+~/embedded-linux-labs/lab/lab7
+~/embedded-linux-labs/lab/lab8
+~/embedded-linux-labs/logs
+~/embedded-linux-labs/nfsroot
+================================================================
+
+--- supplementary: privileged checks (run as root) ---
+2026-12-06T11:04:26+08:00
+exportfs -v (root):
+  exportfs exit code: 0
+/etc/exports content:
+nfsd loaded: 1
+tftpd-hpa service: active
+tftp root: "/srv/tftp"
+drwxr-xr-x 2 root nogroup 4096 Dec  6 11:02 /srv/tftp

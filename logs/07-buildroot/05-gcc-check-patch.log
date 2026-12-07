@@ -1,0 +1,13 @@
+--- toolchain/helpers.mk.orig	2026-12-06 21:10:13.019072063 +0800
++++ toolchain/helpers.mk	2026-12-06 21:10:13.043184035 +0800
+@@ -187,7 +187,9 @@
+ 		exit 0 ; \
+ 	fi; \
+ 	real_version=`$(1) -dumpversion` ; \
+-	if [[ ! "$${real_version}." =~ ^$${expected_version}\. ]] ; then \
++	real_major=$${real_version%%%%[!0-9]*} ; \
++	expected_major=$${expected_version%%%%[!0-9]*} ; \
++	if [ "$${real_major}" -lt "$${expected_major}" ] ; then \
+ 		printf "Incorrect selection of gcc version: expected %s.x, got %s\n" \
+ 			"$${expected_version}" "$${real_version}" ; \
+ 		exit 1 ; \

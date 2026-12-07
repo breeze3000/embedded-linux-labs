@@ -1,0 +1,754 @@
+=== lab7 device exploration session start 2026-12-06T17:11:25+0800 ===
+qemu cmd: qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio -net tap,ifname=tap0,script=no,downscript=no -net nic,model=lan9118 -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot
+bootargs: console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+
+pulseaudio: set_sink_input_volume() failed
+pulseaudio: Reason: Invalid argument
+pulseaudio: set_sink_input_mute() failed
+pulseaudio: Reason: Invalid argument
+
+
+U-Boot 2023.01 (Dec 06 2026 - 15:20:58 +0800)
+
+DRAM:  128 MiB
+WARNING: Caches not enabled
+Core:  18 devices, 10 uclasses, devicetree: embed
+Flash: 64 MiB
+MMC:   mmci@5000: 0
+Loading Environment from FAT... OK
+In:    serial
+Out:   serial
+Err:   serial
+Net:   eth0: ethernet@3,02000000
+Hit any key to stop autoboot:  2  0 
+=> 
+[HOST-SEND] setenv ipaddr 192.168.0.100
+setenv ipaddr 192.168.0.100
+=> 
+[HOST-SEND] setenv serverip 192.168.0.1
+setenv serverip 192.168.0.1
+=> 
+[HOST-SEND] setenv bootargs console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+setenv bootargs console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+=> 
+[HOST-SEND] tftp 0x61000000 zImage
+tftp 0x61000000 zImage
+smc911x: detected LAN9118 controller
+smc911x: phy initialized
+smc911x: MAC 52:54:00:00:00:01
+Using ethernet@3,02000000 device
+TFTP from server 192.168.0.1; our IP address is 192.168.0.100
+Filename 'zImage'.
+Load address: 0x61000000
+Loading: *#################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ####################################################
+	 7.3 MiB/s
+done
+Bytes transferred = 5525688 (5450b8 hex)
+smc911x: MAC 52:54:00:00:00:01
+
+[HOST-SEND] tftp 0x62000000 vexpress-v2p-ca9.dtb
+=> tftp 0x62000000 vexpress-v2p-ca9.dtb
+smc911x: detected LAN9118 controller
+smc911x: phy initialized
+smc911x: MAC 52:54:00:00:00:01
+Using ethernet@3,02000000 device
+TFTP from server 192.168.0.1; our IP address is 192.168.0.100
+Filename 'vexpress-v2p-ca9.dtb'.
+Load address: 0x62000000
+Loading: *#
+	 1.9 MiB/s
+done
+Bytes transferred = 14081 (3701 hex)
+smc911x: MAC 52:54:00:00:00:01
+=> 
+[HOST-SEND] bootz 0x61000000 - 0x62000000
+bootz 0x61000000 - 0x62000000
+Kernel image @ 0x61000000 [ 0x000000 - 0x5450b8 ]
+## Flattened Device Tree blob at 62000000
+   Booting using the fdt blob at 0x62000000
+Working FDT set to 62000000
+   Loading Device Tree to 66b15000, end 66b1b700 ... OK
+Working FDT set to 66b15000
+
+Starting kernel ...
+
+Booting Linux on physical CPU 0x0
+Linux version 6.1.193+ (root@wsl-host) (arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0, GNU ld (crosstool-NG UNKNOWN) 2.47.20260726) #1 SMP Sun Dec  6 16:12:53 CST 2026
+CPU: ARMv7 Processor [410fc090] revision 0 (ARMv7), cr=10c5387d
+CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+OF: fdt: Machine model: V2P-CA9
+OF: fdt: Ignoring memory block 0x80000000 - 0x80000004
+Memory policy: Data cache writeback
+Reserved memory: created DMA memory pool at 0x4c000000, size 8 MiB
+OF: reserved mem: initialized node vram@4c000000, compatible id shared-dma-pool
+cma: Reserved 16 MiB at 0x67000000
+Zone ranges:
+  Normal   [mem 0x0000000060000000-0x0000000067ffffff]
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x0000000060000000-0x0000000067ffffff]
+Initmem setup node 0 [mem 0x0000000060000000-0x0000000067ffffff]
+CPU: All CPU(s) started in SVC mode.
+percpu: Embedded 15 pages/cpu s30996 r8192 d22252 u61440
+Built 1 zonelists, mobility grouping on.  Total pages: 32512
+Kernel command line: console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+printk: log_buf_len individual max cpu contribution: 4096 bytes
+printk: log_buf_len total cpu_extra contributions: 12288 bytes
+printk: log_buf_len min size: 16384 bytes
+printk: log_buf_len: 32768 bytes
+printk: early log buf free: 14784(90%)
+Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+Memory: 99936K/131072K available (8192K kernel code, 658K rwdata, 1996K rodata, 1024K init, 182K bss, 14752K reserved, 16384K cma-reserved)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+trace event string verifier disabled
+rcu: Hierarchical RCU implementation.
+rcu: 	RCU event tracing is enabled.
+rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+GIC CPU mask not found - kernel will fail to boot.
+GIC CPU mask not found - kernel will fail to boot.
+L2C: platform modifies aux control register: 0x02020000 -> 0x02420000
+L2C: DT/platform modifies aux control register: 0x02020000 -> 0x02420000
+L2C-310 enabling early BRESP for Cortex-A9
+L2C-310 full line of zeros enabled for Cortex-A9
+L2C-310 dynamic clock gating disabled, standby mode disabled
+L2C-310 cache controller enabled, 8 ways, 128 kB
+L2C-310: CACHE_ID 0x410000c8, AUX_CTRL 0x46420001
+rcu: srcu_init: Setting srcu_struct sizes based on contention.
+sched_clock: 32 bits at 24MHz, resolution 41ns, wraps every 89478484971ns
+clocksource: arm,sp804: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275 ns
+smp_twd: clock not found -2
+Console: colour dummy device 80x30
+Calibrating local timer... 78.70MHz.
+Calibrating delay loop... 496.43 BogoMIPS (lpj=2482176)
+CPU: Testing write buffer coherency: ok
+CPU0: Spectre v2: using BPIALL workaround
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+Setting up static identity map for 0x60100000 - 0x60100060
+rcu: Hierarchical SRCU implementation.
+rcu: 	Max phase no-delay instances is 1000.
+smp: Bringing up secondary CPUs ...
+smp: Brought up 1 node, 1 CPU
+SMP: Total of 1 processors activated (496.43 BogoMIPS).
+CPU: All CPU(s) started in SVC mode.
+devtmpfs: initialized
+VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 0
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+NET: Registered PF_NETLINK/PF_ROUTE protocol family
+DMA: preallocated 256 KiB pool for atomic coherent allocations
+cpuidle: using governor ladder
+hw-breakpoint: debug architecture 0x4 unsupported.
+Serial: AMBA PL011 UART driver
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /clcd@10020000
+/clcd@10020000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+SCSI subsystem initialized
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+/clcd@10020000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/clcd@1f000
+/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@39: Fixed dependency cycle(s) with /clcd@10020000
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+Advanced Linux Sound Architecture Driver Initialized.
+clocksource: Switched to clocksource arm,sp804
+NET: Registered PF_INET protocol family
+IP idents hash table entries: 2048 (order: 2, 16384 bytes, linear)
+tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+TCP bind hash table entries: 1024 (order: 2, 16384 bytes, linear)
+TCP: Hash tables configured (established 1024 bind 1024)
+UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+NET: Registered PF_UNIX/PF_LOCAL protocol family
+RPC: Registered named UNIX socket transport module.
+RPC: Registered udp transport module.
+RPC: Registered tcp transport module.
+RPC: Registered tcp NFSv4.1 backchannel transport module.
+hw perfevents: enabled with armv7_cortex_a9 PMU driver, 5 counters available
+workingset: timestamp_bits=30 max_order=15 bucket_order=0
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+9p: Installing v9fs 9p2000 file system support
+io scheduler mq-deadline registered
+io scheduler kyber registered
+OF: graph: no port node found in /bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000/dvi-transmitter@60
+sii902x 0-0060: supply iovcc not found, using dummy regulator
+sii902x 0-0060: supply cvcc12 not found, using dummy regulator
+simple-pm-bus bus@40000000:motherboard-bus@40000000:iofpga@7,00000000: Failed to create device link (0x180) with dcc:tcrefclk
+simple-pm-bus bus@40000000:motherboard-bus@40000000:iofpga@7,00000000: Failed to create device link (0x180) with dcc:tcrefclk
+physmap-flash 40000000.flash: physmap platform flash device: [mem 0x40000000-0x43ffffff]
+40000000.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+Intel/Sharp Extended Query Table at 0x0031
+Using buffer write method
+physmap-flash 40000000.flash: physmap platform flash device: [mem 0x44000000-0x47ffffff]
+40000000.flash: Found 2 x16 devices at 0x0 in 32-bit bank. Manufacturer ID 0x000000 Chip ID 0x000000
+Intel/Sharp Extended Query Table at 0x0031
+Using buffer write method
+Concatenating MTD devices:
+(0): "40000000.flash"
+(1): "40000000.flash"
+into device "40000000.flash"
+physmap-flash 48000000.psram: physmap platform flash device: [mem 0x48000000-0x49ffffff]
+smsc911x 4e000000.ethernet eth0: MAC Address: 52:54:00:00:00:01
+isp1760 4f000000.usb: isp1760 bus width: 32, oc: digital
+isp1760 4f000000.usb: NXP ISP1760 USB Host Controller
+isp1760 4f000000.usb: new USB bus registered, assigned bus number 1
+isp1760 4f000000.usb: Scratch test failed. 0x00000000
+isp1760 4f000000.usb: can't setup: -19
+isp1760 4f000000.usb: USB bus 1 deregistered
+usbcore: registered new interface driver usb-storage
+rtc-pl031 10017000.rtc: registered as rtc0
+rtc-pl031 10017000.rtc: setting system clock to 2026-12-06T09:11:29 UTC (1796548289)
+mmci-pl18x 10005000.mmci: Got CD GPIO
+mmci-pl18x 10005000.mmci: Got WP GPIO
+mmci-pl18x 10005000.mmci: mmc0: PL181 manf 41 rev0 at 0x10005000 irq 35,36 (pio)
+ledtrig-cpu: registered to indicate activity on CPUs
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+aaci-pl041 10004000.aaci: ARM AC'97 Interface PL041 rev0 at 0x10004000, irq 37
+aaci-pl041 10004000.aaci: FIFO 512 entries
+NET: Registered PF_PACKET protocol family
+9pnet: Installing 9P2000 support
+Registering SWP/SWPB emulation handler
+input: AT Raw Set 2 keyboard as /devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10006000.kmi/serio0/input/input0
+10009000.uart: ttyAMA0 at MMIO 0x10009000 (irq = 38, base_baud = 0) is a PL011 rev1
+mmc0: new SD card at address 4567
+mmcblk0: mmc0:4567 QEMU! 1.00 GiB 
+ mmcblk0: p1 p2 p3
+printk: console [ttyAMA0] enabled
+1000a000.uart: ttyAMA1 at MMIO 0x1000a000 (irq = 39, base_baud = 0) is a PL011 rev1
+1000b000.uart: ttyAMA2 at MMIO 0x1000b000 (irq = 40, base_baud = 0) is a PL011 rev1
+1000c000.uart: ttyAMA3 at MMIO 0x1000c000 (irq = 41, base_baud = 0) is a PL011 rev1
+drm-clcd-pl111 1001f000.clcd: assigned reserved memory node vram@4c000000
+drm-clcd-pl111 1001f000.clcd: using device-specific reserved memory
+drm-clcd-pl111 1001f000.clcd: core tile graphics present
+drm-clcd-pl111 1001f000.clcd: this device will be deactivated
+drm-clcd-pl111 1001f000.clcd: Versatile Express init failed - -19
+drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+input: ImExPS/2 Generic Explorer Mouse as /devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10007000.kmi/serio1/input/input2
+drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+Generic PHY 4e000000.ethernet-ffffffff:01: attached PHY driver (mii_bus:phy_addr=4e000000.ethernet-ffffffff:01, irq=POLL)
+smsc911x 4e000000.ethernet eth0: SMSC911x/921x identified at 0x88960000, IRQ: 30
+drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+IP-Config: Complete:
+     device=eth0, hwaddr=52:54:00:00:00:01, ipaddr=192.168.0.100, mask=255.255.255.0, gw=192.168.0.1
+     host=192.168.0.100, domain=, nis-domain=(none)
+     bootserver=192.168.0.1, rootserver=192.168.0.1, rootpath=
+clk: Disabling unused clocks
+ALSA device list:
+  #0: ARM AC'97 Interface PL041 rev0 at 0x10004000, irq 37
+VFS: Mounted root (nfs filesystem) on device 0:13.
+devtmpfs: mounted
+Freeing unused kernel image (initmem) memory: 1024K
+Run /sbin/init as init process
+rcS: pseudo filesystems mounted, system ready
+root@vexpress:~# 
+[HOST-SEND] echo LAB7_START
+echo LAB7_START
+LAB7_START
+root@vexpress:~# 
+[HOST-SEND] cat /proc/cmdline
+cat /proc/cmdline
+console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+root@vexpress:~# 
+[HOST-SEND] ls /dev | tr '\n' ' '; echo
+ls /dev | tr '\n' ' '; echo
+console cpu_dma_latency full gpiochip0 gpiochip1 gpiochip2 gpiochip3 hwrng input kmsg mem mmcblk0 mmcblk0p1 mmcblk0p2 mmcblk0p3 mtd0 mtd0ro mtd1 mtd1ro mtdblock0 mtdblock1 null ptmx ptyp0 ptyp1 ptyp2 ptyp3 ptyp4 ptyp5 ptyp6 ptyp7 ptyp8 ptyp9 ptypa ptypb ptypc ptypd ptype ptypf random rtc0 snd tty tty0 tty1 tty10 tty11 tty12 tty13 tty14 tty15 tty16 tty17 tty18 tty19 tty2 tty20 tty21 tty22 tty23 tty24 tty25 tty26 tty27 tty28 tty29 tty3 tty30 tty31 tty32 tty33 tty34 tty35 tty36 tty37 tty38 tty39 tty4 tty40 tty41 tty42 tty43 tty44 tty45 tty46 tty47 tty48 tty49 tty5 tty50 tty51 tty52 tty53 tty54 tty55 tty56 tty57 tty58 tty59 tty6 tty60 tty61 tty62 tty63 tty7 tty8 tty9 ttyAMA0 ttyAMA1 ttyAMA2 ttyAMA3 ttyp0 ttyp1 ttyp2 ttyp3 ttyp4 ttyp5 ttyp6 ttyp7 ttyp8 ttyp9 ttypa ttypb ttypc ttypd ttype ttypf ubi_ctrl urandom usbmon0 vcs vcs1 vcs2 vcsa vcsa1 vcsa2 vcsu vcsu1 vcsu2 zero 
+root@vexpress:~# 
+[HOST-SEND] ls -l /dev/console /dev/null /dev/zero /dev/ttyAMA0 /dev/tty /dev/ptmx 2>&1
+ls -l /dev/console /dev/null /dev/zero /dev/ttyAMA0 /dev/tty /d
+ev/ptmx 2>&1
+crw-rw----    1 root     root        5,   1 Jan  1  1970 [1;35m/dev/console[m
+crw-rw----    1 root     root        1,   3 Jan  1  1970 [1;35m/dev/null[m
+crw-rw----    1 root     root        5,   2 Jan  1  1970 [1;35m/dev/ptmx[m
+crw-rw----    1 root     root        5,   0 Jan  1  1970 [1;35m/dev/tty[m
+crw-rw----    1 root     root      204,  64 Dec  6 09:11 [1;35m/dev/ttyAMA0[m
+crw-rw----    1 root     root        1,   5 Jan  1  1970 [1;35m/dev/zero[m
+root@vexpress:~# 
+[HOST-SEND] ls -l /dev/mmcblk* 2>&1
+ls -l /dev/mmcblk* 2>&1
+brw-rw----    1 root     root      179,   0 Dec  6 09:11 [1;35m/dev/mmcblk0[m
+brw-rw----    1 root     root      179,   1 Dec  6 09:11 [1;35m/dev/mmcblk0p1[m
+brw-rw----    1 root     root      179,   2 Dec  6 09:11 [1;35m/dev/mmcblk0p2[m
+brw-rw----    1 root     root      179,   3 Dec  6 09:11 [1;35m/dev/mmcblk0p3[m
+root@vexpress:~# 
+[HOST-SEND] ls /dev/pty* 2>/dev/null | head -4
+ls /dev/pty* 2>/dev/null | head -4
+/dev/ptyp0
+/dev/ptyp1
+/dev/ptyp2
+/dev/ptyp3
+root@vexpress:~# 
+[HOST-SEND] cat /proc/devices
+cat /proc/devices
+Character devices:
+  1 mem
+  2 pty
+  3 ttyp
+  4 /dev/vc/0
+  4 tty
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 29 fb
+ 90 mtd
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+204 ttyAMA
+226 drm
+249 rpmb
+250 usbmon
+251 ptp
+252 pps
+253 rtc
+254 gpiochip
+
+Block devices:
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+254 virtblk
+259 blkext
+root@vexpress:~# 
+[HOST-SEND] echo LAB7_CHARDEV_WRITE_TO_TTYAMA0 > /dev/ttyAMA0
+echo LAB7_CHARDEV_WRITE_TO_TTYAMA0 > /dev/ttyAMA0
+LAB7_CHARDEV_WRITE_TO_TTYAMA0
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/zero of=/dev/null bs=1024 count=200 2>&1 | tail -1
+dd if=/dev/zero of=/dev/null bs=1024 count=200 2>&1 | tail -1
+204800 bytes (200.0KB) copied, 0.004509 seconds, 43.3MB/s
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/urandom bs=16 count=1 2>/dev/null | hexdump -C
+dd if=/dev/urandom bs=16 count=1 2>/dev/null | hexdump -C
+random: dd: uninitialized urandom read (16 bytes read)
+00000000  52 cf d1 b3 0d 00 38 90  3b 49 e4 e1 5c 17 1f 4c  |R.....8.;I..\..L|
+00000010
+root@vexpress:~# 
+[HOST-SEND] cat /proc/tty/drivers | head -8
+cat /proc/tty/drivers | head -8
+/dev/tty             /dev/tty        5       0 system:/dev/tty
+/dev/console         /dev/console    5       1 system:console
+/dev/ptmx            /dev/ptmx       5       2 system
+/dev/vc/0            /dev/vc/0       4       0 system:vtmaster
+ttyAMA               /dev/ttyAMA   204 64-77 serial
+pty_slave            /dev/pts      136 0-1048575 pty:slave
+pty_master           /dev/ptm      128 0-1048575 pty:master
+pty_slave            /dev/ttyp       3 0-15 pty:slave
+root@vexpress:~# 
+[HOST-SEND] ls -l /proc/self/fd/0 /proc/self/fd/1 2>&1
+ls -l /proc/self/fd/0 /proc/self/fd/1 2>&1
+lrwx------    1 root     root            64 Dec  6 09:11 [1;36m/proc/self/fd/0[m -> [1;35m/dev/ttyAMA0[m
+lrwx------    1 root     root            64 Dec  6 09:11 [1;36m/proc/self/fd/1[m -> [1;35m/dev/ttyAMA0[m
+root@vexpress:~# 
+[HOST-SEND] cat /proc/partitions
+cat /proc/partitions
+major minor  #blocks  name
+
+  31        0     131072 mtdblock0
+  31        1      32768 mtdblock1
+ 179        0    1048576 mmcblk0
+ 179        1      65536 mmcblk0p1
+ 179        2       8192 mmcblk0p2
+ 179        3     973824 mmcblk0p3
+root@vexpress:~# 
+[HOST-SEND] cat /sys/block/mmcblk0/dev; cat /sys/block/mmcblk0/size; cat /sys/block/mmcblk0/ro; cat /sys/block/mmcblk0/removable
+cat /sys/block/mmcblk0/dev; cat /sys/block/mmcblk0/size; cat /s
+ys/block/mmcblk0/ro; cat /sys/block/mmcblk0/removable
+179:0
+2097152
+0
+0
+root@vexpress:~# 
+[HOST-SEND] cat /sys/block/mmcblk0/queue/rotational; cat /sys/block/mmcblk0/queue/physical_block_size; cat /sys/block/mmcblk0/queue/scheduler
+cat /sys/block/mmcblk0/queue/rotational; cat /sys/block/mmcblk0
+/queue/physical_block_size; cat /sys/block/mmcblk0/queue/scheduler
+0
+512
+[mq-deadline] kyber none
+root@vexpress:~# 
+[HOST-SEND] for p in mmcblk0p1 mmcblk0p2 mmcblk0p3; do echo -n "$p start="; cat /sys/block/mmcblk0/$p/start; echo -n "$p size="; cat /sys/block/mmcblk0/$p/size; done
+for p in mmcblk0p1 mmcblk0p2 mmcblk0p3; do echo -n "$p start=";
+ cat /sys/block/mmcblk0/$p/start; echo -n "$p size="; cat /sys/block/mmcblk0/$p/
+size; done
+mmcblk0p1 start=2048
+mmcblk0p1 size=131072
+mmcblk0p2 start=133120
+mmcblk0p2 size=16384
+mmcblk0p3 start=149504
+mmcblk0p3 size=1947648
+root@vexpress:~# 
+[HOST-SEND] readlink -f /sys/block/mmcblk0
+readlink -f /sys/block/mmcblk0
+/sys/devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10005000.mmci/mmc_host/mmc0/mmc0:4567/block/mmcblk0
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/mmcblk0 bs=512 count=1 2>/dev/null | hexdump -C | head -6
+dd if=/dev/mmcblk0 bs=512 count=1 2>/dev/null | hexdump -C | he
+ad -6
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+000001b0  00 00 00 00 00 00 00 00  86 0e 5c 1f 00 00 80 20  |..........\.... |
+000001c0  21 00 0e 49 01 08 00 08  00 00 00 00 02 00 00 49  |!..I...........I|
+000001d0  02 08 83 4e 05 09 00 08  02 00 00 40 00 00 00 4e  |...N.......@...N|
+000001e0  06 09 83 8a 08 82 00 48  02 00 00 b8 1d 00 00 00  |.......H........|
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/mmcblk0 bs=512 count=1 2>/dev/null | hexdump -C | tail -8
+dd if=/dev/mmcblk0 bs=512 count=1 2>/dev/null | hexdump -C | ta
+il -8
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+000001b0  00 00 00 00 00 00 00 00  86 0e 5c 1f 00 00 80 20  |..........\.... |
+000001c0  21 00 0e 49 01 08 00 08  00 00 00 00 02 00 00 49  |!..I...........I|
+000001d0  02 08 83 4e 05 09 00 08  02 00 00 40 00 00 00 4e  |...N.......@...N|
+000001e0  06 09 83 8a 08 82 00 48  02 00 00 b8 1d 00 00 00  |.......H........|
+000001f0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 55 aa  |..............U.|
+00000200
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/mmcblk0p1 bs=512 count=1 2>/dev/null | hexdump -C | head -4
+dd if=/dev/mmcblk0p1 bs=512 count=1 2>/dev/null | hexdump -C | 
+head -4
+00000000  eb 3c 90 6d 6b 66 73 2e  66 61 74 00 02 04 04 00  |.<.mkfs.fat.....|
+00000010  02 00 02 00 00 f8 80 00  3f 00 40 00 00 08 00 00  |........?.@.....|
+00000020  e0 ff 01 00 80 00 29 7b  ef eb 38 62 6f 6f 74 20  |......){..8boot |
+00000030  20 20 20 20 20 20 46 41  54 31 36 20 20 20 0e 1f  |      FAT16   ..|
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/mmcblk0 bs=1024 skip=64 count=1 2>/dev/null | hexdump -C | head -4
+dd if=/dev/mmcblk0 bs=1024 skip=64 count=1 2>/dev/null | hexdum
+p -C | head -4
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+00000400
+root@vexpress:~# 
+[HOST-SEND] dd if=/dev/mmcblk0 bs=1024 skip=128 count=1 2>/dev/null | hexdump -C | head -4
+dd if=/dev/mmcblk0 bs=1024 skip=128 count=1 2>/dev/null | hexdu
+mp -C | head -4
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+00000400
+root@vexpress:~# 
+[HOST-SEND] ls /sys/class | tr '\n' ' '; echo
+ls /sys/class | tr '\n' ' '; echo
+ata_device ata_link ata_port backlight bdi block devlink drm graphics hwmon i2c-adapter input leds mdio_bus mem misc mmc_host mtd net power_supply pps ptp regulator rtc scsi_device scsi_disk scsi_host sound tty ubi usbmon vc virtio-ports vtconsole wakeup 
+root@vexpress:~# 
+[HOST-SEND] ls /sys/class/net
+ls /sys/class/net
+[1;36meth0[m  [1;36mlo[m
+root@vexpress:~# 
+[HOST-SEND] for f in address ifindex mtu type flags; do echo -n "eth0/$f="; cat /sys/class/net/eth0/$f; done
+for f in address ifindex mtu type flags; do echo -n "eth0/$f=";
+ cat /sys/class/net/eth0/$f; done
+eth0/address=52:54:00:00:00:01
+eth0/ifindex=2
+eth0/mtu=1500
+eth0/type=1
+eth0/flags=0x1003
+root@vexpress:~# 
+[HOST-SEND] for f in rx_bytes rx_packets rx_errors tx_bytes tx_packets tx_errors; do echo -n "eth0/$f="; cat /sys/class/net/eth0/statistics/$f; done
+for f in rx_bytes rx_packets rx_errors tx_bytes tx_packets tx_e
+rrors; do echo -n "eth0/$f="; cat /sys/class/net/eth0/statistics/$f; done
+eth0/rx_bytes=1246592
+eth0/rx_packets=1126
+eth0/rx_errors=0
+eth0/tx_bytes=153758
+eth0/tx_packets=738
+eth0/tx_errors=0
+root@vexpress:~# 
+[HOST-SEND] cat /sys/class/net/eth0/speed 2>&1; cat /sys/class/net/eth0/operstate 2>&1; cat /sys/class/net/lo/address
+cat /sys/class/net/eth0/speed 2>&1; cat /sys/class/net/eth0/ope
+rstate 2>&1; cat /sys/class/net/lo/address
+drm-clcd-pl111 10020000.clcd: DVI muxed to daughterboard 1 (core tile) CLCD
+drm-clcd-pl111 10020000.clcd: initializing Versatile Express PL111
+amba 100e0000.memory-controller: deferred probe pending
+amba 100e1000.memory-controller: deferred probe pending
+amba 100e5000.watchdog: deferred probe pending
+i2c 0-0039: deferred probe pending
+amba 1000f000.wdt: deferred probe pending
+amba 10020000.clcd: deferred probe pending
+100
+up
+00:00:00:00:00:00
+root@vexpress:~# 
+[HOST-SEND] ls /sys/class/mmc_host; ls /sys/class/mmc_host/mmc0
+ls /sys/class/mmc_host; ls /sys/class/mmc_host/mmc0
+[1;36mmmc0[m
+[1;36mdevice[m     [1;34mmmc0:4567[m  [1;34mpower[m      [1;36msubsystem[m  [0;0muevent[m
+root@vexpress:~# 
+[HOST-SEND] ls /sys/class/thermal; echo -n 'temp='; cat /sys/class/thermal/thermal_zone0/temp 2>&1; echo -n 'type='; cat /sys/class/thermal/thermal_zone0/type 2>&1
+ls /sys/class/thermal; echo -n 'temp='; cat /sys/class/thermal/
+thermal_zone0/temp 2>&1; echo -n 'type='; cat /sys/class/thermal/thermal_zone0/t
+ype 2>&1
+ls: /sys/class/thermal: No such file or directory
+temp=cat: can't open '/sys/class/thermal/thermal_zone0/temp': No such file or directory
+type=cat: can't open '/sys/class/thermal/thermal_zone0/type': No such file or directory
+root@vexpress:~# 
+[HOST-SEND] ls /sys/class/tty | tr '\n' ' '; echo
+ls /sys/class/tty | tr '\n' ' '; echo
+console ptmx ptyp0 ptyp1 ptyp2 ptyp3 ptyp4 ptyp5 ptyp6 ptyp7 ptyp8 ptyp9 ptypa ptypb ptypc ptypd ptype ptypf tty tty0 tty1 tty10 tty11 tty12 tty13 tty14 tty15 tty16 tty17 tty18 tty19 tty2 tty20 tty21 tty22 tty23 tty24 tty25 tty26 tty27 tty28 tty29 tty3 tty30 tty31 tty32 tty33 tty34 tty35 tty36 tty37 tty38 tty39 tty4 tty40 tty41 tty42 tty43 tty44 tty45 tty46 tty47 tty48 tty49 tty5 tty50 tty51 tty52 tty53 tty54 tty55 tty56 tty57 tty58 tty59 tty6 tty60 tty61 tty62 tty63 tty7 tty8 tty9 ttyAMA0 ttyAMA1 ttyAMA2 ttyAMA3 ttyp0 ttyp1 ttyp2 ttyp3 ttyp4 ttyp5 ttyp6 ttyp7 ttyp8 ttyp9 ttypa ttypb ttypc ttypd ttype ttypf 
+root@vexpress:~# 
+[HOST-SEND] ls /sys/bus/mmc/devices
+ls /sys/bus/mmc/devices
+[1;36mmmc0:4567[m
+root@vexpress:~# 
+[HOST-SEND] for f in name type oemid manfid serial date fwrev hwrev preferred_erase_size erase_size; do echo -n "$f="; cat /sys/bus/mmc/devices/mmc0:*/$f 2>/dev/null || echo NA; done
+for f in name type oemid manfid serial date fwrev hwrev preferr
+ed_erase_size erase_size; do echo -n "$f="; cat /sys/bus/mmc/devices/mmc0:*/$f 2
+>/dev/null || echo NA; done
+name=QEMU!
+type=SD
+oemid=0x5859
+manfid=0x0000aa
+serial=0xdeadbeef
+date=02/2006
+fwrev=0x1
+hwrev=0x0
+preferred_erase_size=4194304
+erase_size=512
+root@vexpress:~# 
+[HOST-SEND] cat /sys/bus/mmc/devices/mmc0:*/block/mmcblk0/size 2>/dev/null; cat /sys/bus/mmc/devices/mmc0:*/block/mmcblk0/dev 2>/dev/null
+cat /sys/bus/mmc/devices/mmc0:*/block/mmcblk0/size 2>/dev/null;
+ cat /sys/bus/mmc/devices/mmc0:*/block/mmcblk0/dev 2>/dev/null
+2097152
+179:0
+root@vexpress:~# 
+[HOST-SEND] ls /sys/devices/platform | tr '\n' ' '; echo
+ls /sys/devices/platform | tr '\n' ' '; echo
+10020000.clcd 100e0000.memory-controller 100e1000.memory-controller 100e5000.watchdog 1e000000.scu 1e000600.timer 1e000620.watchdog 1e00a000.cache-controller Fixed MDIO bus.0 bus@40000000 dcc hsb@e0000000 pmu power reg-dummy uevent 
+root@vexpress:~# 
+[HOST-SEND] ls /sys/bus/amba/devices | tr '\n' ' '; echo
+ls /sys/bus/amba/devices | tr '\n' ' '; echo
+10004000.aaci 10005000.mmci 10006000.kmi 10007000.kmi 10009000.uart 1000a000.uart 1000b000.uart 1000c000.uart 1000f000.wdt 10011000.timer 10012000.timer 10017000.rtc 1001f000.clcd 10020000.clcd 100e0000.memory-controller 100e1000.memory-controller 100e5000.watchdog 
+root@vexpress:~# 
+[HOST-SEND] ls /sys/bus/platform/devices | tr '\n' ' '; echo
+ls /sys/bus/platform/devices | tr '\n' ' '; echo
+10000000.sysreg 10002000.i2c 10016000.i2c 1001a000.compact-flash 1e000000.scu 1e000600.timer 1e000620.watchdog 1e00a000.cache-controller 40000000.flash 48000000.psram 4e000000.ethernet 4f000000.usb Fixed MDIO bus.0 alarmtimer.4.auto basic-mmio-gpio.0.auto basic-mmio-gpio.1.auto basic-mmio-gpio.2.auto bus@40000000 bus@40000000:motherboard-bus@40000000 bus@40000000:motherboard-bus@40000000:fixed-regulator-0 bus@40000000:motherboard-bus@40000000:iofpga@7,00000000 bus@40000000:motherboard-bus@40000000:leds bus@40000000:motherboard-bus@40000000:mcc bus@40000000:motherboard-bus@40000000:mcc:dvimode bus@40000000:motherboard-bus@40000000:mcc:muxfpga bus@40000000:motherboard-bus@40000000:mcc:oscclk0 bus@40000000:motherboard-bus@40000000:mcc:oscclk1 bus@40000000:motherboard-bus@40000000:mcc:oscclk2 bus@40000000:motherboard-bus@40000000:mcc:reboot bus@40000000:motherboard-bus@40000000:mcc:reset bus@40000000:motherboard-bus@40000000:mcc:shutdown bus@40000000:motherboard-bus@40000000:mcc:temp-mcc bus@40000000:motherboard-bus@40000000:mcc:volt-vio dcc dcc:amp-vd10-s2 dcc:amp-vd10-s3 dcc:clcdclk dcc:extsaxiclk dcc:power-vd10-s2 dcc:power-vd10-s3 dcc:tcrefclk dcc:volt-ddr2vtt dcc:volt-vcc1v8 dcc:volt-vcc3v3 dcc:volt-vd10 dcc:volt-vd10-s2 dcc:volt-vd10-s3 hsb@e0000000 pmu reg-dummy vexpress-syscfg.3.auto 
+root@vexpress:~# 
+[HOST-SEND] readlink -f /sys/class/net/eth0
+readlink -f /sys/class/net/eth0
+/sys/devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/4e000000.ethernet/net/eth0
+root@vexpress:~# 
+[HOST-SEND] readlink -f /sys/class/mmc_host/mmc0/mmc0:*/block/mmcblk0 2>/dev/null
+readlink -f /sys/class/mmc_host/mmc0/mmc0:*/block/mmcblk0 2>/de
+v/null
+/sys/devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10005000.mmci/mmc_host/mmc0/mmc0:4567/block/mmcblk0
+root@vexpress:~# 
+[HOST-SEND] readlink -f /sys/class/tty/ttyAMA0
+readlink -f /sys/class/tty/ttyAMA0
+/sys/devices/platform/bus@40000000/bus@40000000:motherboard-bus@40000000/bus@40000000:motherboard-bus@40000000:iofpga@7,00000000/10009000.uart/tty/ttyAMA0
+root@vexpress:~# 
+[HOST-SEND] ls /sys/devices/platform/amba | tr '\n' ' '; echo
+ls /sys/devices/platform/amba | tr '\n' ' '; echo
+ls: /sys/devices/platform/amba: No such file or directory
+
+root@vexpress:~# 
+[HOST-SEND] cat /proc/interrupts | head -12
+cat /proc/interrupts | head -12
+           CPU0       
+ 24:          6 GIC-0  34 Level     timer
+ 25:       1703 GIC-0  29 Level     twd
+ 26:          0 GIC-0  92 Level     arm-pmu
+ 27:          0 GIC-0  93 Level     arm-pmu
+ 28:          0 GIC-0  94 Level     arm-pmu
+ 29:          0 GIC-0  95 Level     arm-pmu
+ 30:        529 GIC-0  47 Level     eth0
+ 32:          8 GIC-0  44 Level     kmi-pl050
+ 33:        100 GIC-0  45 Level     kmi-pl050
+ 34:          0 GIC-0  36 Level     rtc-pl031
+ 35:         58 GIC-0  41 Level     mmci-pl18x (cmd)
+root@vexpress:~# 
+[HOST-SEND] grep -i -E 'mmci|mmc0|lan9118|smsc|pl011|uart' /proc/iomem | head -8
+grep -i -E 'mmci|mmc0|lan9118|smsc|pl011|uart' /proc/iomem | he
+ad -8
+10005000-10005fff : mmci@5000
+  10005000-10005fff : 10005000.mmci mmci@5000
+10009000-10009fff : uart@9000
+  10009000-10009fff : 10009000.uart uart@9000
+1000a000-1000afff : uart@a000
+  1000a000-1000afff : 1000a000.uart uart@a000
+1000b000-1000bfff : uart@b000
+  1000b000-1000bfff : 1000b000.uart uart@b000
+root@vexpress:~# 
+[HOST-SEND] dmesg | grep -i -E 'mmc|lan91|pl011|amba' | head -20
+dmesg | grep -i -E 'mmc|lan91|pl011|amba' | head -20
+Serial: AMBA PL011 UART driver
+mmci-pl18x 10005000.mmci: Got CD GPIO
+mmci-pl18x 10005000.mmci: Got WP GPIO
+mmci-pl18x 10005000.mmci: mmc0: PL181 manf 41 rev0 at 0x10005000 irq 35,36 (pio)
+10009000.uart: ttyAMA0 at MMIO 0x10009000 (irq = 38, base_baud = 0) is a PL011 rev1
+mmc0: new SD card at address 4567
+mmcblk0: mmc0:4567 QEMU! 1.00 GiB 
+ mmcblk0: p1 p2 p3
+1000a000.uart: ttyAMA1 at MMIO 0x1000a000 (irq = 39, base_baud = 0) is a PL011 rev1
+1000b000.uart: ttyAMA2 at MMIO 0x1000b000 (irq = 40, base_baud = 0) is a PL011 rev1
+1000c000.uart: ttyAMA3 at MMIO 0x1000c000 (irq = 41, base_baud = 0) is a PL011 rev1
+amba 100e0000.memory-controller: deferred probe pending
+amba 100e1000.memory-controller: deferred probe pending
+amba 100e5000.watchdog: deferred probe pending
+amba 1000f000.wdt: deferred probe pending
+amba 10020000.clcd: deferred probe pending
+root@vexpress:~# 
+[HOST-SEND] ls /proc/device-tree | tr '\n' ' '; echo
+ls /proc/device-tree | tr '\n' ' '; echo
+#address-cells #size-cells aliases arm,hbi arm,vexpress,site bus@40000000 cache-controller@1e00a000 chosen clcd@10020000 compatible cpus dcc hsb@e0000000 interrupt-controller@1e001000 interrupt-parent memory-controller@100e0000 memory-controller@100e1000 memory@60000000 model name pmu reserved-memory scu@1e000000 timer@100e4000 timer@1e000600 watchdog@100e5000 watchdog@1e000620 
+root@vexpress:~# 
+[HOST-SEND] tr -d '\000' < /proc/device-tree/model; echo
+tr -d '\000' < /proc/device-tree/model; echo
+V2P-CA9
+root@vexpress:~# 
+[HOST-SEND] tr -d '\000' < /proc/device-tree/compatible; echo
+tr -d '\000' < /proc/device-tree/compatible; echo
+arm,vexpress,v2p-ca9arm,vexpress
+root@vexpress:~# 
+[HOST-SEND] ls /proc/device-tree/smb | tr '\n' ' '; echo
+ls /proc/device-tree/smb | tr '\n' ' '; echo
+ls: /proc/device-tree/smb: No such file or directory
+
+root@vexpress:~# 
+[HOST-SEND] ls /proc/device-tree/smb/soc | tr '\n' ' '; echo
+ls /proc/device-tree/smb/soc | tr '\n' ' '; echo
+ls: /proc/device-tree/smb/soc: No such file or directory
+
+root@vexpress:~# 
+[HOST-SEND] ls /proc/device-tree/smb/motherboard | tr '\n' ' '; echo
+ls /proc/device-tree/smb/motherboard | tr '\n' ' '; echo
+ls: /proc/device-tree/smb/motherboard: No such file or directory
+
+root@vexpress:~# 
+[HOST-SEND] grep -rl 'arm,pl180' /proc/device-tree 2>/dev/null
+grep -rl 'arm,pl180' /proc/device-tree 2>/dev/null
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/mmci@5000/compatible
+root@vexpress:~# 
+[HOST-SEND] grep -rl 'smsc,lan9118' /proc/device-tree 2>/dev/null
+grep -rl 'smsc,lan9118' /proc/device-tree 2>/dev/null
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/ethernet@3,02000000/compatible
+root@vexpress:~# 
+[HOST-SEND] grep -rl 'arm,pl011' /proc/device-tree 2>/dev/null
+grep -rl 'arm,pl011' /proc/device-tree 2>/dev/null
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@a000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@c000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@9000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@b000/compatible
+root@vexpress:~# 
+[HOST-SEND] grep -rl 'arm,vexpress' /proc/device-tree 2>/dev/null
+grep -rl 'arm,vexpress' /proc/device-tree 2>/dev/null
+/proc/device-tree/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/psram@2,00000000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysreg@0/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysreg@0/gpio@48/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysreg@0/gpio@4c/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/sysreg@0/gpio@8/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/compact-flash@1a000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/flash@0,00000000/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/muxfpga/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/reboot/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/reset/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/shutdown/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/volt-vio/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/oscclk2/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/oscclk0/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/temp-mcc/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/dvimode/compatible
+/proc/device-tree/bus@40000000/motherboard-bus@40000000/mcc/oscclk1/compatible
+/proc/device-tree/dcc/volt-ddr2vtt/compatible
+/proc/device-tree/dcc/amp-vd10-s3/compatible
+/proc/device-tree/dcc/compatible
+/proc/device-tree/dcc/power-vd10-s2/compatible
+/proc/device-tree/dcc/volt-vd10-s3/compatible
+/proc/device-tree/dcc/extsaxiclk/compatible
+/proc/device-tree/dcc/clcdclk/compatible
+/proc/device-tree/dcc/volt-vd10/compatible
+/proc/device-tree/dcc/tcrefclk/compatible
+/proc/device-tree/dcc/amp-vd10-s2/compatible
+/proc/device-tree/dcc/power-vd10-s3/compatible
+/proc/device-tree/dcc/volt-vcc1v8/compatible
+/proc/device-tree/dcc/volt-vd10-s2/compatible
+/proc/device-tree/dcc/volt-vcc3v3/compatible
+root@vexpress:~# 
+[HOST-SEND] for d in $(ls -d /proc/device-tree/smb/soc/*mmci* /proc/device-tree/smb/soc/*serial* 2>/dev/null); do echo "== $d"; echo -n 'compatible: '; tr -d '\000' < $d/compatible; echo; echo -n 'reg: '; hexdump -C $d/reg; echo -n 'status: '; tr -d '\000' < $d/status 2>/dev/null; echo; done
+for d in $(ls -d /proc/device-tree/smb/soc/*mmci* /proc/device-
+tree/smb/soc/*serial* 2>/dev/null); do echo "== $d"; echo -n 'compatible: '; tr 
+-d '\000' < $d/compatible; echo; echo -n 'reg: '; hexdump -C $d/reg; echo -n 'st
+atus: '; tr -d '\000' < $d/status 2>/dev/null; echo; done
+root@vexpress:~# 
+[HOST-SEND] for d in $(ls -d /proc/device-tree/smb/motherboard/*ethernet* 2>/dev/null); do echo "== $d"; echo -n 'compatible: '; tr -d '\000' < $d/compatible; echo; echo -n 'reg: '; hexdump -C $d/reg; done
+for d in $(ls -d /proc/device-tree/smb/motherboard/*ethernet* 2
+>/dev/null); do echo "== $d"; echo -n 'compatible: '; tr -d '\000' < $d/compatib
+le; echo; echo -n 'reg: '; hexdump -C $d/reg; done
+root@vexpress:~# 
+[HOST-SEND] ls /proc/device-tree/aliases | tr '\n' ' '; echo
+ls /proc/device-tree/aliases | tr '\n' ' '; echo
+i2c0 i2c1 name serial0 serial1 serial2 serial3 
+root@vexpress:~# 
+[HOST-SEND] for a in /proc/device-tree/aliases/*; do echo -n "$(basename $a)="; tr -d '\000' < $a; echo; done | head -12
+for a in /proc/device-tree/aliases/*; do echo -n "$(basename $a
+)="; tr -d '\000' < $a; echo; done | head -12
+i2c0=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@16000
+i2c1=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/i2c@2000
+name=aliases
+serial0=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@9000
+serial1=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@a000
+serial2=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@b000
+serial3=/bus@40000000/motherboard-bus@40000000/iofpga@7,00000000/uart@c000
+root@vexpress:~# 
+[HOST-SEND] cat /proc/device-tree/chosen/bootargs 2>/dev/null | tr -d '\000'; echo
+cat /proc/device-tree/chosen/bootargs 2>/dev/null | tr -d '\000
+'; echo
+console=ttyAMA0 root=/dev/nfs ip=192.168.0.100:192.168.0.1:192.168.0.1:255.255.255.0::eth0:off nfsroot=192.168.0.1:/home/user/embedded-linux-labs/nfsroot,nfsvers=3,tcp rw
+root@vexpress:~# 
+[HOST-SEND] echo LAB7_VERIFY_DONE
+echo LAB7_VERIFY_DONE
+LAB7_VERIFY_DONE
+root@vexpress:~# 
+=== session end 2026-12-06T17:11:47+0800 state={'uboot': True, 'shell': True, 'done': True} ===

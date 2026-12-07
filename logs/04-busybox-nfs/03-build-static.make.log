@@ -1,0 +1,814 @@
+  SPLIT   include/autoconf.h -> include/config/*
+  GEN     include/bbconfigopts.h
+  GEN     include/common_bufsiz.h
+  GEN     include/embedded_scripts.h
+  HOSTCC  applets/usage
+  HOSTCC  applets/applet_tables
+applets/usage.c: In function ‘main’:
+applets/usage.c:52:17: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   52 |                 write(STDOUT_FILENO, usage_array[i].usage, strlen(usage_array[i].usage) + 1);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  GEN     include/usage_compressed.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  GEN     include/applet_tables.h include/NUM_APPLETS.h
+  HOSTCC  applets/usage_pod
+  CC      applets/applets.o
+  LD      applets/built-in.o
+  DOC     busybox.pod
+  DOC     BusyBox.txt
+  DOC     busybox.1
+  DOC     BusyBox.html
+  LD      archival/built-in.o
+  CC      archival/bbunzip.o
+  CC      archival/bzip2.o
+  CC      archival/chksum_and_xwrite_tar_header.o
+  CC      archival/cpio.o
+  CC      archival/dpkg_deb.o
+  LD      archival/libarchive/built-in.o
+  CC      archival/libarchive/common.o
+  CC      archival/gzip.o
+  CC      archival/libarchive/data_align.o
+  CC      archival/dpkg.o
+  LD      console-tools/built-in.o
+  CC      archival/lzop.o
+  CC      console-tools/chvt.o
+  LD      coreutils/built-in.o
+  CC      coreutils/basename.o
+  CC      archival/libarchive/data_extract_all.o
+  CC      coreutils/cat.o
+  CC      console-tools/clear.o
+archival/lzop.c: In function 'lzo1x_optimize':
+archival/lzop.c:157:69: warning: variable 'o_m3_b' set but not used [-Wunused-but-set-variable=]
+  157 |         unsigned long o_m1_a = 0, o_m1_b = 0, o_m2 = 0, o_m3_a = 0, o_m3_b = 0;
+      |                                                                     ^~~~~~
+archival/lzop.c:157:57: warning: variable 'o_m3_a' set but not used [-Wunused-but-set-variable=]
+  157 |         unsigned long o_m1_a = 0, o_m1_b = 0, o_m2 = 0, o_m3_a = 0, o_m3_b = 0;
+      |                                                         ^~~~~~
+archival/lzop.c:157:47: warning: variable 'o_m2' set but not used [-Wunused-but-set-variable=]
+  157 |         unsigned long o_m1_a = 0, o_m1_b = 0, o_m2 = 0, o_m3_a = 0, o_m3_b = 0;
+      |                                               ^~~~
+archival/lzop.c:157:35: warning: variable 'o_m1_b' set but not used [-Wunused-but-set-variable=]
+  157 |         unsigned long o_m1_a = 0, o_m1_b = 0, o_m2 = 0, o_m3_a = 0, o_m3_b = 0;
+      |                                   ^~~~~~
+archival/lzop.c:157:23: warning: variable 'o_m1_a' set but not used [-Wunused-but-set-variable=]
+  157 |         unsigned long o_m1_a = 0, o_m1_b = 0, o_m2 = 0, o_m3_a = 0, o_m3_b = 0;
+      |                       ^~~~~~
+  CC      console-tools/deallocvt.o
+  LD      coreutils/libcoreutils/built-in.o
+  CC      coreutils/libcoreutils/cp_mv_stat.o
+  CC      archival/libarchive/data_extract_to_command.o
+  CC      console-tools/dumpkmap.o
+  CC      coreutils/chgrp.o
+  CC      archival/rpm.o
+  CC      archival/libarchive/data_extract_to_stdout.o
+  CC      archival/libarchive/data_skip.o
+  LD      debianutils/built-in.o
+  CC      coreutils/libcoreutils/getopt_mk_fifo_nod.o
+  CC      console-tools/fgconsole.o
+  CC      debianutils/pipe_progress.o
+  CC      coreutils/chmod.o
+  AR      coreutils/libcoreutils/lib.a
+  CC      debianutils/run_parts.o
+  CC      archival/libarchive/decompress_bunzip2.o
+  CC      coreutils/chown.o
+  LD      klibc-utils/built-in.o
+  CC      console-tools/kbd_mode.o
+  CC      klibc-utils/resume.o
+  LD      e2fsprogs/built-in.o
+  CC      archival/libarchive/decompress_gunzip.o
+  CC      e2fsprogs/chattr.o
+  CC      debianutils/start_stop_daemon.o
+  CC      console-tools/loadfont.o
+  AR      klibc-utils/lib.a
+  CC      coreutils/chroot.o
+  CC      archival/tar.o
+  CC      debianutils/which.o
+  CC      archival/libarchive/decompress_unlzma.o
+  CC      e2fsprogs/e2fs_lib.o
+  CC      coreutils/cksum.o
+  LD      editors/built-in.o
+  CC      editors/awk.o
+  AR      debianutils/lib.a
+  CC      editors/cmp.o
+  CC      editors/diff.o
+  CC      console-tools/loadkmap.o
+  CC      editors/ed.o
+  CC      e2fsprogs/fsck.o
+  CC      coreutils/comm.o
+  CC      e2fsprogs/lsattr.o
+  CC      console-tools/openvt.o
+  CC      archival/libarchive/decompress_unxz.o
+  CC      coreutils/cp.o
+  LD      findutils/built-in.o
+  CC      editors/patch.o
+  CC      findutils/find.o
+  CC      archival/libarchive/filter_accept_all.o
+  CC      console-tools/reset.o
+  LD      init/built-in.o
+  CC      init/bootchartd.o
+  CC      coreutils/cut.o
+  LD      libbb/built-in.o
+  CC      console-tools/resize.o
+  CC      libbb/alloc_affinity.o
+  AR      e2fsprogs/lib.a
+  CC      archival/unzip.o
+  CC      init/halt.o
+  CC      libbb/appletlib.o
+  CC      coreutils/date.o
+  CC      findutils/grep.o
+  CC      console-tools/setconsole.o
+  CC      archival/libarchive/filter_accept_list.o
+  CC      findutils/xargs.o
+  CC      init/init.o
+  LD      libbb/yescrypt/built-in.o
+  CC      libbb/yescrypt/y.o
+  CC      console-tools/setkeycodes.o
+  CC      libbb/ask_confirmation.o
+  CC      libbb/auto_string.o
+  CC      coreutils/dd.o
+  CC      console-tools/setlogcons.o
+  CC      archival/libarchive/filter_accept_list_reassign.o
+  CC      archival/libarchive/filter_accept_reject_list.o
+  LD      libpwdgrp/built-in.o
+  CC      libpwdgrp/pwd_grp.o
+  CC      editors/sed.o
+  AR      archival/lib.a
+  CC      coreutils/df.o
+  CC      console-tools/showkey.o
+  CC      libbb/bb_askpass.o
+  AR      findutils/lib.a
+  CC      archival/libarchive/find_list_entry.o
+  CC      editors/vi.o
+  AR      init/lib.a
+  CC      libpwdgrp/uidgid_get.o
+  CC      coreutils/dirname.o
+  CC      archival/libarchive/get_header_ar.o
+  CC      libbb/bb_bswap_64.o
+  CC      archival/libarchive/get_header_cpio.o
+  AR      console-tools/lib.a
+  CC      libbb/bb_cat.o
+  CC      archival/libarchive/get_header_tar.o
+  CC      coreutils/dos2unix.o
+  LD      loginutils/built-in.o
+  CC      loginutils/add-remove-shell.o
+  AR      libpwdgrp/lib.a
+  CC      libbb/bb_do_delay.o
+  CC      archival/libarchive/get_header_tar_bz2.o
+  CC      coreutils/du.o
+  CC      loginutils/addgroup.o
+  CC      loginutils/adduser.o
+  LD      mailutils/built-in.o
+  CC      mailutils/mail.o
+  CC      libbb/bb_get_servname_by_port.o
+  CC      archival/libarchive/get_header_tar_gz.o
+  CC      libbb/bb_get_servport_by_name.o
+  AR      libbb/yescrypt/lib.a
+  CC      mailutils/makemime.o
+  CC      coreutils/echo.o
+  CC      archival/libarchive/get_header_tar_lzma.o
+  CC      libbb/bb_getgroups.o
+  CC      libbb/bb_getsockname.o
+  CC      loginutils/chpasswd.o
+  LD      miscutils/built-in.o
+  CC      loginutils/cryptpw.o
+  CC      miscutils/adjtimex.o
+  CC      miscutils/ascii.o
+  CC      libbb/bb_pwd.o
+  LD      modutils/built-in.o
+  CC      mailutils/popmaildir.o
+  CC      coreutils/env.o
+  CC      modutils/modinfo.o
+  CC      mailutils/reformime.o
+  CC      archival/libarchive/get_header_tar_xz.o
+  CC      coreutils/expand.o
+  CC      archival/libarchive/header_list.o
+  CC      libbb/bb_qsort.o
+  LD      networking/built-in.o
+  CC      loginutils/deluser.o
+  CC      networking/arp.o
+  CC      miscutils/bc.o
+  CC      mailutils/sendmail.o
+  CC      modutils/modprobe-small.o
+  CC      modutils/modutils.o
+  CC      archival/libarchive/header_skip.o
+  CC      libbb/bb_strtonum.o
+  CC      coreutils/expr.o
+  CC      libbb/bitops.o
+  CC      loginutils/getty.o
+  CC      archival/libarchive/header_verbose_list.o
+modutils/modutils.c: In function 'filename2modname':
+modutils/modutils.c:109:1: warning: function may return address of local variable [-Wreturn-local-addr]
+  109 | }
+      | ^
+modutils/modutils.c:88:14: note: declared here
+   88 |         char local_modname[MODULE_NAME_LEN];
+      |              ^~~~~~~~~~~~~
+  LD      networking/libiproute/built-in.o
+  CC      networking/libiproute/ip_parse_common_args.o
+  CC      libbb/c_escape.o
+  LD      networking/udhcp/built-in.o
+  CC      libbb/capability.o
+  CC      networking/udhcp/arpping.o
+  CC      archival/libarchive/init_handle.o
+  CC      networking/arping.o
+  CC      archival/libarchive/lzo1x_1.o
+  AR      mailutils/lib.a
+  CC      coreutils/factor.o
+  CC      networking/libiproute/ipaddress.o
+  CC      libbb/change_identity.o
+  CC      networking/udhcp/common.o
+  CC      loginutils/login.o
+  CC      miscutils/beep.o
+  CC      networking/libiproute/iplink.o
+  AR      modutils/lib.a
+  CC      libbb/chomp.o
+  LD      printutils/built-in.o
+  CC      printutils/lpd.o
+  CC      coreutils/false.o
+  CC      networking/brctl.o
+  CC      archival/libarchive/lzo1x_1o.o
+  CC      printutils/lpr.o
+  CC      loginutils/passwd.o
+  CC      libbb/common_bufsiz.o
+  CC      coreutils/fold.o
+  CC      libbb/compare_string_array.o
+  CC      networking/udhcp/d6_dhcpc.o
+  CC      archival/libarchive/lzo1x_d.o
+  CC      loginutils/su.o
+  AR      printutils/lib.a
+  CC      networking/dnsd.o
+  CC      libbb/concat_path_file.o
+  CC      coreutils/head.o
+  CC      loginutils/sulogin.o
+  CC      coreutils/hostid.o
+  CC      networking/udhcp/d6_packet.o
+  CC      networking/ether-wake.o
+  CC      libbb/concat_subpath_file.o
+  CC      networking/libiproute/ipneigh.o
+  CC      archival/libarchive/open_transformer.o
+  CC      coreutils/id.o
+  CC      loginutils/vlock.o
+  CC      miscutils/chat.o
+  CC      miscutils/conspy.o
+  CC      libbb/const_hack.o
+  CC      networking/libiproute/iproute.o
+  CC      networking/ftpd.o
+  AR      loginutils/lib.a
+  CC      archival/libarchive/seek_by_jump.o
+  CC      libbb/copy_file.o
+  CC      coreutils/install.o
+  CC      networking/libiproute/iprule.o
+  CC      networking/udhcp/d6_socket.o
+  CC      miscutils/crond.o
+  CC      networking/ftpgetput.o
+  CC      archival/libarchive/seek_by_read.o
+  CC      networking/udhcp/dhcpc.o
+  CC      coreutils/link.o
+  CC      libbb/copyfd.o
+  AR      editors/lib.a
+  CC      networking/hostname.o
+  LD      procps/built-in.o
+  CC      procps/free.o
+  CC      archival/libarchive/unpack_ar_archive.o
+  CC      networking/udhcp/dhcpd.o
+  CC      coreutils/ln.o
+  CC      procps/fuser.o
+  CC      archival/libarchive/unsafe_prefix.o
+  CC      libbb/correct_password.o
+  CC      networking/httpd.o
+  CC      coreutils/logname.o
+  CC      networking/ifconfig.o
+  CC      networking/libiproute/iptunnel.o
+  CC      archival/libarchive/unsafe_symlink_target.o
+  CC      networking/libiproute/libnetlink.o
+  CC      libbb/crc32.o
+  CC      coreutils/ls.o
+  CC      networking/libiproute/ll_addr.o
+  CC      procps/iostat.o
+  AR      archival/libarchive/lib.a
+  CC      networking/udhcp/dhcprelay.o
+  CC      libbb/default_error_retval.o
+  CC      networking/ifenslave.o
+  CC      networking/libiproute/ll_map.o
+  CC      miscutils/crontab.o
+  CC      coreutils/md5_sha1_sum.o
+  CC      procps/kill.o
+  CC      coreutils/mkdir.o
+  CC      libbb/device_open.o
+  CC      networking/libiproute/ll_proto.o
+  CC      libbb/dump.o
+  CC      networking/udhcp/domain_codec.o
+  LD      runit/built-in.o
+  CC      runit/chpst.o
+  CC      procps/lsof.o
+  CC      networking/ifplugd.o
+  CC      networking/ifupdown.o
+  CC      runit/runsv.o
+  CC      networking/libiproute/ll_types.o
+  CC      networking/udhcp/dumpleases.o
+  CC      procps/mpstat.o
+  CC      networking/udhcp/packet.o
+  CC      networking/libiproute/rt_names.o
+  CC      coreutils/mkfifo.o
+  CC      miscutils/devmem.o
+  LD      selinux/built-in.o
+  AR      selinux/lib.a
+  CC      libbb/duration.o
+  CC      networking/inetd.o
+  CC      networking/udhcp/signalpipe.o
+  CC      coreutils/mknod.o
+  CC      coreutils/mktemp.o
+  CC      networking/libiproute/rtm_map.o
+  CC      miscutils/fbsplash.o
+  CC      runit/runsvdir.o
+  CC      libbb/endofname.o
+  LD      shell/built-in.o
+  CC      shell/ash.o
+  CC      procps/nmeter.o
+  CC      networking/udhcp/socket.o
+  CC      networking/libiproute/utils.o
+  CC      networking/interface.o
+  CC      coreutils/mv.o
+  CC      libbb/executable.o
+  CC      miscutils/getfattr.o
+  CC      runit/sv.o
+  CC      coreutils/nice.o
+  CC      coreutils/nl.o
+  AR      networking/udhcp/lib.a
+  CC      shell/ash_ptr_hack.o
+  AR      networking/libiproute/lib.a
+  CC      libbb/fclose_nonstdin.o
+  LD      sysklogd/built-in.o
+  CC      sysklogd/klogd.o
+  CC      runit/svlogd.o
+  CC      networking/ip.o
+  CC      miscutils/hdparm.o
+  CC      libbb/fflush_stdout_and_exit.o
+  CC      procps/pgrep.o
+  CC      sysklogd/logread.o
+  CC      coreutils/nohup.o
+  LD      util-linux/built-in.o
+  CC      util-linux/acpid.o
+  CC      libbb/fgets_str.o
+  CC      shell/cttyhack.o
+  CC      procps/pidof.o
+  CC      sysklogd/syslogd_and_logger.o
+  CC      networking/ipcalc.o
+  CC      coreutils/nproc.o
+  CC      libbb/find_mount_point.o
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   53 | static const CODE *const bb_prioritynames = prioritynames;
+      |                                             ^~~~~~~~~~~~~
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:53:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   54 | static const CODE *const bb_facilitynames = facilitynames;
+      |                                             ^~~~~~~~~~~~~
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+sysklogd/syslogd_and_logger.c:54:45: warning: initialization discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+  CC      networking/isrv.o
+  CC      util-linux/blkdiscard.o
+  CC      util-linux/blkid.o
+  CC      coreutils/od.o
+  LD      util-linux/volume_id/built-in.o
+  CC      util-linux/volume_id/bcache.o
+  CC      procps/pmap.o
+  CC      libbb/find_pid_by_name.o
+  CC      procps/powertop.o
+  CC      miscutils/hexedit.o
+  CC      util-linux/blockdev.o
+  CC      util-linux/volume_id/btrfs.o
+  CC      libbb/find_root_device.o
+  CC      util-linux/cal.o
+  CC      util-linux/volume_id/cramfs.o
+procps/powertop.c: In function 'read_cstate_counts':
+procps/powertop.c:181:34: warning: '%s' directive writing up to 255 bytes into a region of size 171 [-Wformat-overflow=]
+  181 |                 sprintf(buf, "%s/%s/power", "/proc/acpi/processor", d->d_name);
+      |                                  ^~
+procps/powertop.c:181:17: note: 'sprintf' output between 28 and 283 bytes into a destination of size 192
+  181 |                 sprintf(buf, "%s/%s/power", "/proc/acpi/processor", d->d_name);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC      networking/isrv_identd.o
+  CC      coreutils/paste.o
+  CC      util-linux/chrt.o
+  CC      util-linux/volume_id/erofs.o
+  CC      libbb/full_write.o
+  AR      sysklogd/lib.a
+  AR      runit/lib.a
+  CC      libbb/get_console.o
+  CC      shell/hush.o
+  CC      procps/ps.o
+  CC      networking/nameif.o
+  CC      util-linux/volume_id/exfat.o
+  CC      networking/nbd-client.o
+  CC      miscutils/i2c_tools.o
+  CC      miscutils/less.o
+  CC      coreutils/printenv.o
+shell/hush.c: In function 'free_pipe':
+shell/hush.c:3848:37: warning: variable 'a' set but not used [-Wunused-but-set-variable=]
+ 3848 |                                 int a;
+      |                                     ^
+  CC      networking/nc.o
+  CC      util-linux/volume_id/ext.o
+  CC      util-linux/dmesg.o
+  CC      networking/netstat.o
+  CC      libbb/get_cpu_count.o
+  CC      shell/match.o
+  CC      util-linux/eject.o
+shell/hush.c: In function 'expand_one_var':
+shell/hush.c:7188:15: warning: 'exp_word' is used uninitialized [-Wuninitialized]
+ 7188 |         char *exp_word = exp_word; /* for compiler */
+      |               ^~~~~~~~
+shell/hush.c:7188:15: note: 'exp_word' was declared here
+ 7188 |         char *exp_word = exp_word; /* for compiler */
+      |               ^~~~~~~~
+  CC      util-linux/volume_id/f2fs.o
+  CC      coreutils/printf.o
+  CC      libbb/get_last_path_component.o
+  CC      procps/pstree.o
+  CC      miscutils/lsscsi.o
+miscutils/i2c_tools.c: In function 'list_i2c_busses_and_exit':
+miscutils/i2c_tools.c:1152:46: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1152 |                 snprintf(path, NAME_MAX, "%s/%s/name",
+      |                                              ^~
+miscutils/i2c_tools.c:1152:17: note: 'snprintf' output between 25 and 280 bytes into a destination of size 255
+ 1152 |                 snprintf(path, NAME_MAX, "%s/%s/name",
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1153 |                          i2cdev_path, de->d_name);
+      |                          ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1157:38: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1157 |                                  "%s/%s/device/name",
+      |                                      ^~
+miscutils/i2c_tools.c:1156:25: note: 'snprintf' output between 32 and 287 bytes into a destination of size 255
+ 1156 |                         snprintf(path, NAME_MAX,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1157 |                                  "%s/%s/device/name",
+      |                                  ~~~~~~~~~~~~~~~~~~~~
+ 1158 |                                  i2cdev_path, de->d_name);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1165:38: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1165 |                                  "%s/%s/device/name",
+      |                                      ^~
+miscutils/i2c_tools.c:1164:25: note: 'snprintf' output between 32 and 287 bytes into a destination of size 255
+ 1164 |                         snprintf(path, NAME_MAX,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1165 |                                  "%s/%s/device/name",
+      |                                  ~~~~~~~~~~~~~~~~~~~~
+ 1166 |                                  i2cdev_path, de->d_name);
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/i2c_tools.c:1177:54: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size 236 [-Wformat-truncation=]
+ 1177 |                                                  "%s/%s/device/%s/name",
+      |                                                      ^~
+miscutils/i2c_tools.c:1176:41: note: 'snprintf' output between 33 and 543 bytes into a destination of size 255
+ 1176 |                                         snprintf(path, NAME_MAX,
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~
+ 1177 |                                                  "%s/%s/device/%s/name",
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~~~
+ 1178 |                                                  i2cdev_path, de->d_name,
+      |                                                  ~~~~~~~~~~~~~~~~~~~~~~~~
+ 1179 |                                                  subde->d_name);
+      |                                                  ~~~~~~~~~~~~~~
+  CC      util-linux/volume_id/fat.o
+  CC      util-linux/fallocate.o
+  CC      coreutils/pwd.o
+  CC      networking/nslookup.o
+  CC      libbb/get_line_from_file.o
+  CC      util-linux/volume_id/get_devname.o
+miscutils/less.c: In function 'read_lines':
+miscutils/less.c:644:17: warning: 'fdflags' may be used uninitialized [-Wmaybe-uninitialized]
+  644 |                 fcntl(STDIN_FILENO, F_SETFL, fdflags);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+miscutils/less.c:472:33: note: 'fdflags' was declared here
+  472 |         int ndelay_set, eagain, fdflags;
+      |                                 ^~~~~~~
+  CC      util-linux/fatattr.o
+  CC      networking/ntpd.o
+  CC      libbb/get_shell_name.o
+  CC      libbb/get_volsize.o
+  CC      coreutils/readlink.o
+  CC      procps/pwdx.o
+  CC      util-linux/fbset.o
+  CC      util-linux/volume_id/hfs.o
+networking/ntpd.c: In function 'select_and_cluster':
+networking/ntpd.c:1399:27: warning: variable 'y' set but not used [-Wunused-but-set-variable=]
+ 1399 |                 double x, y, z, w;
+      |                           ^
+  CC      libbb/getopt32.o
+  CC      procps/smemcap.o
+  CC      shell/math.o
+  CC      coreutils/realpath.o
+  CC      networking/parse_pasv_epsv.o
+  CC      util-linux/volume_id/iso9660.o
+  CC      coreutils/rm.o
+  CC      procps/sysctl.o
+  CC      networking/ping.o
+  CC      util-linux/fdformat.o
+  CC      procps/top.o
+  CC      coreutils/rmdir.o
+  CC      util-linux/volume_id/jfs.o
+  CC      libbb/getopt_allopts.o
+  CC      util-linux/fdisk.o
+  CC      coreutils/seq.o
+  CC      util-linux/volume_id/lfs.o
+  CC      miscutils/makedevs.o
+  CC      libbb/getpty.o
+  CC      shell/random.o
+  CC      util-linux/findfs.o
+  CC      shell/shell_common.o
+  CC      coreutils/shred.o
+  CC      libbb/hash_hmac.o
+  CC      coreutils/shuf.o
+  CC      util-linux/volume_id/linux_raid.o
+  CC      miscutils/man.o
+  CC      miscutils/microcom.o
+  CC      networking/pscan.o
+  CC      libbb/hash_md5_sha.o
+  CC      miscutils/mt.o
+  CC      util-linux/volume_id/linux_swap.o
+  CC      procps/uptime.o
+  CC      coreutils/sleep.o
+  CC      util-linux/flock.o
+  CC      util-linux/volume_id/luks.o
+  CC      networking/route.o
+  AS      libbb/hash_sha1_hwaccel_x86-32.o
+  CC      coreutils/sort.o
+  CC      coreutils/split.o
+  CC      miscutils/nandwrite.o
+  AS      libbb/hash_sha1_hwaccel_x86-64.o
+  CC      procps/vmstat.o
+  CC      util-linux/volume_id/minix.o
+  AS      libbb/hash_sha1_x86-64.o
+  CC      networking/slattach.o
+  CC      coreutils/stat.o
+  CC      miscutils/partprobe.o
+  CC      util-linux/volume_id/nilfs.o
+  CC      libbb/hash_sha256_block.o
+  CC      procps/watch.o
+  CC      miscutils/raidautorun.o
+  CC      util-linux/volume_id/ntfs.o
+  CC      util-linux/freeramdisk.o
+  CC      coreutils/stty.o
+  CC      networking/ssl_client.o
+  AS      libbb/hash_sha256_hwaccel_x86-32.o
+  AR      procps/lib.a
+  CC      networking/ssl_server.o
+  CC      miscutils/readahead.o
+  AS      libbb/hash_sha256_hwaccel_x86-64.o
+  CC      networking/tcpudp.o
+  CC      util-linux/volume_id/ocfs2.o
+  CC      networking/tcpudp_perhost.o
+  CC      util-linux/fsck_minix.o
+  CC      libbb/herror_msg.o
+  CC      libbb/human_readable.o
+  CC      miscutils/runlevel.o
+  CC      miscutils/rx.o
+  CC      coreutils/sum.o
+  CC      util-linux/fsfreeze.o
+  CC      util-linux/volume_id/reiserfs.o
+  CC      networking/telnet.o
+  CC      coreutils/sync.o
+  CC      util-linux/fstrim.o
+  CC      util-linux/volume_id/romfs.o
+  CC      libbb/in_ether.o
+  CC      miscutils/seedrng.o
+  CC      networking/telnetd.o
+  CC      coreutils/tac.o
+  CC      libbb/inet_cksum.o
+  CC      miscutils/setfattr.o
+  CC      util-linux/volume_id/squashfs.o
+  CC      networking/tftp.o
+  CC      util-linux/getopt.o
+  CC      util-linux/volume_id/sysv.o
+networking/tftp.c: In function 'tftpd_main':
+networking/tftp.c:886:15: warning: 'local_file' is used uninitialized [-Wuninitialized]
+  886 |         char *local_file = local_file;
+      |               ^~~~~~~~~~
+networking/tftp.c:886:15: note: 'local_file' was declared here
+  886 |         char *local_file = local_file;
+      |               ^~~~~~~~~~
+  CC      libbb/inet_common.o
+  CC      networking/tls.o
+  CC      coreutils/tail.o
+  CC      miscutils/setserial.o
+  CC      coreutils/tee.o
+  CC      util-linux/volume_id/ubifs.o
+  CC      util-linux/hexdump.o
+  CC      libbb/inode_hash.o
+  CC      networking/tls_aes.o
+  CC      miscutils/strings.o
+  CC      util-linux/volume_id/udf.o
+  CC      util-linux/hexdump_xxd.o
+  CC      networking/tls_aesgcm.o
+  CC      coreutils/test.o
+  CC      libbb/ioloop.o
+  CC      util-linux/volume_id/util.o
+  CC      miscutils/time.o
+  CC      libbb/isdirectory.o
+  CC      coreutils/test_ptr_hack.o
+  CC      networking/tls_fe.o
+  CC      util-linux/hwclock.o
+  CC      miscutils/tree.o
+  CC      libbb/isqrt.o
+  CC      coreutils/timeout.o
+  CC      util-linux/volume_id/volume_id.o
+  CC      miscutils/ts.o
+  CC      coreutils/touch.o
+  CC      util-linux/volume_id/xfs.o
+  CC      miscutils/ttysize.o
+  CC      libbb/iterate_on_dir.o
+  CC      util-linux/ionice.o
+  CC      networking/tls_pstm.o
+  CC      coreutils/tr.o
+  CC      miscutils/ubi_tools.o
+  AR      util-linux/volume_id/lib.a
+  CC      util-linux/ipcrm.o
+  CC      networking/tls_pstm_montgomery_reduce.o
+  CC      coreutils/true.o
+  CC      coreutils/truncate.o
+  CC      miscutils/ubirename.o
+  CC      libbb/kernel_version.o
+  CC      networking/tls_pstm_mul_comba.o
+  CC      coreutils/tsort.o
+  CC      util-linux/ipcs.o
+  CC      libbb/last_char_is.o
+  CC      miscutils/volname.o
+  CC      coreutils/tty.o
+  CC      libbb/lineedit.o
+  CC      coreutils/uname.o
+  CC      coreutils/uniq.o
+  CC      miscutils/watchdog.o
+  CC      libbb/lineedit_ptr_hack.o
+  CC      networking/tls_pstm_sqr_comba.o
+  CC      coreutils/unlink.o
+  CC      util-linux/last_fancy.o
+  CC      coreutils/usleep.o
+  CC      networking/tls_rsa.o
+  CC      coreutils/uudecode.o
+  CC      networking/tls_sp_c32.o
+  CC      util-linux/losetup.o
+  CC      util-linux/lsblk.o
+  AR      miscutils/lib.a
+  CC      coreutils/wc.o
+  CC      coreutils/uuencode.o
+  CC      libbb/llist.o
+  CC      libbb/logenv.o
+  CC      libbb/login.o
+  CC      util-linux/lspci.o
+  CC      networking/traceroute.o
+  CC      networking/tunctl.o
+  CC      util-linux/lsusb.o
+  CC      util-linux/mdev.o
+  CC      coreutils/who.o
+  CC      networking/vconfig.o
+  CC      util-linux/mesg.o
+  CC      libbb/loop.o
+  CC      libbb/make_directory.o
+  CC      coreutils/whoami.o
+  CC      util-linux/mkfs_ext2.o
+  CC      libbb/makedev.o
+  CC      networking/wget.o
+  CC      coreutils/yes.o
+  CC      libbb/match_fstype.o
+  CC      networking/whois.o
+  CC      util-linux/mkfs_minix.o
+  CC      libbb/messages.o
+  CC      util-linux/mkfs_vfat.o
+  AR      shell/lib.a
+  CC      libbb/missing_syscalls.o
+  CC      networking/zcip.o
+  AR      coreutils/lib.a
+  CC      libbb/mode_string.o
+  CC      libbb/nuke_str.o
+  CC      libbb/obscure.o
+  CC      util-linux/mkswap.o
+  CC      util-linux/more.o
+  CC      libbb/parse_config.o
+  CC      libbb/parse_mode.o
+  CC      util-linux/mount.o
+  CC      libbb/percent_decode.o
+  CC      libbb/perror_msg.o
+  CC      util-linux/mountpoint.o
+  CC      libbb/perror_nomsg.o
+  CC      util-linux/nsenter.o
+  CC      libbb/perror_nomsg_and_die.o
+  CC      libbb/pidfile.o
+  CC      util-linux/pivot_root.o
+  CC      libbb/platform.o
+  CC      util-linux/rdate.o
+  CC      util-linux/rdev.o
+  CC      util-linux/readprofile.o
+  CC      libbb/poll_with_signals.o
+  AR      networking/lib.a
+  CC      util-linux/renice.o
+  CC      libbb/popcnt.o
+  CC      util-linux/rev.o
+  CC      util-linux/rtcwake.o
+  CC      libbb/print_flags.o
+  CC      util-linux/script.o
+  CC      libbb/print_numbered_lines.o
+  CC      util-linux/scriptreplay.o
+  CC      util-linux/setarch.o
+  CC      util-linux/setpriv.o
+  CC      util-linux/setsid.o
+  CC      libbb/printable.o
+  CC      util-linux/swaponoff.o
+  CC      util-linux/switch_root.o
+  CC      libbb/printable_string.o
+  CC      libbb/process_escape_sequence.o
+  CC      util-linux/taskset.o
+  CC      libbb/procps.o
+  CC      libbb/progress.o
+  CC      libbb/ptr_to_globals.o
+  CC      util-linux/uevent.o
+  CC      util-linux/umount.o
+  CC      util-linux/unshare.o
+  CC      libbb/pw_encrypt.o
+  CC      util-linux/uuidgen.o
+libbb/procps.c:148:27: warning: 'fast_strtoull_10' defined but not used [-Wunused-function]
+  148 | static unsigned long long fast_strtoull_10(char **endptr)
+      |                           ^~~~~~~~~~~~~~~~
+  CC      util-linux/wall.o
+  CC      libbb/read.o
+  CC      libbb/read_key.o
+  CC      libbb/read_printf.o
+  CC      libbb/recursive_action.o
+  CC      libbb/remove_file.o
+  CC      libbb/replace.o
+  CC      libbb/rtc.o
+  CC      libbb/run_shell.o
+  AR      util-linux/lib.a
+  CC      libbb/safe_gethostname.o
+  CC      libbb/safe_poll.o
+  CC      libbb/safe_strncpy.o
+  CC      libbb/safe_write.o
+  CC      libbb/securetty.o
+  CC      libbb/setup_environment.o
+  CC      libbb/signals.o
+  CC      libbb/simplify_path.o
+  CC      libbb/skip_whitespace.o
+  CC      libbb/single_argv.o
+  CC      libbb/speed_table.o
+  CC      libbb/str_tolower.o
+  CC      libbb/strrstr.o
+  CC      libbb/sysconf.o
+  CC      libbb/time.o
+  CC      libbb/trim.o
+  CC      libbb/u_signal_names.o
+  CC      libbb/ubi.o
+  CC      libbb/udp_io.o
+  CC      libbb/unicode.o
+  CC      libbb/update_passwd.o
+  CC      libbb/utmp.o
+  CC      libbb/uuencode.o
+  CC      libbb/verror_msg.o
+  CC      libbb/vfork_daemon_rexec.o
+  CC      libbb/warn_ignoring_args.o
+  CC      libbb/wfopen.o
+  CC      libbb/wfopen_input.o
+  CC      libbb/write.o
+  CC      libbb/xatonum.o
+  CC      libbb/xconnect.o
+  CC      libbb/xfunc_die.o
+  CC      libbb/xfuncs.o
+  CC      libbb/xfuncs_printf.o
+  CC      libbb/xgetcwd.o
+  CC      libbb/xgethostbyname.o
+  CC      libbb/xreadlink.o
+  CC      libbb/xrealloc_vector.o
+  CC      libbb/xregcomp.o
+  AR      libbb/lib.a
+  LINK    busybox_unstripped
+Trying libraries: crypt m resolv rt
+ Library crypt is not needed, excluding it
+ Library m is not needed, excluding it
+ Library resolv is not needed, excluding it
+ Library rt is not needed, excluding it
+Final link with: <none>

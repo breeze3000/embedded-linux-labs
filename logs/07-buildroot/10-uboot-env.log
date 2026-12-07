@@ -1,0 +1,82 @@
+pulseaudio: set_sink_input_volume() failed
+pulseaudio: Reason: Invalid argument
+pulseaudio: set_sink_input_mute() failed
+pulseaudio: Reason: Invalid argument
+
+
+U-Boot 2023.01 (Dec 06 2026 - 15:20:58 +0800)
+
+DRAM:  128 MiB
+WARNING: Caches not enabled
+Core:  18 devices, 10 uclasses, devicetree: embed
+Flash: 64 MiB
+MMC:   mmci@5000: 0
+Loading Environment from FAT... OK
+In:    serial
+Out:   serial
+Err:   serial
+Net:   smc911x: Invalid chip endian 0x00000000
+No ethernet found.
+
+Hit any key to stop autoboot:  2  1  0 
+MMC Device 1 not found
+no mmc device at slot 1
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+14081 bytes read in 25 ms (549.8 KiB/s)
+Working FDT set to 60000000
+7[r[999;999H[6n8No EFI system partition
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+BootOrder not defined
+EFI boot manager: Cannot load any image
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+No ethernet found.
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+missing environment variable: pxefile_addr_r
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+No ethernet found.
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+No ethernet found.
+smc911x: Invalid chip endian 0x00000000
+smc911x: Invalid chip endian 0x00000000
+cp - memory copy
+
+Usage:
+cp [.b, .w, .l, .q] source target count
+Wrong Image Format for bootm command
+ERROR: can't get kernel image!
+=> 
+=> setenv bootargs 'console=ttyAMA0 root=/dev/mmcblk0p2 rootwait rw'
+=> setenv bootcmd 'fatload mmc 0:1 0x61000000 zImage; fatload mmc 0:1 0x62000000 vexpress-v2p-ca9.dtb; bootz 0x61000000 - 0x62000000'
+=> saveenv
+Saving Environment to FAT... OK
+=> printenv bootcmd bootargs
+bootcmd=fatload mmc 0:1 0x61000000 zImage; fatload mmc 0:1 0x62000000 vexpress-v2p-ca9.dtb; bootz 0x61000000 - 0x62000000
+bootargs=console=ttyAMA0 root=/dev/mmcblk0p2 rootwait rw
+=> qemu-system-arm: terminating on signal 15 from pid 428 (timeout)

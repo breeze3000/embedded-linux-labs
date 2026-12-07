@@ -1,0 +1,13 @@
+=== extract 2026-12-06T21:06:00+08:00 ===
+BR2_VERSION: export BR2_VERSION := 2023.02.11
+--- external toolchain GCC/headers options ---
+
+--- custom toolchain C library options ---
+86:config BR2_TOOLCHAIN_EXTERNAL_GLIBC
+90:config BR2_TOOLCHAIN_EXTERNAL_UCLIBC
+94:config BR2_TOOLCHAIN_EXTERNAL_MUSL
+--- version check code ---
+--- dependencies check (read only) ---
+
+Your PATH contains spaces, TABs, and/or newline (\n) characters.
+This doesn't work. Fix you PATH.

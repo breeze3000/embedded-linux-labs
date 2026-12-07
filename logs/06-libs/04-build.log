@@ -1,0 +1,75 @@
+=== zlib rebuild: both static + shared 2026-12-06T19:32:26+08:00 ===
+--- configure (--prefix=/usr, default = static + shared) ---
+Checking for shared library support...
+Building shared library libz.so.1.3.1 with arm-linux-gcc.
+Checking for size_t... Yes.
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+Checking for strerror... Yes.
+Checking for unistd.h... Yes.
+Checking for stdarg.h... Yes.
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+Checking for vsnprintf() in stdio.h... Yes.
+Checking for return value of vsnprintf()... Yes.
+Checking for attribute(visibility) support... Yes.
+
+CC=arm-linux-gcc
+CFLAGS=-O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN
+LDSHARED=arm-linux-gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map
+SHAREDLIB=libz.so
+SHAREDLIBV=libz.so.1.3.1
+SHAREDLIBM=libz.so.1
+LDSHAREDLIBC=-lc
+prefix =/usr
+
+--- make ---
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -I. -D_FILE_OFFSET_BITS=64 -c -o minigzip64.o test/minigzip.c
+arm-linux-ar rc libz.a adler32.o crc32.o deflate.o infback.o inffast.o inflate.o inftrees.o trees.o zutil.o compress.o uncompr.o gzclose.o gzlib.o gzread.o gzwrite.o 
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN  -o example example.o -L. libz.a
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN  -o minigzip minigzip.o -L. libz.a
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN  -o example64 example64.o -L. libz.a
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN  -o minigzip64 minigzip64.o -L. libz.a
+arm-linux-gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -O2 -fPIC -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -o libz.so.1.3.1 adler32.lo crc32.lo deflate.lo infback.lo inffast.lo inflate.lo inftrees.lo trees.lo zutil.lo compress.lo uncompr.lo gzclose.lo gzlib.lo gzread.lo gzwrite.lo  -lc 
+rm -f libz.so libz.so.1
+ln -s libz.so.1.3.1 libz.so
+ln -s libz.so.1.3.1 libz.so.1
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -o examplesh example.o  -L. libz.so.1.3.1
+arm-linux-gcc -O2 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -o minigzipsh minigzip.o  -L. libz.so.1.3.1
+
+--- artifacts ---
+-rw-r--r-- 1 root root 96076 Dec  6 19:32 libz.a
+lrwxrwxrwx 1 root root    13 Dec  6 19:32 libz.so -> libz.so.1.3.1
+lrwxrwxrwx 1 root root    13 Dec  6 19:32 libz.so.1 -> libz.so.1.3.1
+-rwxr-xr-x 1 root root 94812 Dec  6 19:32 libz.so.1.3.1
+libz.a: current ar archive
+libz.so.1.3.1: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, with debug_info, not stripped
+
+--- ELF details of shared lib ---
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libz.so.1]
+
+--- install to staging ---
+rm -f /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.a
+cp libz.a /home/user/embedded-linux-labs/build/staging-zlib/usr/lib
+chmod 644 /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.a
+cp libz.so.1.3.1 /home/user/embedded-linux-labs/build/staging-zlib/usr/lib
+chmod 755 /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.so.1.3.1
+rm -f /home/user/embedded-linux-labs/build/staging-zlib/usr/share/man/man3/zlib.3
+cp zlib.3 /home/user/embedded-linux-labs/build/staging-zlib/usr/share/man/man3
+chmod 644 /home/user/embedded-linux-labs/build/staging-zlib/usr/share/man/man3/zlib.3
+rm -f /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/pkgconfig/zlib.pc
+cp zlib.pc /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/pkgconfig
+chmod 644 /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/pkgconfig/zlib.pc
+rm -f /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zlib.h /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zconf.h
+cp zlib.h zconf.h /home/user/embedded-linux-labs/build/staging-zlib/usr/include
+chmod 644 /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zlib.h /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zconf.h
+
+--- staging content ---
+     16464  /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zconf.h -> 
+     96829  /home/user/embedded-linux-labs/build/staging-zlib/usr/include/zlib.h -> 
+     96076  /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.a -> 
+        13  /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.so -> libz.so.1.3.1
+        13  /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.so.1 -> libz.so.1.3.1
+     94812  /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/libz.so.1.3.1 -> 
+       252  /home/user/embedded-linux-labs/build/staging-zlib/usr/lib/pkgconfig/zlib.pc -> 
+      4476  /home/user/embedded-linux-labs/build/staging-zlib/usr/share/man/man3/zlib.3 -> 

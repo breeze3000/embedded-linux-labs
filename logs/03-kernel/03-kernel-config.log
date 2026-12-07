@@ -1,0 +1,36 @@
+=== lab5 kernel config 2026-12-06T16:05:34+08:00 ===
+ARCH=arm CROSS_COMPILE=arm-linux-
+toolchain: /home/user/x-tools/arm-training-linux-musleabihf/bin/arm-linux-gcc -> 16.2.0
+nproc: 12
+
+--- make vexpress_defconfig ---
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+make: Leaving directory '/home/user/embedded-linux-labs/build/linux'
+
+--- disable CONFIG_GCC_PLUGINS / enable CONFIG_DEVTMPFS_MOUNT ---
+#
+# configuration written to .config
+#
+
+--- verify key options ---
+# CONFIG_GCC_PLUGINS is not set
+CONFIG_DEVTMPFS=y
+CONFIG_DEVTMPFS_MOUNT=y
+CONFIG_ARCH_VEXPRESS=y
+CONFIG_ARM=y
+CONFIG_AEABI=y
+CONFIG_BLK_DEV_INITRD=y
+CONFIG_SERIAL_AMBA_PL011=y
+CONFIG_SERIAL_AMBA_PL011_CONSOLE=y
+
+--- config sha/size ---
+12048f68d08771613e25b5ac1a3bdb213b096f3129d2ac903ef8ebb5b03526dd  .config
+3949 .config

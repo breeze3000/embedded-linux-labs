@@ -1,0 +1,18 @@
+=== gdbserver static rebuild 2026-12-06T23:02:39+08:00 ===
+configure rc=0
+make rc=0
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:1826:30: note: parameter passing for argument of type '__gnu_cxx::__normal_iterator<pid_pgid_entry*, std::vector<pid_pgid_entry> >' changed in GCC 7.1
+ 1826 |         std::__insertion_sort(__first, __last, __comp);
+      |         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+  CXXLD  gdbserver
+make[1]: Leaving directory '/home/user/embedded-linux-labs/build/gdb-arm-static/gdbserver'
+-rwxr-xr-x 1 root root 8035692 Dec  6 23:04 /home/user/embedded-linux-labs/build/gdb-arm-static/gdbserver/gdbserver
+--- NEEDED after static link ---
+no NEEDED entries (static)
+--- strip ---
+-rwxr-xr-x 1 root root 629304 Dec  6 23:04 /home/user/embedded-linux-labs/build/gdb-arm-static/gdbserver/gdbserver
+/home/user/embedded-linux-labs/build/gdb-arm-static/gdbserver/gdbserver: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
+a9040fddb2e5f12815be87ef8c0b526047aa865f3166ad26314fbc29c02ae188  /home/user/embedded-linux-labs/build/gdb-arm-static/gdbserver/gdbserver
+--- deploy to read-only squashfs root ---
+-rwxr-xr-x 1 root root 629304 Dec  6 23:04 /home/user/embedded-linux-labs/build/sdrootfs/usr/bin/gdbserver

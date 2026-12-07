@@ -1,0 +1,58 @@
+=== lab8 images 2026-12-06T17:42:08+08:00 ===
+/home/user/embedded-linux-labs/images/rootfs.squashfs 745472 bytes
+--- squashfs info ---
+Found a valid SQUASHFS 4:0 superblock on /home/user/embedded-linux-labs/images/rootfs.squashfs.
+Creation or last append time Sun Dec  6 17:42:08 2026
+Filesystem size 743089 bytes (725.67 Kbytes / 0.71 Mbytes)
+Compression gzip
+Block size 131072
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are compressed
+loop=/dev/loop0
+brw-rw---- 1 root disk   7, 0 Dec  6 17:42 /dev/loop0
+brw-rw---- 1 root disk 259, 0 Dec  6 17:42 /dev/loop0p1
+brw-rw---- 1 root disk 259, 1 Dec  6 17:42 /dev/loop0p2
+brw-rw---- 1 root disk 259, 2 Dec  6 17:42 /dev/loop0p3
+--- clear partition 2 and write squashfs ---
+--- mkfs.ext4 on partition 3 ---
+--- FAT boot partition content ---
+total 5668
+-rwxr-xr-x 1 root root  262144 Jan  1  1980 uboot.env
+-rwxr-xr-x 1 root root   14081 Dec  6 17:42 vexpress-v2p-ca9.dtb
+-rwxr-xr-x 1 root root 5525688 Dec  6 17:42 zImage
+--- data partition: seed files ---
+/mnt/sddata:
+total 28
+-rw-r--r-- 1 root root    71 Dec  6 17:42 README.txt
+drwxr-xr-x 2 root root  4096 Dec  6 17:42 logs
+drwx------ 2 root root 16384 Dec  6 17:42 lost+found
+drwxr-xr-x 2 root root  4096 Dec  6 17:42 upload
+
+/mnt/sddata/logs:
+total 4
+-rw-r--r-- 1 root root 36 Dec  6 17:42 boot-note.txt
+
+/mnt/sddata/lost+found:
+total 0
+
+/mnt/sddata/upload:
+total 0
+/dev/loop0p1: SEC_TYPE="msdos" LABEL_FATBOOT="boot" LABEL="boot" UUID="0000-0000" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="1f5c0e86-01"
+/dev/loop0p2: TYPE="squashfs" PARTUUID="1f5c0e86-02"
+/dev/loop0p3: LABEL="data" UUID="00000000-0000-4000-8000-000000000003" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="1f5c0e86-03"
+--- final partition table ---
+label: dos
+label-id: 0x00000000
+device: /home/user/embedded-linux-labs/images/sd.img
+unit: sectors
+sector-size: 512
+
+/home/user/embedded-linux-labs/images/sd.img1 : start=        2048, size=      131072, type=e, bootable
+/home/user/embedded-linux-labs/images/sd.img2 : start=      133120, size=       16384, type=83
+/home/user/embedded-linux-labs/images/sd.img3 : start=      149504, size=     1947648, type=83
+=== lab8 images done 2026-12-06T17:42:09+08:00 ===

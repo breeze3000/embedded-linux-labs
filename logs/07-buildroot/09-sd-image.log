@@ -1,0 +1,27 @@
+LOOP=/dev/loop0
+NAME      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0       7:0    0    1G  0 loop 
+├─loop0p1 259:0    0   64M  0 part 
+├─loop0p2 259:1    0  128M  0 part 
+└─loop0p3 259:2    0  831M  0 part 
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+mkfs.fat 4.2 (2021-01-31)
+--- partitions ---
+Model:  (file)
+Disk /home/user/embedded-linux-labs/images/sd-buildroot.img: 1024MiB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start    End      Size     Type     File system  Flags
+ 1      1.00MiB  65.0MiB  64.0MiB  primary  fat16        boot, lba
+ 2      65.0MiB  193MiB   128MiB   primary  ext2
+ 3      193MiB   1024MiB  831MiB   primary  ext4
+
+--- boot partition content (verify) ---
+total 5410
+-rwxr-xr-x 1 root root   14081 Dec  6 21:50 vexpress-v2p-ca9.dtb
+-rwxr-xr-x 1 root root 5524752 Dec  6 21:50 zImage
+--- image ---
+-rw-r--r-- 1 root root 1073741824 Dec  6 21:50 /home/user/embedded-linux-labs/images/sd-buildroot.img
+572bf660f24d41607c98cf7f5d6211b4b776e337b47aa289f8e456da89f54e98  /home/user/embedded-linux-labs/images/sd-buildroot.img

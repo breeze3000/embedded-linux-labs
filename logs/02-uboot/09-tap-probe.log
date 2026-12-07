@@ -1,0 +1,27 @@
+=== capability probe for TAP/bridge 2026-12-06T15:27:07+08:00 ===
+--- existing links ---
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             00:15:5d:8f:e0:e3 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+--- bridge module/feature ---
+bridge                286720  1 br_netfilter
+tun                    53248  0
+bridge: loaded/builtin
+tun: loaded/builtin
+
+--- tools ---
+ip         /usr/sbin/ip
+iptables   /usr/sbin/iptables
+brctl      MISSING
+sysctl     /usr/sbin/sysctl
+
+--- iptables table test ---
+Chain PREROUTING (policy ACCEPT)
+target     prot opt source               destination         
+
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination         
+IPT_RC=0
+
+--- ip_forward current ---
+net.ipv4.ip_forward = 1

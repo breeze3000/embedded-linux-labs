@@ -1,0 +1,25 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+{
+echo "=== lab8 inheritance check $(date -Is) ==="
+echo "--- logs/05-devices-blockfs ---"
+ls -l "$BASE/logs/05-devices-blockfs"
+echo
+echo "--- sdrootfs tree (top 2 levels) ---"
+ls -la "$BASE/build/sdrootfs"
+echo
+find "$BASE/build/sdrootfs" -maxdepth 2 | head -60
+echo
+echo "--- squashfs image candidates ---"
+ls -l "$BASE"/images/*.squashfs "$BASE"/images/*.img 2>/dev/null
+echo
+echo "--- p2 blob type (offset 133120*512) ---"
+dd if="$BASE/images/sd.img" bs=512 skip=133120 count=4 2>/dev/null | xxd | head -2
+echo
+echo "--- existing nfsroot lib state ---"
+ls -l "$BASE/nfsroot/lib" 2>/dev/null
+echo
+echo "--- uboot env bootcmd record (if any) ---"
+ls -l "$BASE/images" | head -30
+} 2>&1 | tee "$LOGD/02-inherit.log"

@@ -1,0 +1,106 @@
+=== BUILD_RC ===
+BUILD_RC=0
+=== toolchain root ===
+/home/user/x-tools/
+/home/user/x-tools/arm-training-linux-musleabihf/
+=== find gcc binaries ===
+/home/user/x-tools/arm-training-linux-musleabihf/bin/arm-training-linux-musleabihf-gcc
+=== du ===
+317M	/home/user/x-tools
+
+=== bin dir ===
+arm-linux-addr2line
+arm-linux-ar
+arm-linux-as
+arm-linux-c++
+arm-linux-c++filt
+arm-linux-cc
+arm-linux-cpp
+arm-linux-elfedit
+arm-linux-g++
+arm-linux-gcc
+arm-linux-gcc-16.2.0
+arm-linux-gcc-ar
+arm-linux-gcc-nm
+arm-linux-gcc-ranlib
+arm-linux-gcov
+arm-linux-gcov-dump
+arm-linux-gcov-tool
+arm-linux-gprof
+arm-linux-ld
+arm-linux-ld.bfd
+arm-linux-ldd
+arm-linux-lto-dump
+arm-linux-nm
+arm-linux-objcopy
+arm-linux-objdump
+arm-linux-populate
+arm-linux-ranlib
+arm-linux-readelf
+arm-linux-size
+arm-linux-strings
+arm-linux-strip
+arm-training-linux-musleabihf-addr2line
+arm-training-linux-musleabihf-ar
+arm-training-linux-musleabihf-as
+arm-training-linux-musleabihf-c++
+arm-training-linux-musleabihf-c++filt
+arm-training-linux-musleabihf-cc
+arm-training-linux-musleabihf-cpp
+arm-training-linux-musleabihf-elfedit
+arm-training-linux-musleabihf-g++
+arm-training-linux-musleabihf-gcc
+arm-training-linux-musleabihf-gcc-16.2.0
+arm-training-linux-musleabihf-gcc-ar
+arm-training-linux-musleabihf-gcc-nm
+arm-training-linux-musleabihf-gcc-ranlib
+arm-training-linux-musleabihf-gcov
+arm-training-linux-musleabihf-gcov-dump
+arm-training-linux-musleabihf-gcov-tool
+arm-training-linux-musleabihf-gprof
+arm-training-linux-musleabihf-ld
+arm-training-linux-musleabihf-ld.bfd
+arm-training-linux-musleabihf-ldd
+arm-training-linux-musleabihf-lto-dump
+arm-training-linux-musleabihf-nm
+arm-training-linux-musleabihf-objcopy
+arm-training-linux-musleabihf-objdump
+arm-training-linux-musleabihf-populate
+arm-training-linux-musleabihf-ranlib
+arm-training-linux-musleabihf-readelf
+arm-training-linux-musleabihf-size
+arm-training-linux-musleabihf-strings
+arm-training-linux-musleabihf-strip
+
+=== alias check ===
+lrwxrwxrwx 1 user user 33 Dec  6 13:22 /home/user/x-tools/arm-training-linux-musleabihf/bin/arm-linux-g++ -> arm-training-linux-musleabihf-g++
+lrwxrwxrwx 1 user user 33 Dec  6 13:22 /home/user/x-tools/arm-training-linux-musleabihf/bin/arm-linux-gcc -> arm-training-linux-musleabihf-gcc
+
+=== versions ===
+arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+arm-linux-g++ (crosstool-NG UNKNOWN) 16.2.0
+arm-training-linux-musleabihf
+16.2.0
+
+=== kernel headers ===
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/usr/include/linux/version.h
+#define LINUX_VERSION_CODE 393647
+
+=== libc ===
+ld-musl-armhf.so.1
+libatomic.a
+libatomic.so
+libatomic.so.1
+libatomic.so.1.2.0
+libatomic_asneeded.a
+libatomic_asneeded.so
+libgcc_s.so
+libgcc_s.so.1
+libgcc_s_asneeded.so
+
+=== size ===
+317M	/home/user/x-tools/arm-training-linux-musleabihf
+73M	/home/user/x-tools/arm-training-linux-musleabihf/bin
+28M	/home/user/x-tools/arm-training-linux-musleabihf/lib
+85M	/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot

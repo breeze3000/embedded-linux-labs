@@ -1,0 +1,35 @@
+=== lab4 fetch kernel source 2026-12-06T15:56:59+08:00 ===
+note: github.com resolves to 127.0.0.1 (unusable), using git.kernel.org official
+
+--- remote refs before clone ---
+4560fa720c48d7341a248bbd0d722db71ba6b421	refs/heads/linux-6.1.y
+d14d00a5fea1ee2540be6a2238314b7ba1e41f86	refs/heads/master
+
+--- shallow clone stable linux-6.1.y ---
+Cloning into '/home/user/embedded-linux-labs/build/linux'...
+fatal: early EOF
+
+=== source fetch plan 2026-12-06T16:03:42+08:00 ===
+channel: github.com unusable (127.0.0.1); cdn.kernel.org only ~29KB/s
+chosen: tsinghua official mirror (byte-identical to upstream), verified against upstream sha256sums.asc
+target branch/version: stable linux-6.1.y -> v6.1.193
+
+--- download from tuna mirror ---
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  129M    0 20197    0     0   107k      0  0:20:37 --:--:--  0:20:37  107k 15  129M   15 20.3M    0     0  17.3M      0  0:00:07  0:00:01  0:00:06 17.3M 33  129M   33 43.6M    0     0  20.0M      0  0:00:06  0:00:02  0:00:04 20.0M 54  129M   54 70.2M    0     0  22.0M      0  0:00:05  0:00:03  0:00:02 22.0M 71  129M   71 93.4M    0     0  22.3M      0  0:00:05  0:00:04  0:00:01 22.3M 91  129M   91  118M    0     0  22.9M      0  0:00:05  0:00:05 --:--:-- 23.7M100  129M  100  129M    0     0  23.5M      0  0:00:05  0:00:05 --:--:-- 25.2M
+-rw-r--r-- 1 root root 136154460 Dec  6 16:03 /home/user/embedded-linux-labs/images/linux-6.1.193.tar.xz
+
+--- sha256 verify ---
+local  : e47276bbbc8aa191c5421ff2f6e0da87e25073042bc242e4afb1e53ab4ddcd80
+upstream: e47276bbbc8aa191c5421ff2f6e0da87e25073042bc242e4afb1e53ab4ddcd80
+VERIFY: OK (byte-identical to kernel.org)
+
+--- extract ---
+branch: linux-6.1.y
+snapshot commit: 4b8296b8e29ec1596466b5af6b6598606db4f005
+
+--- version ---
+6.1.193
+--- size ---
+2.0G	/home/user/embedded-linux-labs/build/linux
+/dev/sdd       1007G   18G  938G   2% /

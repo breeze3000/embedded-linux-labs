@@ -1,0 +1,63 @@
+=== pre-check 2026-12-06T17:05:11+08:00 ===
+--- qemu processes ---
+none
+
+--- sd.img holders ---
+-rw-r--r-- 1 user user 1073741824 Dec  6 16:59 /home/user/embedded-linux-labs/images/sd.img
+no holder
+no loop device attached
+
+--- kernel config: filesystem/block/mmc ---
+CONFIG_SQUASHFS=y
+CONFIG_SQUASHFS_ZLIB=y
+CONFIG_EXT4_FS=y
+CONFIG_EXT4_USE_FOR_EXT2: MISSING
+CONFIG_MMC=y
+CONFIG_MMC_ARMMMCI=y
+CONFIG_BLK_DEV_LOOP: MISSING
+CONFIG_TMPFS=y
+CONFIG_DEVTMPFS=y
+CONFIG_PROC_FS=y
+CONFIG_SYSFS=y
+CONFIG_OF=y
+CONFIG_MTD=y
+
+--- host tools ---
+/usr/bin/mksquashfs
+/usr/bin/unsquashfs
+/usr/sbin/mkfs.ext4
+/usr/sbin/losetup
+/usr/sbin/dumpe2fs
+/usr/bin/hexdump
+/usr/sbin/blkid
+mksquashfs version 4.5 (2021/07/22)
+copyright (C) 2021 Phillip Lougher <phillip@squashfs.org.uk>
+
+--- current sd.img partition table ---
+Disk /home/user/embedded-linux-labs/images/sd.img: 1 GiB, 1073741824 bytes, 2097152 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x00000000
+
+Device                                          Boot  Start     End Sectors  Size Id Type
+/home/user/embedded-linux-labs/images/sd.img1 *      2048  133119  131072   64M  e W95 FAT16 (LBA)
+/home/user/embedded-linux-labs/images/sd.img2      133120  149503   16384    8M 83 Linux
+/home/user/embedded-linux-labs/images/sd.img3      149504 2097151 1947648  951M 83 Linux
+
+--- nfsroot current /var, /www ---
+/home/user/embedded-linux-labs/nfsroot/var:
+total 20
+drwxr-xr-x  5 user user 4096 Dec  6 16:56 .
+drwxr-xr-x 15 user user 4096 Dec  6 16:58 ..
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 log
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 run
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 www
+
+/home/user/embedded-linux-labs/nfsroot/www:
+total 12
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 .
+drwxr-xr-x 15 user user 4096 Dec  6 16:58 ..
+-rw-r--r--  1 user user  195 Dec  6 16:56 index.html
+/home/user/embedded-linux-labs/nfsroot/var/run

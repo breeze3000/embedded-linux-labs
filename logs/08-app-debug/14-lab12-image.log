@@ -1,0 +1,22 @@
+=== lab12 image rebuild 2026-12-06T23:05:38+08:00 ===
+Number of uids 2
+	user (1000)
+	root (0)
+Number of gids 2
+	user (1000)
+	root (0)
+squashfs=1626112 bytes (p2 capacity 8388608)
+d229dcd7f3dfd58820dde6b302cf5778613f30b5f8e450f6245424ddf08bdade  /home/user/embedded-linux-labs/images/rootfs.squashfs
+--- write p2 ---
+--- p3: debug artifacts ---
+/mnt/p3/lab11:
+total 56
+-rwxr-xr-x 1 root root 45592 Dec  6 23:05 app-dbg
+-rwxr-xr-x 1 root root  4827 Dec  6 23:05 app.c
+
+/mnt/p3/lab12:
+total 616
+-rwxr-xr-x 1 root root 629304 Dec  6 23:05 gdbserver
+/dev/loop0      918M  724K  854M   1% /mnt/p3
+--- squashfs content check (app + gdbserver present) ---
+mount: /mnt/p2check: can't read superblock on /dev/loop0.

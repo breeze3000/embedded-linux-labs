@@ -1,0 +1,10 @@
+F=/home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/l9-demo.sh
+python3 - "$F" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+s = s.replace('echo "static:");', 'echo "static:"')
+open(p, 'w').write(s)
+PY
+bash -n "$F" && echo "SYNTAX OK"
+bash "$F" 2>&1 | tail -60

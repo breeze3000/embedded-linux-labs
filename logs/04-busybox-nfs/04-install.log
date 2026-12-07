@@ -1,0 +1,36 @@
+=== busybox install to nfsroot 2026-12-06T16:56:20+08:00 ===
+--- binary verify ---
+busybox: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
+INTERP section: none (statically linked)
+  Class:                             ELF32
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+size_bytes=1242276
+
+--- make install ---
+--------------------------------------------------
+You will probably need to make your busybox binary
+setuid root to ensure all configured applets will
+work properly.
+--------------------------------------------------
+
+install rc=0
+
+--- rootfs tree after install (top level) ---
+total 20
+drwxr-xr-x 5 user user 4096 Dec  6 16:56 .
+drwxr-xr-x 7 user user 4096 Dec  6 10:49 ..
+drwxr-xr-x 2 root   root   4096 Dec  6 16:56 bin
+lrwxrwxrwx 1 root   root     11 Dec  6 16:56 linuxrc -> bin/busybox
+drwxr-xr-x 2 root   root   4096 Dec  6 16:56 sbin
+drwxr-xr-x 4 root   root   4096 Dec  6 16:56 usr
+file count: 413
+symlink sample:
+total 1216
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 arch -> busybox
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 ash -> busybox
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 base32 -> busybox
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 base64 -> busybox
+-rwxr-xr-x 1 root root 1242276 Dec  6 16:56 busybox
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 cat -> busybox
+lrwxrwxrwx 1 root root       7 Dec  6 16:56 chattr -> busybox

@@ -1,0 +1,58 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+export PATH=/home/user/x-tools/arm-training-linux-musleabihf/bin:$PATH
+STAGING=$BASE/build/staging-zlib
+APP=$BASE/build/lab9-app
+SYSROOT=$(arm-linux-gcc -print-sysroot)
+R=$BASE/build/sdrootfs
+TGT=$BASE/build/target-lab9
+{
+echo "=== lab9 deploy: target space assembly $(date -Is) ==="
+echo "sysroot = $SYSROOT"
+echo
+echo "--- musl runtime files in sysroot ---"
+ls -l "$SYSROOT/lib/ld-musl-armhf.so.1" "$SYSROOT/usr/lib/libc.so" 2>&1
+echo
+echo "--- build target-lab9 (runtime only, stripped) ---"
+rm -rf "$TGT"
+mkdir -p "$TGT/opt/vendor/lib" "$TGT/usr/bin" "$TGT/usr/lib" "$TGT/lib" "$TGT/etc"
+cp -a "$STAGING/usr/lib/libz.so.1.3.1" "$TGT/opt/vendor/lib/"
+ln -sf libz.so.1.3.1 "$TGT/opt/vendor/lib/libz.so.1"
+cp "$APP/zlib-demo-dyn" "$APP/zlib-demo-static" "$TGT/usr/bin/"
+cp -a "$SYSROOT/lib/ld-musl-armhf.so.1" "$TGT/lib/"
+cp -a "$SYSROOT/usr/lib/libc.so" "$TGT/usr/lib/"
+echo "before strip:"; ls -l "$TGT/opt/vendor/lib/libz.so.1.3.1" "$TGT/usr/bin/zlib-demo-dyn" "$TGT/usr/bin/zlib-demo-static" "$TGT/usr/lib/libc.so"
+chmod +w "$TGT/opt/vendor/lib/libz.so.1.3.1" "$TGT/usr/bin/"* "$TGT/usr/lib/libc.so"
+arm-linux-strip --strip-debug "$TGT/opt/vendor/lib/libz.so.1.3.1"
+arm-linux-strip --strip-all "$TGT/usr/bin/zlib-demo-dyn"
+arm-linux-strip --strip-all "$TGT/usr/bin/zlib-demo-static"
+echo "after strip:"; ls -l "$TGT/opt/vendor/lib/" "$TGT/usr/bin/zlib-demo"* "$TGT/usr/lib/libc.so" "$TGT/lib/ld-musl-armhf.so.1"
+echo
+echo "--- target space must NOT contain headers or .a ---"
+find "$TGT" -name "*.h" -o -name "*.a" -o -name "*.pc" | sed 's/^/UNEXPECTED: /' || true
+echo "(none above = correct staging/target separation)"
+echo
+echo "--- /etc/ld-musl-armhf.path (musl search path file, replaces glibc ld.so.conf) ---"
+printf '/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib\n' > "$TGT/etc/ld-musl-armhf.path"
+cat "$TGT/etc/ld-musl-armhf.path"
+echo
+echo "--- install target-lab9 into sdrootfs ---"
+mkdir -p "$R/opt/vendor/lib" "$R/usr/bin" "$R/usr/lib" "$R/lib" "$R/etc"
+cp -a "$TGT/opt/vendor/lib/." "$R/opt/vendor/lib/"
+cp -a "$TGT/usr/bin/zlib-demo-dyn" "$TGT/usr/bin/zlib-demo-static" "$R/usr/bin/"
+cp -a "$TGT/usr/lib/libc.so" "$R/usr/lib/"
+cp -a "$TGT/lib/ld-musl-armhf.so.1" "$R/lib/"
+cp -a "$TGT/etc/ld-musl-armhf.path" "$R/etc/"
+echo
+echo "--- sdrootfs additions ---"
+ls -l "$R/opt/vendor/lib/" "$R/usr/bin/zlib-demo"* "$R/usr/lib/libc.so" "$R/lib/ld-musl-armhf.so.1" "$R/etc/ld-musl-armhf.path"
+echo
+echo "--- ld.so.conf presence in rootfs (glibc mechanism, expected absent) ---"
+ls -l "$R/etc/ld.so.conf" 2>&1 || echo "no /etc/ld.so.conf (glibc-only mechanism, not used by musl)"
+ls -l "$R/sbin/ldconfig" "$R/usr/sbin/ldconfig" 2>&1 | grep -v "^ls:" || echo "no ldconfig in rootfs"
+echo
+echo "--- rootfs total size before squashfs ---"
+du -sh "$R"
+du -sh "$R/opt" "$R/usr" "$R/lib" 2>/dev/null
+} 2>&1 | tee "$LOGD/06-deploy.log"

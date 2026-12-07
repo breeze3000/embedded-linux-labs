@@ -1,0 +1,75 @@
+=== SD image creation 2026-12-06T14:41:16+08:00 ===
+--- target: /home/user/embedded-linux-labs/images/sd.img (1 GiB) ---
+-rw-r--r-- 1 root root 1073741824 Dec  6 14:41 /home/user/embedded-linux-labs/images/sd.img
+1.0G	/home/user/embedded-linux-labs/images/sd.img
+
+--- partition table (dos label, 64M FAT16 bootable / 8M rootfs / rest data) ---
+Checking that no-one is using this disk right now ... OK
+
+Disk /home/user/embedded-linux-labs/images/sd.img: 1 GiB, 1073741824 bytes, 2097152 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+>>> Created a new DOS disklabel with disk identifier 0x00000000.
+/home/user/embedded-linux-labs/images/sd.img1: Created a new partition 1 of type 'W95 FAT16 (LBA)' and of size 64 MiB.
+/home/user/embedded-linux-labs/images/sd.img2: Created a new partition 2 of type 'Linux' and of size 8 MiB.
+/home/user/embedded-linux-labs/images/sd.img3: Created a new partition 3 of type 'Linux' and of size 951 MiB.
+/home/user/embedded-linux-labs/images/sd.img4: Done.
+
+New situation:
+Disklabel type: dos
+Disk identifier: 0x00000000
+
+Device                                          Boot  Start     End Sectors  Size Id Type
+/home/user/embedded-linux-labs/images/sd.img1 *      2048  133119  131072   64M  e W95 FAT16 (LBA)
+/home/user/embedded-linux-labs/images/sd.img2      133120  149503   16384    8M 83 Linux
+/home/user/embedded-linux-labs/images/sd.img3      149504 2097151 1947648  951M 83 Linux
+
+The partition table has been altered.
+Syncing disks.
+SFDISK_RC=0
+
+--- sfdisk -l ---
+Disk /home/user/embedded-linux-labs/images/sd.img: 1 GiB, 1073741824 bytes, 2097152 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x00000000
+
+Device                                          Boot  Start     End Sectors  Size Id Type
+/home/user/embedded-linux-labs/images/sd.img1 *      2048  133119  131072   64M  e W95 FAT16 (LBA)
+/home/user/embedded-linux-labs/images/sd.img2      133120  149503   16384    8M 83 Linux
+/home/user/embedded-linux-labs/images/sd.img3      149504 2097151 1947648  951M 83 Linux
+
+--- losetup with partscan ---
+LOOP=/dev/loop0
+NAME      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0       7:0    0    1G  0 loop 
+├─loop0p1 259:0    0   64M  0 part 
+├─loop0p2 259:1    0    8M  0 part 
+└─loop0p3 259:2    0  951M  0 part 
+brw-rw---- 1 root disk 259, 0 Dec  6 14:41 /dev/loop0p1
+brw-rw---- 1 root disk 259, 1 Dec  6 14:41 /dev/loop0p2
+brw-rw---- 1 root disk 259, 2 Dec  6 14:41 /dev/loop0p3
+
+--- format partitions ---
+mkfs.fat: Warning: lowercase labels might not work properly on some systems
+mkfs.fat 4.2 (2021-01-31)
+MKFS_P1_RC=0
+MKFS_P2_RC=0
+MKFS_P3_RC=0
+
+--- blkid ---
+/dev/loop0p1: SEC_TYPE="msdos" LABEL_FATBOOT="boot" LABEL="boot" UUID="0000-0000" BLOCK_SIZE="512" TYPE="vfat" PARTUUID="1f5c0e86-01"
+/dev/loop0p2: LABEL="rootfs" UUID="00000000-0000-4000-8000-000000000002" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="1f5c0e86-02"
+/dev/loop0p3: LABEL="data" UUID="00000000-0000-4000-8000-000000000001" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="1f5c0e86-03"
+
+--- fat label/fs check ---
+fsck.fat 4.2 (2021-01-31)
+/dev/loop0p1: 1 files, 0/32687 clusters
+
+--- detach ---
+DETACH_RC=0
+no loop association left

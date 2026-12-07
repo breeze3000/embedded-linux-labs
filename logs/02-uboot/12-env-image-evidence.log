@@ -1,0 +1,35 @@
+=== environment persisted inside sd.img (host-side proof) 2026-12-06T15:30:42+08:00 ===
+MCOPY_RC=0
+-rw-rw-r-- 1 user user 262144 Dec  6 15:30 /tmp/envdump/uboot.env.dump
+
+--- env text inside FAT file ---
+bootargs=console=tty0 console=ttyAMA0,38400n8
+bootcmd=run distro_bootcmd; run bootflash
+foo=bar
+ipaddr=192.168.0.100
+netmask=255.255.255.0
+serverip=192.168.0.1
+
+--- FAT directory ---
+ Volume in drive : is boot       
+ Volume Serial Number is 0000-0000
+Directory for ::/
+
+UBOOT~1  ENV    262144 1980-00-00   0:00  uboot.env
+        1 file              262 144 bytes
+                         66 680 832 bytes free
+
+
+--- full partition table from image file ---
+label: dos
+label-id: 0x00000000
+device: /home/user/embedded-linux-labs/images/sd.img
+unit: sectors
+sector-size: 512
+
+/home/user/embedded-linux-labs/images/sd.img1 : start=        2048, size=      131072, type=e, bootable
+/home/user/embedded-linux-labs/images/sd.img2 : start=      133120, size=       16384, type=83
+/home/user/embedded-linux-labs/images/sd.img3 : start=      149504, size=     1947648, type=83
+
+--- file sizes ---
+-rw-r--r-- 1 user user 1073741824 Dec  6 15:29 /home/user/embedded-linux-labs/images/sd.img

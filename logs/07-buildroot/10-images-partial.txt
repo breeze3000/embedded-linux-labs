@@ -1,0 +1,5 @@
+total 20968
+-rw-r--r-- 1 root root 125829120 Dec  6 21:34 rootfs.ext2
+-rw-r--r-- 1 root root   4065280 Dec  6 21:34 rootfs.tar
+-rwxr-xr-x 1 root root     14081 Dec  6 21:34 vexpress-v2p-ca9.dtb
+-rw-r--r-- 1 root root   5524752 Dec  6 21:34 zImage

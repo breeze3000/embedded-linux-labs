@@ -1,0 +1,55 @@
+=== kernel source acquisition probe 2026-12-06T15:42:38+08:00 ===
+--- disk ---
+/dev/sdd       1007G   16G  941G   2% /
+
+--- existing kernel trees ---
+none in labs
+
+--- host tools ---
+git    /usr/bin/git
+bc     /usr/bin/bc
+bison  /usr/bin/bison
+flex   /usr/bin/flex
+dtc    MISSING
+make   /usr/bin/make
+gcc    /usr/bin/gcc
+xz     /usr/bin/xz
+tar    /usr/bin/tar
+
+--- DNS resolution ---
+127.0.0.1       github.com
+2a04:4e42:7b::432 dualstack.k.shared.global.fastly.net cdn.kernel.org
+2a01:60a::1994:3:14 ams.mirrors.kernel.org mirrors.edge.kernel.org geo.edge.kernel.org
+
+--- HTTP reachability (kernel.org / mirrors) ---
+https://cdn.kernel.org/pub/linux/kernel/v6.x/                          200
+https://www.kernel.org/                                                200
+https://mirrors.edge.kernel.org/pub/linux/kernel/v6.x/                 200ERR
+https://mirrors.tuna.tsinghua.edu.cn/kernel/v6.x/                      200
+https://mirrors.aliyun.com/linux-kernel/v6.x/                          200
+
+--- latest 6.1.x list on cdn.kernel.org ---
+linux-6.1.189.tar.xz
+linux-6.1.190.tar.xz
+linux-6.1.191.tar.xz
+linux-6.1.192.tar.xz
+linux-6.1.193.tar.xz
+
+=== git remote probe 2026-12-06T15:43:50+08:00 ===
+--- https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git ---
+4560fa720c48d7341a248bbd0d722db71ba6b421	refs/heads/linux-6.1.y
+0fbf78feb38a18c9eb49f67ad3d3095d11c46295	refs/heads/master
+exit=0
+--- https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git ---
+d14d00a5fea1ee2540be6a2238314b7ba1e41f86	refs/heads/master
+exit=0
+
+--- sha256 for 6.1.193 ---
+8aa50daca0412a3d0a61a87af3744f39773d40b3132635fb7bc9be652cdb7b0c  linux-6.1.190.tar.xz
+02f15b77d213e15607923832ef9382e2414ea90df6c007f15a910e139645c35d  linux-6.1.191.tar.xz
+1e88e317e20dbc79a2cb9e3d9667e908b262d12e76eb66eed894c5460eb87fca  linux-6.1.192.tar.xz
+e47276bbbc8aa191c5421ff2f6e0da87e25073042bc242e4afb1e53ab4ddcd80  linux-6.1.193.tar.xz
+
+--- tarball size head ---
+HTTP/2 200 
+content-length: 136154460

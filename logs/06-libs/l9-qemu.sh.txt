@@ -1,0 +1,35 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+{
+echo "=== lab9 target verification via QEMU SD boot $(date -Is) ==="
+pgrep -a qemu-system-arm || echo "no qemu running (image exclusive)"
+echo "qemu cmd: qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio -drive file=$IMG,format=raw,if=sd -kernel $BASE/build/u-boot/u-boot"
+echo
+CMDS=(
+'echo "=== LAB9_TARGET_START ==="'
+'uname -a'
+'cat /proc/cmdline'
+'mount | head -8'
+'ls -l /opt/vendor/lib/ /usr/bin/zlib-demo-dyn /usr/bin/zlib-demo-static'
+'ls -l /usr/lib/libc.so /lib/ld-musl-armhf.so.1 /etc/ld-musl-armhf.path'
+'echo "--- path file ---"; cat /etc/ld-musl-armhf.path'
+'echo "--- ldd ---"; ldd /usr/bin/zlib-demo-dyn'
+'echo "--- loader --list ---"; /lib/ld-musl-armhf.so.1 --list /usr/bin/zlib-demo-dyn'
+'echo "--- dyn run ---"; /usr/bin/zlib-demo-dyn'
+'echo "--- static run ---"; /usr/bin/zlib-demo-static'
+'echo "--- glibc ldconfig mechanism ---"; ls -l /etc/ld.so.conf /sbin/ldconfig /usr/sbin/ldconfig'
+'echo "--- negative test: chroot without libz ---"; mkdir -p /data/t/bin /data/t/usr/bin /data/t/usr/lib /data/t/lib; cp /bin/busybox /data/t/bin/busybox; cp /usr/bin/zlib-demo-dyn /data/t/usr/bin/; cp /usr/lib/libc.so /data/t/usr/lib/; ln -sf ../usr/lib/libc.so /data/t/lib/ld-musl-armhf.so.1; chroot /data/t /bin/busybox /usr/bin/zlib-demo-dyn'
+'echo "--- copy libz into chroot, retry ---"; mkdir -p /data/t/opt/vendor/lib; cp /opt/vendor/lib/libz.so.1.3.1 /data/t/opt/vendor/lib/; ln -sf libz.so.1.3.1 /data/t/opt/vendor/lib/libz.so.1; printf "/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib\n" > /data/t/etc/ld-musl-armhf.path 2>/dev/null || { mkdir -p /data/t/etc; printf "/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib\n" > /data/t/etc/ld-musl-armhf.path; }; chroot /data/t /bin/busybox /usr/bin/zlib-demo-dyn'
+'echo "--- host-assembled sizes on target ---"; ls -l /opt/vendor/lib/libz.so.1.3.1 /usr/bin/zlib-demo-dyn /usr/bin/zlib-demo-static'
+'echo "=== LAB9_TARGET_END ==="'
+)
+{
+  sleep 24
+  for c in "${CMDS[@]}"; do printf '%s\n' "$c"; sleep 1.8; done
+  sleep 4
+} | timeout -k 5 210 qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio \
+      -drive file="$IMG",format=raw,if=sd -kernel "$BASE/build/u-boot/u-boot" 2>&1
+echo "[qemu exited rc=$? $(date -Is)]"
+} 2>&1 | tee "$LOGD/08-target-verify.log" | tail -120

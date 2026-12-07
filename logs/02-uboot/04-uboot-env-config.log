@@ -1,0 +1,54 @@
+=== before: env related ===
+# CONFIG_CMD_BOOTD is not set
+# CONFIG_CMD_BOOTDEV is not set
+# CONFIG_CMD_EDITENV is not set
+# CONFIG_ENV_IS_IN_EEPROM is not set
+# CONFIG_ENV_IS_IN_EXT4 is not set
+# CONFIG_ENV_IS_IN_FAT is not set
+# CONFIG_ENV_IS_IN_MMC is not set
+# CONFIG_ENV_IS_IN_NAND is not set
+# CONFIG_ENV_IS_IN_NVRAM is not set
+# CONFIG_ENV_IS_IN_ONENAND is not set
+# CONFIG_ENV_IS_IN_REMOTE is not set
+# CONFIG_ENV_IS_IN_UBI is not set
+CONFIG_ENV_IS_IN_FLASH=y
+
+=== apply manual-specified changes (scripts/config) ===
++ ./scripts/config --file .config -d ENV_IS_IN_FLASH -e ENV_IS_IN_FAT --set-str ENV_FAT_INTERFACE mmc --set-str ENV_FAT_DEVICE_AND_PART 0:1 --set-str ENV_FAT_FILE uboot.env -e CMD_EDITENV -e CMD_BOOTD
++ set +x
+
+=== make olddefconfig ===
+scripts/kconfig/conf  --olddefconfig Kconfig
+#
+# configuration written to .config
+#
+OLDDEFCONFIG_RC=0
+
+=== after: env related ===
+# CONFIG_CMD_BOOTDEV is not set
+# CONFIG_ENV_IS_IN_EEPROM is not set
+# CONFIG_ENV_IS_IN_EXT4 is not set
+# CONFIG_ENV_IS_IN_FLASH is not set
+# CONFIG_ENV_IS_IN_MMC is not set
+# CONFIG_ENV_IS_IN_NAND is not set
+# CONFIG_ENV_IS_IN_NVRAM is not set
+# CONFIG_ENV_IS_IN_ONENAND is not set
+# CONFIG_ENV_IS_IN_REMOTE is not set
+# CONFIG_ENV_IS_IN_UBI is not set
+CONFIG_CMD_BOOTD=y
+CONFIG_CMD_EDITENV=y
+CONFIG_CMD_SAVEENV=y
+CONFIG_ENV_FAT_DEVICE_AND_PART="0:1"
+CONFIG_ENV_FAT_FILE="uboot.env"
+CONFIG_ENV_FAT_INTERFACE="mmc"
+CONFIG_ENV_IS_IN_FAT=y
+CONFIG_ENV_SIZE=0x40000
+
+=== full env section from .config ===
+723-# CONFIG_ENV_IS_IN_UBI is not set
+724-# CONFIG_SYS_REDUNDAND_ENVIRONMENT is not set
+725:CONFIG_ENV_FAT_INTERFACE="mmc"
+726:CONFIG_ENV_FAT_DEVICE_AND_PART="0:1"
+727:CONFIG_ENV_FAT_FILE="uboot.env"
+728-# CONFIG_SYS_RELOC_GD_ENV_ADDR is not set
+729-CONFIG_SYS_MMC_ENV_DEV=0

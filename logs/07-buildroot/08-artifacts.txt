@@ -1,0 +1,11 @@
+=== Buildroot artifacts 2026-12-06T21:41:21+08:00 ===
+total 20968
+-rw-r--r-- 1 root root 125829120 Dec  6 21:34 rootfs.ext2
+-rw-r--r-- 1 root root   4065280 Dec  6 21:34 rootfs.tar
+-rwxr-xr-x 1 root root     14081 Dec  6 21:34 vexpress-v2p-ca9.dtb
+-rw-r--r-- 1 root root   5524752 Dec  6 21:34 zImage
+--- sha256 ---
+f9a809b0abf4da10665a5c615408c183193041f5a08da841f891fe19f2d88026  zImage
+b67cd4033bd04010e49068691f8a1241b7cb91071798bdbb6375ea00ee01ad71  vexpress-v2p-ca9.dtb
+6ab3cd233e550e2f851c7101ef6e3157cdb8366d707fb5452f7aac5b79f17948  rootfs.tar
+1ddd19ba05aedf205111c71c76b0f9cf91daa1ceebecbfc1af38742b1dbc0e59  rootfs.ext2

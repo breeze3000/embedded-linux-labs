@@ -1,0 +1,5 @@
+pulseaudio: set_sink_input_volume() failed
+pulseaudio: Reason: Invalid argument
+pulseaudio: set_sink_input_mute() failed
+pulseaudio: Reason: Invalid argument
+qemu-system-arm: -device lan9118,netdev=net0: Parameter 'driver' expects a pluggable device type

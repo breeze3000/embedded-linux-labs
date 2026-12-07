@@ -1,0 +1,6 @@
+#!/bin/sh
+# Lab manual form: QEMU calls this (as root) after creating the tap interface.
+# $1 = tap interface name, bridged into br0 whose host-side address is 192.168.0.1
+set -e
+ip link set "$1" up
+ip link set "$1" master br0

@@ -1,0 +1,29 @@
+=== lab11 build 2026-12-06T22:55:47+08:00 ===
+--- source sha256 ---
+232681ec1b7ebacfed72d4cd5a1cf35652469fd711942eb61f6e782ab7c53a46  app.c
+--- compile debug build (-O0 -g3) ---
+--- compile release build (-Os, strip) ---
+--- artifacts ---
+-rwxr-xr-x 1 root root  5416 Dec  6 22:55 app
+-rwxr-xr-x 1 root root 45592 Dec  6 22:55 app-dbg
+app:     ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, stripped
+app-dbg: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, with debug_info, not stripped
+f2a98e46c114533fa00b6e86995ea635af3cbef85e5c16ca2d354ae243d94ecd  app
+2517c02e3f396391a668a6bd071122cfbcd2a13d8309437063eefd1e51d7e4dd  app-dbg
+  Class:                             ELF32
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+--- host-side smoke test with qemu-arm ---
+demo mode: target=(6,3) player=(4,2)
+key=R player=(5,2) target=(6,3) score=0 steps=1 hit=0
+key=R player=(6,2) target=(6,3) score=0 steps=2 hit=0
+key=D player=(6,3) target=(1,4) score=1 steps=3 hit=1
+key=D player=(6,4) target=(1,4) score=1 steps=4 hit=0
+key=L player=(5,4) target=(1,4) score=1 steps=5 hit=0
+key=L player=(4,4) target=(1,4) score=1 steps=6 hit=0
+key=U player=(4,3) target=(1,4) score=1 steps=7 hit=0
+key=U player=(4,2) target=(1,4) score=1 steps=8 hit=0
+demo done: score=1 steps=8
+qemu-arm demo exit=0
+--- deploy stripped build into read-only squashfs root (/usr/bin) ---
+-rwxr-xr-x 1 root root 5416 Dec  6 22:55 /home/user/embedded-linux-labs/build/sdrootfs/usr/bin/app

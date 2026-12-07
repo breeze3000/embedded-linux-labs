@@ -1,0 +1,27 @@
+=== U-Boot build artifacts 2026-12-06T15:22:26+08:00 ===
+--- build result ---
+BUILD_RC=0
+
+--- u-boot binary ---
+-rwxrwxr-x 1 user user 4583908 Dec  6 15:21 u-boot
+-rwxrwxr-x 1 user user  567232 Dec  6 15:21 u-boot.bin
+-rw-rw-r-- 1 user user  897118 Dec  6 15:21 u-boot.map
+u-boot: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), static-pie linked, with debug_info, not stripped
+
+--- version strings ---
+U-Boot 2023.01 (Dec 06 2026 - 15:20:58 +0800)
+
+--- env related symbols baked in ---
+CONFIG_ENV_SIZE=0x40000
+CONFIG_ENV_IS_IN_FAT=y
+CONFIG_ENV_FAT_INTERFACE="mmc"
+CONFIG_ENV_FAT_DEVICE_AND_PART="0:1"
+CONFIG_ENV_FAT_FILE="uboot.env"
+
+--- commands present in binary ---
+bdinfo bootd editenv fatload fatls ping printenv saveenv setenv tftp 
+
+--- copy to images ---
+total 92220
+-rw-r--r-- 1 user user 1073741824 Dec  6 14:41 sd.img
+-rwxr-xr-x 1 root   root      4583908 Dec  6 15:22 u-boot-vexpress-v2023.01

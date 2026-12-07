@@ -1,0 +1,89 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+export PATH=/home/user/x-tools/arm-training-linux-musleabihf/bin:$PATH
+STAGING=$BASE/build/staging-zlib
+APP=$BASE/build/lab9-app
+SYSROOT=$(arm-linux-gcc -print-sysroot)
+mkdir -p "$APP"
+cat > "$APP/zlib-demo.c" <<'EOF'
+/* zlib-demo.c - lab9: exercise a cross-compiled third-party library */
+#include <stdio.h>
+#include <string.h>
+#include <zlib.h>
+
+int main(int argc, char **argv)
+{
+	const char *msg = (argc > 1) ? argv[1] : "Bootlin embedded Linux lab9: zlib static/shared link test";
+	unsigned char comp[512];
+	uLongf compLen = sizeof(comp);
+	char back[512];
+	uLong backLen = sizeof(back);
+	uLong crc;
+	int ret;
+
+	printf("zlib version  : %s\n", zlibVersion());
+	printf("compile flags : 0x%08lx\n", (unsigned long)zlibCompileFlags());
+	printf("input (%u B)  : %s\n", (unsigned)strlen(msg), msg);
+
+	ret = compress2(comp, &compLen, (const Bytef *)msg, strlen(msg) + 1, 9);
+	if (ret != Z_OK) { printf("compress2 failed: %d\n", ret); return 1; }
+	printf("compressed    : %lu B (ratio %.0f%%)\n", (unsigned long)compLen,
+	       100.0 * (double)compLen / (double)(strlen(msg) + 1));
+
+	ret = uncompress((Bytef *)back, &backLen, comp, compLen);
+	if (ret != Z_OK) { printf("uncompress failed: %d\n", ret); return 1; }
+	if (backLen != strlen(msg) + 1 || memcmp(back, msg, backLen) != 0) {
+		printf("round-trip MISMATCH\n");
+		return 1;
+	}
+	printf("decompressed  : %lu B, round-trip OK\n", (unsigned long)backLen);
+
+	crc = crc32(0L, Z_NULL, 0);
+	crc = crc32(crc, (const Bytef *)msg, strlen(msg));
+	printf("crc32         : 0x%08lx\n", (unsigned long)crc);
+	return 0;
+}
+EOF
+{
+echo "=== lab9 demo app: build + host-side qemu-arm check $(date -Is) ==="
+echo "--- source ---"
+cat "$APP/zlib-demo.c"
+echo
+cd "$APP"
+echo "--- build via pkg-config (cross) ---"
+PKG_CONFIG_LIBDIR=$STAGING/usr/lib/pkgconfig PKG_CONFIG_SYSROOT_DIR= pkg-config --version || true
+export PKG_CONFIG_LIBDIR=$STAGING/usr/lib/pkgconfig
+echo "CFLAGS: $(pkg-config --cflags zlib 2>/dev/null)"
+echo "LIBS  : $(pkg-config --libs zlib 2>/dev/null)"
+echo
+echo "--- 1) dynamic link (uses libz.so.1 at runtime) ---"
+arm-linux-gcc -O2 -Wall -o zlib-demo-dyn zlib-demo.c -I"$STAGING/usr/include" -L"$STAGING/usr/lib" -lz 2>&1
+echo "exit=$?"
+echo "--- 2) static link (libz.a + static libc) ---"
+arm-linux-gcc -O2 -Wall -static -o zlib-demo-static zlib-demo.c -I"$STAGING/usr/include" -L"$STAGING/usr/lib" -lz 2>&1
+echo "exit=$?"
+echo
+echo "--- sizes / types ---"
+ls -l zlib-demo-dyn zlib-demo-static
+file zlib-demo-dyn zlib-demo-static
+echo
+echo "--- dynamic: NEEDED + interpreter ---"
+arm-linux-readelf -d zlib-demo-dyn | grep -E "NEEDED|RPATH|RUNPATH"
+arm-linux-readelf -l zlib-demo-dyn | grep -A1 "interpreter" | tail -1
+echo
+echo "--- static: NEEDED must be empty ---"
+arm-linux-readelf -d zlib-demo-static 2>&1 | head -5
+arm-linux-readelf -l zlib-demo-static 2>&1 | grep -c "interpreter" || true
+echo
+echo "--- symbols: static keeps zlib code, dynamic references it ---"
+arm-linux-nm -C zlib-demo-dyn 2>/dev/null | grep -iE " U (compress2|uncompress|crc32|zlibVersion)" || echo "(none undefined?)"
+echo "static:"
+arm-linux-nm -C zlib-demo-static 2>/dev/null | grep -cE " T (compress2|uncompress|crc32|deflate)" 
+echo
+echo "--- host-side smoke test with qemu-arm ---"
+qemu-arm -L "$SYSROOT" -E LD_LIBRARY_PATH="$STAGING/usr/lib" ./zlib-demo-dyn 2>&1 | head -12
+echo "dyn exit=$?"
+qemu-arm ./zlib-demo-static 2>&1 | head -12
+echo "static exit=$?"
+} 2>&1 | tee "$LOGD/05-demo.log"

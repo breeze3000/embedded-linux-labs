@@ -1,0 +1,31 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+{
+echo "=== lab9 target verification round2: ldd + static independence $(date -Is) ==="
+echo "qemu cmd: qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio -drive file=$IMG,format=raw,if=sd -kernel $BASE/build/u-boot/u-boot"
+echo
+CMDS=(
+'echo "=== ROUND2 START ==="'
+'which ldd; ldd /usr/bin/zlib-demo-dyn'
+'ldd /usr/bin/zlib-demo-static'
+'mkdir -p /data/t/bin /data/t/usr/bin /data/t/usr/lib /data/t/lib /data/t/etc; cp /bin/busybox /data/t/bin/; cp /usr/bin/zlib-demo-dyn /usr/bin/zlib-demo-static /data/t/usr/bin/; cp /usr/lib/libc.so /data/t/usr/lib/; ln -sf ../usr/lib/libc.so /data/t/lib/ld-musl-armhf.so.1; echo prep-ok'
+'echo "--- chroot WITHOUT libz: dynamic must FAIL ---"; chroot /data/t /usr/bin/zlib-demo-dyn; echo "dyn rc=$?"'
+'echo "--- chroot WITHOUT libz: static must SUCCEED ---"; chroot /data/t /usr/bin/zlib-demo-static; echo "static rc=$?"'
+'mkdir -p /data/t/opt/vendor/lib; cp /opt/vendor/lib/libz.so.1.3.1 /data/t/opt/vendor/lib/; ln -sf libz.so.1.3.1 /data/t/opt/vendor/lib/libz.so.1; printf "/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib\n" > /data/t/etc/ld-musl-armhf.path; echo "path written"; cat /data/t/etc/ld-musl-armhf.path'
+'echo "--- chroot WITH libz + path file: dynamic must SUCCEED ---"; chroot /data/t /usr/bin/zlib-demo-dyn; echo "dyn rc=$?"'
+'echo "--- LD_LIBRARY_PATH override ---"; mkdir -p /data/l2; cp /opt/vendor/lib/libz.so.1.3.1 /data/l2/; ln -sf libz.so.1.3.1 /data/l2/libz.so.1; LD_LIBRARY_PATH=/data/l2 ldd /usr/bin/zlib-demo-dyn; LD_LIBRARY_PATH=/data/l2 /usr/bin/zlib-demo-dyn; echo "rc=$?"'
+'echo "--- filesystems / mounts ---"; grep -E "squashfs|ext4|tmpfs" /proc/filesystems'
+'df -h / /data'
+'echo "--- final artifact listing ---"; ls -l /usr/bin/ldd /usr/bin/zlib-demo-dyn /usr/bin/zlib-demo-static /opt/vendor/lib/libz.so.1.3.1'
+'echo "=== ROUND2 END ==="'
+)
+{
+  sleep 24
+  for c in "${CMDS[@]}"; do printf '%s\n' "$c"; sleep 2.0; done
+  sleep 4
+} | timeout -k 5 200 qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio \
+      -drive file="$IMG",format=raw,if=sd -kernel "$BASE/build/u-boot/u-boot" 2>&1
+echo "[qemu exited rc=$? $(date -Is)]"
+} 2>&1 | tee "$LOGD/10-target-verify-round2.log" | tail -90

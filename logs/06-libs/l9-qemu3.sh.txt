@@ -1,0 +1,23 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+{
+echo "=== lab9 round3: clean negative test for dynamic-vs-static resolution $(date -Is) ==="
+CMDS=(
+'echo "=== ROUND3 START ==="'
+'rm -rf /data/t /data/l2; mkdir -p /data/t/bin /data/t/usr/bin /data/t/usr/lib /data/t/lib; cp /bin/busybox /data/t/bin/; cp /usr/bin/zlib-demo-dyn /usr/bin/zlib-demo-static /data/t/usr/bin/; cp /usr/lib/libc.so /data/t/usr/lib/; ln -sf ../usr/lib/libc.so /data/t/lib/ld-musl-armhf.so.1; find /data/t -maxdepth 3 | sort'
+'echo "--- clean check: no libz, no path file ---"; ls /data/t/opt 2>&1; ls /data/t/etc 2>&1'
+'echo "--- A) chroot w/o libz: dynamic must FAIL ---"; chroot /data/t /usr/bin/zlib-demo-dyn; echo "dyn rc=$?"'
+'echo "--- B) chroot w/o libz: static must WORK (self-contained) ---"; chroot /data/t /usr/bin/zlib-demo-static; echo "static rc=$?"'
+'echo "--- C) put libz into default loader dir /usr/lib ---"; cp /opt/vendor/lib/libz.so.1.3.1 /data/t/usr/lib/; ln -sf libz.so.1.3.1 /data/t/usr/lib/libz.so.1; chroot /data/t /usr/bin/zlib-demo-dyn; echo "dyn rc=$?"'
+'echo "=== ROUND3 END ==="'
+)
+{
+  sleep 24
+  for c in "${CMDS[@]}"; do printf '%s\n' "$c"; sleep 2.0; done
+  sleep 4
+} | timeout -k 5 200 qemu-system-arm -M vexpress-a9 -m 128M -display none -serial stdio \
+      -drive file="$IMG",format=raw,if=sd -kernel "$BASE/build/u-boot/u-boot" 2>&1
+echo "[qemu exited rc=$? $(date -Is)]"
+} 2>&1 | tee "$LOGD/11-target-negative-test.log" | tail -70

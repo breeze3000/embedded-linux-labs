@@ -1,0 +1,28 @@
+BASE=/home/user/embedded-linux-labs
+echo "===== lab8 summary ====="
+cat "$BASE/logs/05-devices-blockfs/11-lab8-summary.md"
+echo
+echo "===== sdrootfs/etc/inittab ====="
+cat "$BASE/build/sdrootfs/etc/inittab"
+echo "===== sdrootfs/etc/init.d/rcS ====="
+cat "$BASE/build/sdrootfs/etc/init.d/rcS"
+echo "===== sdrootfs/etc/fstab ====="
+cat "$BASE/build/sdrootfs/etc/fstab"
+echo "===== sdrootfs/etc/profile ====="
+cat "$BASE/build/sdrootfs/etc/profile"
+echo "===== sdrootfs/lib & usr ====="
+ls -l "$BASE/build/sdrootfs/lib"; ls -R "$BASE/build/sdrootfs/usr" | head -30
+echo "===== FAT partition content ====="
+LOOP=$(losetup -f --show --partscan "$BASE/images/sd.img")
+echo "loop=$LOOP"
+mkdir -p /mnt/l9boot
+mount "${LOOP}p1" /mnt/l9boot
+ls -l /mnt/l9boot
+echo "===== uboot env ====="
+mount -t vfat "${LOOP}p1" /mnt/l9boot -o ro 2>/dev/null
+ls /mnt/l9boot
+xxd /mnt/l9boot/uboot.env 2>/dev/null | head -20
+umount /mnt/l9boot
+losetup -d "$LOOP"
+echo "===== u-boot saved bootcmd from lab8 log ====="
+grep -n -A3 -B3 "bootcmd" "$BASE/logs/05-devices-blockfs/08-lab8-sd-reboot-persistence.log" | head -60

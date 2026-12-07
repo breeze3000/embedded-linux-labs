@@ -1,0 +1,89 @@
+=== rootfs skeleton 2026-12-06T16:56:44+08:00 ===
+--- created files ---
+/home/user/embedded-linux-labs/nfsroot:
+total 60
+drwxr-xr-x 15 user user 4096 Dec  6 16:56 .
+drwxr-xr-x  7 user user 4096 Dec  6 10:49 ..
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 bin
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 dev
+drwxr-xr-x  3 root   root   4096 Dec  6 16:56 etc
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 lib
+lrwxrwxrwx  1 root   root     11 Dec  6 16:56 linuxrc -> bin/busybox
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 proc
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 root
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 run
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 sbin
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 sys
+drwxrwxrwt  2 root   root   4096 Dec  6 16:56 tmp
+drwxr-xr-x  4 root   root   4096 Dec  6 16:56 usr
+drwxr-xr-x  5 root   root   4096 Dec  6 16:56 var
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 www
+
+/home/user/embedded-linux-labs/nfsroot/etc:
+total 36
+drwxr-xr-x  3 root   root   4096 Dec  6 16:56 .
+drwxr-xr-x 15 user user 4096 Dec  6 16:56 ..
+-rw-r--r--  1 root   root    193 Dec  6 16:56 fstab
+-rw-r--r--  1 root   root     10 Dec  6 16:56 group
+-rw-r--r--  1 root   root      9 Dec  6 16:56 hostname
+drwxr-xr-x  2 root   root   4096 Dec  6 16:56 init.d
+-rw-r--r--  1 root   root    371 Dec  6 16:56 inittab
+-rw-r--r--  1 root   root     30 Dec  6 16:56 passwd
+-rw-r--r--  1 root   root     67 Dec  6 16:56 profile
+
+/home/user/embedded-linux-labs/nfsroot/etc/init.d:
+total 12
+drwxr-xr-x 2 root root 4096 Dec  6 16:56 .
+drwxr-xr-x 3 root root 4096 Dec  6 16:56 ..
+-rwxr-xr-x 1 root root  759 Dec  6 16:56 rcS
+
+--- inittab ---
+# /etc/inittab - BusyBox init configuration
+# system initialization
+::sysinit:/etc/init.d/rcS
+
+# interactive shell on the serial console (ttyAMA0 gives job control)
+ttyAMA0::respawn:-/bin/sh
+tty2::askfirst:-/bin/sh
+
+# stuff to do when restarting the init process
+::restart:/sbin/init
+
+# stuff to do before rebooting
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/umount -a -r
+
+--- rcS ---
+#!/bin/sh
+# rcS - system initialization script (BusyBox lab 6)
+
+# mount pseudo filesystems
+if ! grep -q " /proc " /proc/mounts 2>/dev/null; then
+	mount -t proc none /proc
+fi
+if ! grep -q " /sys " /proc/mounts 2>/dev/null; then
+	mount -t sysfs none /sys
+fi
+# devtmpfs is normally mounted automatically by the kernel
+if ! grep -q " /dev " /proc/mounts 2>/dev/null; then
+	mount -t devtmpfs none /dev
+fi
+# writable scratch directories
+mkdir -p /var/run /var/log /tmp
+mdev -s 2>/dev/null || true
+
+# hostname
+[ -r /etc/hostname ] && hostname "$(cat /etc/hostname)"
+
+# web server with the uploaded files (started in background if www exists)
+if [ -d /www ]; then
+	/usr/sbin/httpd -h /www/ 2>/dev/null || true
+fi
+
+echo "rcS: pseudo filesystems mounted, system ready"
+
+--- ownership normalize to user ---
+drwxr-xr-x 15 user user    4096 Dec  6 16:56 /home/user/embedded-linux-labs/nfsroot
+-rwxr-xr-x  1 user user 1242276 Dec  6 16:56 /home/user/embedded-linux-labs/nfsroot/bin/busybox
+-rwxr-xr-x  1 user user     759 Dec  6 16:56 /home/user/embedded-linux-labs/nfsroot/etc/init.d/rcS
+total entries: 435

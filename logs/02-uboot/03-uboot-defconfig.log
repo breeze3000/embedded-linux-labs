@@ -1,0 +1,42 @@
+=== toolchain ===
+/home/user/x-tools/arm-training-linux-musleabihf/bin/arm-linux-gcc
+arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0
+
+=== make vexpress_ca9x4_defconfig ===
+#
+# configuration written to .config
+#
+DEFCONFIG_RC=0
+
+=== relevant symbols after defconfig ===
+# CONFIG_CMD_BOOTD is not set
+# CONFIG_CMD_BOOTDEV is not set
+# CONFIG_CMD_EDITENV is not set
+# CONFIG_CMD_MMC_SWRITE is not set
+# CONFIG_CMD_TFTPPUT is not set
+# CONFIG_CMD_TFTPSRV is not set
+# CONFIG_ENV_IS_IN_EEPROM is not set
+# CONFIG_ENV_IS_IN_EXT4 is not set
+# CONFIG_ENV_IS_IN_FAT is not set
+# CONFIG_ENV_IS_IN_MMC is not set
+# CONFIG_ENV_IS_IN_NAND is not set
+# CONFIG_ENV_IS_IN_NVRAM is not set
+# CONFIG_ENV_IS_IN_ONENAND is not set
+# CONFIG_ENV_IS_IN_REMOTE is not set
+# CONFIG_ENV_IS_IN_UBI is not set
+CONFIG_ARM_PL180_MMCI=y
+CONFIG_CMD_FAT=y
+CONFIG_CMD_MMC=y
+CONFIG_CMD_NET=y
+CONFIG_CMD_PING=y
+CONFIG_CMD_SAVEENV=y
+CONFIG_CMD_TFTPBOOT=y
+CONFIG_DM_MMC=y
+CONFIG_ENV_IS_IN_FLASH=y
+CONFIG_ENV_SECT_SIZE=0x40000
+CONFIG_ENV_SIZE=0x40000
+CONFIG_MMC=y
+CONFIG_MMC_HW_PARTITIONING=y
+CONFIG_MMC_QUIRKS=y
+CONFIG_MMC_VERBOSE=y
+CONFIG_MMC_WRITE=y

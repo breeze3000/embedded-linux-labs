@@ -1,0 +1,24 @@
+=== artifacts 2026-12-06T16:13:43+08:00 ===
+-rw-r--r-- 1 root root   14081 Dec  6 16:06 /home/user/embedded-linux-labs/build/linux/arch/arm/boot/dts/vexpress-v2p-ca9.dtb
+-rwxr-xr-x 1 root root 5525688 Dec  6 16:13 /home/user/embedded-linux-labs/build/linux/arch/arm/boot/zImage
+
+--- sizes ---
+/home/user/embedded-linux-labs/images/zImage-6.1.193-vexpress 5525688 bytes (5.3M)
+/home/user/embedded-linux-labs/images/vexpress-v2p-ca9-6.1.193.dtb 14081 bytes (16K)
+
+--- version string in zImage ---
+Linux version 6.1.193+ (root@wsl-host) (arm-linux-gcc (crosstool-NG UNKNOWN) 16.2.0, GNU ld (crosstool-NG UNKNOWN) 2.47.20260726) # SMP 
+
+--- file types ---
+/home/user/embedded-linux-labs/build/linux/arch/arm/boot/zImage:                   Linux kernel ARM boot executable zImage (little-endian)
+/home/user/embedded-linux-labs/build/linux/arch/arm/boot/dts/vexpress-v2p-ca9.dtb: Device Tree Blob version 17, size=14081, boot CPU=0, string block size=917, DT structure block size=13108
+
+--- dtb compatible ---
+ arm,vexpress,v2p-ca9
+arm,vexpress
+ arm,vexpress,v2m-p1
+
+--- config important ---
+# Linux/arm 6.1.193 Kernel Configuration
+CONFIG_LOCALVERSION=""
+CONFIG_CMDLINE="console=ttyAMA0"

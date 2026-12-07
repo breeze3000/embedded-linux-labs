@@ -1,0 +1,54 @@
+=== lab9 deploy: target space assembly 2026-12-06T19:36:58+08:00 ===
+sysroot = /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot
+
+--- musl runtime files in sysroot ---
+lrwxrwxrwx 1 user user     18 Dec  6 13:20 /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+-r-xr-xr-x 1 user user 825884 Dec  6 13:04 /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/usr/lib/libc.so
+
+--- build target-lab9 (runtime only, stripped) ---
+before strip:
+-rwxr-xr-x 1 root   root    94812 Dec  6 19:32 /home/user/embedded-linux-labs/build/target-lab9/opt/vendor/lib/libz.so.1.3.1
+-rwxr-xr-x 1 root   root     7696 Dec  6 19:36 /home/user/embedded-linux-labs/build/target-lab9/usr/bin/zlib-demo-dyn
+-rwxr-xr-x 1 root   root   104800 Dec  6 19:36 /home/user/embedded-linux-labs/build/target-lab9/usr/bin/zlib-demo-static
+-r-xr-xr-x 1 user user 825884 Dec  6 13:04 /home/user/embedded-linux-labs/build/target-lab9/usr/lib/libc.so
+after strip:
+lrwxrwxrwx 1 user user     18 Dec  6 13:20 /home/user/embedded-linux-labs/build/target-lab9/lib/ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+-rwxr-xr-x 1 root   root     5404 Dec  6 19:36 /home/user/embedded-linux-labs/build/target-lab9/usr/bin/zlib-demo-dyn
+-rwxr-xr-x 1 root   root    82964 Dec  6 19:36 /home/user/embedded-linux-labs/build/target-lab9/usr/bin/zlib-demo-static
+-rwxr-xr-x 1 user user 825884 Dec  6 13:04 /home/user/embedded-linux-labs/build/target-lab9/usr/lib/libc.so
+
+/home/user/embedded-linux-labs/build/target-lab9/opt/vendor/lib/:
+total 88
+lrwxrwxrwx 1 root root    13 Dec  6 19:36 libz.so.1 -> libz.so.1.3.1
+-rwxr-xr-x 1 root root 88396 Dec  6 19:36 libz.so.1.3.1
+
+--- target space must NOT contain headers or .a ---
+(none above = correct staging/target separation)
+
+--- /etc/ld-musl-armhf.path (musl search path file, replaces glibc ld.so.conf) ---
+/lib:/usr/local/lib:/usr/lib:/opt/vendor/lib
+
+--- install target-lab9 into sdrootfs ---
+
+--- sdrootfs additions ---
+-rw-r--r-- 1 root   root       45 Dec  6 19:36 /home/user/embedded-linux-labs/build/sdrootfs/etc/ld-musl-armhf.path
+lrwxrwxrwx 1 user user     18 Dec  6 13:20 /home/user/embedded-linux-labs/build/sdrootfs/lib/ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+-rwxr-xr-x 1 root   root     5404 Dec  6 19:36 /home/user/embedded-linux-labs/build/sdrootfs/usr/bin/zlib-demo-dyn
+-rwxr-xr-x 1 root   root    82964 Dec  6 19:36 /home/user/embedded-linux-labs/build/sdrootfs/usr/bin/zlib-demo-static
+-rwxr-xr-x 1 user user 825884 Dec  6 13:04 /home/user/embedded-linux-labs/build/sdrootfs/usr/lib/libc.so
+
+/home/user/embedded-linux-labs/build/sdrootfs/opt/vendor/lib/:
+total 88
+lrwxrwxrwx 1 root root    13 Dec  6 19:36 libz.so.1 -> libz.so.1.3.1
+-rwxr-xr-x 1 root root 88396 Dec  6 19:36 libz.so.1.3.1
+
+--- ld.so.conf presence in rootfs (glibc mechanism, expected absent) ---
+ls: cannot access '/home/user/embedded-linux-labs/build/sdrootfs/etc/ld.so.conf': No such file or directory
+no /etc/ld.so.conf (glibc-only mechanism, not used by musl)
+no ldconfig in rootfs
+
+--- rootfs total size before squashfs ---
+2.4M	/home/user/embedded-linux-labs/build/sdrootfs
+100K	/home/user/embedded-linux-labs/build/sdrootfs/opt
+916K	/home/user/embedded-linux-labs/build/sdrootfs/usr
+4.0K	/home/user/embedded-linux-labs/build/sdrootfs/lib

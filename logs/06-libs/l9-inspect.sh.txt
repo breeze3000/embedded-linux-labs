@@ -1,0 +1,10 @@
+BASE=/home/user/embedded-linux-labs
+cd "$BASE/build/zlib-1.3.1"
+echo "=== configure option parsing ==="
+grep -n -E "shared|SHAREDLIB|--prefix|case \"\$1\"" configure | head -40
+echo
+echo "=== Makefile shared rules ==="
+grep -n -E "^SHARED|libz\.so|all:|install:" Makefile | head -40
+echo
+echo "=== zlib CMake available? ==="
+ls -1 CMakeLists.txt 2>/dev/null

@@ -1,0 +1,39 @@
+=== hello.c source ===
+#include <stdlib.h>
+#include <stdio.h>
+ 
+int main (void)
+{
+	printf( "Hello world!\n" );
+	return EXIT_SUCCESS;
+}
+
+=== compile ===
+CC_RC=0
+-rwxr-xr-x 1 user user 7200 Dec  6 13:28 hello
+
+=== file ===
+hello: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-musl-armhf.so.1, not stripped
+
+=== readelf ===
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Type:                              EXEC (Executable file)
+  Machine:                           ARM
+
+=== interpreter ===
+      [Requesting program interpreter: /lib/ld-musl-armhf.so.1]
+  LOAD           0x000000 0x00010000 0x00010000 0x00564 0x00564 R E 0x1000
+
+=== run WITHOUT -L (expected loader error) ===
+arm-binfmt-P: Could not open '/lib/ld-musl-armhf.so.1': No such file or directory
+DIRECT_RC=255
+
+=== run WITH qemu-arm -L /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot ===
+Hello world!
+QEMU_RC=0
+
+=== static variant (bonus) ===
+hello.static: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, with debug_info, not stripped
+Hello world!
+STATIC_RC=0

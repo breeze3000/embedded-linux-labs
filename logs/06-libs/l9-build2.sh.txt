@@ -1,0 +1,32 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+export PATH=/home/user/x-tools/arm-training-linux-musleabihf/bin:$PATH
+STAGING=$BASE/build/staging-zlib
+{
+echo "=== zlib rebuild: both static + shared $(date -Is) ==="
+cd "$BASE/build/zlib-1.3.1"
+make distclean >/dev/null 2>&1 || true
+echo "--- configure (--prefix=/usr, default = static + shared) ---"
+CC=arm-linux-gcc AR=arm-linux-ar RANLIB=arm-linux-ranlib CFLAGS="-O2 -fPIC" \
+  ./configure --prefix=/usr 2>&1 | tail -20
+echo
+grep -E "^CC=|^CFLAGS=|^SHAREDLIB|^SHAREDLIBV|^SHAREDLIBM|^LDSHARED|^prefix" Makefile
+echo
+echo "--- make ---"
+make -j"$(nproc)" 2>&1 | tail -12
+echo
+echo "--- artifacts ---"
+ls -l libz.a libz.so* 2>/dev/null
+for f in libz.a libz.so.1.3.1; do [ -e "$f" ] && file "$f"; done
+echo
+echo "--- ELF details of shared lib ---"
+arm-linux-readelf -d libz.so.1.3.1 2>/dev/null | grep -E "SONAME|NEEDED" || true
+echo
+echo "--- install to staging ---"
+rm -rf "$STAGING"
+make DESTDIR="$STAGING" install 2>&1 | tail -25
+echo
+echo "--- staging content ---"
+find "$STAGING" \( -type f -o -type l \) -printf '%10s  %p -> %l\n' | sort -k2
+} 2>&1 | tee "$LOGD/04-build.log"

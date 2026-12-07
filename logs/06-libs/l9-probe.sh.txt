@@ -1,0 +1,50 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+mkdir -p "$LOGD"
+{
+echo "=== lab9 probe $(date -Is) ==="
+echo "--- logs dirs ---"
+ls -1 "$BASE/logs"
+echo
+echo "--- kernel squashfs/ext4/tmpfs support ---"
+grep -E "^CONFIG_(SQUASHFS|SQUASHFS_XZ|SQUASHFS_GZIP|EXT4_FS|TMPFS|MMC|MMC_SDHCI|DEVTMPFS)=|^# CONFIG_(SQUASHFS|EXT4_FS) is not set" "$BASE/build/linux/.config" | sort
+echo
+echo "--- squashfs-tools / zlib on host ---"
+which mksquashfs unsquashfs 2>/dev/null
+dpkg -l 2>/dev/null | grep -E "squashfs-tools|zlib1g-dev" | awk '{print $1, $2, $3}'
+echo
+echo "--- sd.img partitions ---"
+ls -l "$BASE/images/sd.img"
+fdisk -l "$BASE/images/sd.img" 2>/dev/null | tail -8
+echo
+echo "--- losetup/mount state ---"
+losetup -a 2>/dev/null | grep -i sd.img || echo "no loop device on sd.img"
+echo
+echo "--- qemu processes ---"
+pgrep -a qemu-system-arm || echo "no qemu"
+echo
+echo "--- toolchain ---"
+export PATH=$BASE/../x-tools/arm-training-linux-musleabihf/bin:$PATH
+which arm-linux-gcc
+arm-linux-gcc -v 2>&1 | tail -2
+SYSROOT=$(arm-linux-gcc -print-sysroot)
+echo "sysroot=$SYSROOT"
+ls -l "$SYSROOT/lib" 2>/dev/null | head -20
+echo
+echo "--- musl dynamic loader check ---"
+ls -l "$SYSROOT"/lib/ld-musl-armhf.so.1 2>/dev/null
+ls -l "$SYSROOT"/lib/libc.so 2>/dev/null
+echo
+echo "--- disk space ---"
+df -h /home | tail -1
+echo
+echo "--- existing work dirs ---"
+ls -1 "$BASE/build"
+echo
+echo "--- probe zlib sources reachability ---"
+for u in https://zlib.net/zlib-1.3.1.tar.gz https://www.zlib.net/fossils/zlib-1.3.1.tar.gz https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/z/zlib/ ; do
+  code=$(curl -sS -o /dev/null -w '%{http_code} %{size_download}' --max-time 20 -I "$u" 2>&1 | tail -1)
+  echo "$u -> $code"
+done
+} 2>&1 | tee "$LOGD/01-probe.log"

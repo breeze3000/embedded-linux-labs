@@ -1,0 +1,65 @@
+=== lab6 probe 2026-12-06T16:40:13+08:00 ===
+
+--- kernel NFS-root related options (.config) ---
+CONFIG_NFS_FS=y
+CONFIG_NFS_V2=y
+CONFIG_NFS_V3=y
+# CONFIG_NFS_V4 is not set
+CONFIG_ROOT_NFS=y
+CONFIG_IP_PNP=y
+CONFIG_IP_PNP_DHCP=y
+CONFIG_IP_PNP_BOOTP=y
+CONFIG_NET_9P=y
+CONFIG_TMPFS=y
+CONFIG_PROC_FS=y
+CONFIG_SYSFS=y
+
+--- nfs server state ---
+active
+alias
+active
+nfs-common 1:2.6.1-1ubuntu1.2
+nfs-kernel-server 1:2.6.1-1ubuntu1.2
+rpcbind 1.2.6-2build1
+
+--- current /etc/exports ---
+# /etc/exports: the access control list for filesystems which may be exported
+#		to NFS clients.  See exports(5).
+#
+# Example for NFSv2 and NFSv3:
+# /srv/homes       hostname1(rw,sync,no_subtree_check) hostname2(ro,sync,no_subtree_check)
+#
+# Example for NFSv4:
+# /srv/nfs4        gss/krb5i(rw,sync,fsid=0,crossmnt,no_subtree_check)
+# /srv/nfs4/homes  gss/krb5i(rw,sync,no_subtree_check)
+#
+[exportfs -v]
+
+--- nfsroot dir ---
+total 8
+drwxr-xr-x 2 user user 4096 Dec  6 10:49 .
+drwxr-xr-x 7 user user 4096 Dec  6 10:49 ..
+existing files: 0
+
+--- toolchain ---
+/home/user/x-tools/arm-training-linux-musleabihf
+16.2.0
+
+--- busybox sources reachability ---
+200 0  https://busybox.net/downloads/busybox-1.38.0.tar.bz2
+404 0  https://cdn.kernel.org/pub/linux/utils/busybox/busybox-1.38.0.tar.bz2
+404 0  https://mirrors.tuna.tsinghua.edu.cn/kernel/utils/busybox/busybox-1.38.0.tar.bz2
+404 0  https://mirrors.aliyun.com/linux-kernel/utils/busybox/busybox-1.38.0.tar.bz2
+
+--- local busybox / lab data ---
+total 28952
+drwxr-xr-x  5 user user     4096 Dec  6 16:04 .
+drwxr-xr-x  7 user user     4096 Dec  6 10:49 ..
+-rw-r--r--  1 user user  5693148 Dec  6 12:18 ctng-1.29.0.tar.gz
+drwxr-xr-x 18 user user     4096 Dec  6 12:47 ctng-src
+drwxrwxr-x 27 root   root       4096 Dec  6 16:13 linux
+drwxrwxr-x 25 user user     4096 Dec  6 15:21 u-boot
+-rw-rw-r--  1 user user 23930466 Dec  6 15:16 u-boot-v2023.01.tar.gz
+/usr/bin/busybox
+--- disk ---
+/dev/sdd       1007G   19G  938G   2% /

@@ -1,0 +1,88 @@
+=== lab9 probe 2026-12-06T19:19:39+08:00 ===
+--- logs dirs ---
+00-apt-mirror-setup.log
+00-env.log
+00-p0-install.log
+01-toolchain
+02-uboot
+03-kernel
+04-busybox-nfs
+05-devices-blockfs
+06-libs
+
+--- kernel squashfs/ext4/tmpfs support ---
+CONFIG_DEVTMPFS=y
+CONFIG_EXT4_FS=y
+CONFIG_MMC=y
+CONFIG_SQUASHFS=y
+CONFIG_TMPFS=y
+
+--- squashfs-tools / zlib on host ---
+/usr/bin/mksquashfs
+/usr/bin/unsquashfs
+ii squashfs-tools 1:4.5-3build1
+ii zlib1g-dev:amd64 1:1.2.11.dfsg-2ubuntu9.2
+
+--- sd.img partitions ---
+-rw-r--r-- 1 user user 1073741824 Dec  6 19:01 /home/user/embedded-linux-labs/images/sd.img
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x00000000
+
+Device                                          Boot  Start     End Sectors  Size Id Type
+/home/user/embedded-linux-labs/images/sd.img1 *      2048  133119  131072   64M  e W95 FAT16 (LBA)
+/home/user/embedded-linux-labs/images/sd.img2      133120  149503   16384    8M 83 Linux
+/home/user/embedded-linux-labs/images/sd.img3      149504 2097151 1947648  951M 83 Linux
+
+--- losetup/mount state ---
+no loop device on sd.img
+
+--- qemu processes ---
+no qemu
+
+--- toolchain ---
+/home/user/embedded-linux-labs/../x-tools/arm-training-linux-musleabihf/bin/arm-linux-gcc
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.2.0 (crosstool-NG UNKNOWN) 
+sysroot=/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot
+total 56372
+lrwxrwxrwx 1 user user       18 Dec  6 13:20 ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+-r--r--r-- 1 user user   210702 Dec  6 13:20 libatomic.a
+lrwxrwxrwx 1 user user       18 Dec  6 13:20 libatomic.so -> libatomic.so.1.2.0
+lrwxrwxrwx 1 user user       18 Dec  6 13:20 libatomic.so.1 -> libatomic.so.1.2.0
+-r-xr-xr-x 1 user user    90464 Dec  6 13:20 libatomic.so.1.2.0
+lrwxrwxrwx 1 user user       11 Dec  6 13:20 libatomic_asneeded.a -> libatomic.a
+-r--r--r-- 1 user user      106 Dec  6 13:20 libatomic_asneeded.so
+-r--r--r-- 1 user user      132 Dec  6 13:20 libgcc_s.so
+-r--r--r-- 1 user user  2938392 Dec  6 13:20 libgcc_s.so.1
+-r--r--r-- 1 user user      108 Dec  6 13:20 libgcc_s_asneeded.so
+-r--r--r-- 1 user user  1257998 Dec  6 13:20 libitm.a
+lrwxrwxrwx 1 user user       15 Dec  6 13:20 libitm.so -> libitm.so.1.0.0
+lrwxrwxrwx 1 user user       15 Dec  6 13:20 libitm.so.1 -> libitm.so.1.0.0
+-r-xr-xr-x 1 user user   725864 Dec  6 13:20 libitm.so.1.0.0
+-r--r--r-- 1 user user      162 Dec  6 13:20 libitm.spec
+-r--r--r-- 1 user user 26823134 Dec  6 13:20 libstdc++.a
+-r--r--r-- 1 user user      327 Dec  6 13:20 libstdc++.modules.json
+lrwxrwxrwx 1 user user       19 Dec  6 13:20 libstdc++.so -> libstdc++.so.6.0.36
+lrwxrwxrwx 1 user user       19 Dec  6 13:20 libstdc++.so.6 -> libstdc++.so.6.0.36
+
+--- musl dynamic loader check ---
+lrwxrwxrwx 1 user user 18 Dec  6 13:20 /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1 -> ../usr/lib/libc.so
+
+--- disk space ---
+/dev/sdd       1007G   19G  938G   2% /
+
+--- existing work dirs ---
+busybox-1.38.0
+busybox-1.38.0.tar.bz2
+ctng-1.29.0.tar.gz
+ctng-src
+linux
+sdrootfs
+u-boot
+u-boot-v2023.01.tar.gz
+
+--- probe zlib sources reachability ---
+https://zlib.net/zlib-1.3.1.tar.gz -> 404 0
+https://www.zlib.net/fossils/zlib-1.3.1.tar.gz -> 200 0
+https://mirrors.tuna.tsinghua.edu.cn/debian/pool/main/z/zlib/ -> 200 0

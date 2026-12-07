@@ -1,0 +1,42 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+export PATH=/home/user/x-tools/arm-training-linux-musleabihf/bin:$PATH
+STAGING=$BASE/build/staging-zlib
+{
+echo "=== zlib cross compile $(date -Is) ==="
+echo "CC: $(command -v arm-linux-gcc)"
+arm-linux-gcc -dumpmachine
+cd "$BASE/build/zlib-1.3.1"
+echo
+echo "--- configure (host=arm-linux, prefix=/usr, shared+static) ---"
+make distclean >/dev/null 2>&1 || true
+CC=arm-linux-gcc AR=arm-linux-ar RANLIB=arm-linux-ranlib CFLAGS="-O2 -fPIC" \
+  ./configure --prefix=/usr --shared --static 2>&1
+echo
+echo "--- configure result: CC/AR in Makefile ---"
+grep -E "^CC=|^AR=|^RANLIB=|^CFLAGS=|^SHAREDLIB|^prefix" Makefile
+echo
+echo "--- make -j$(nproc) ---"
+make -j"$(nproc)" 2>&1 | tail -25
+echo "make exit=$?"
+echo
+echo "--- build artifacts ---"
+ls -l libz.a libz.so* 2>/dev/null
+echo
+echo "--- file type ---"
+file libz.a libz.so.1.3.1 2>/dev/null
+echo
+echo "--- install into staging (DESTDIR) ---"
+rm -rf "$STAGING"
+make DESTDIR="$STAGING" install 2>&1 | tail -20
+echo
+echo "--- staging tree ---"
+find "$STAGING" -type f -o -type l | sort | xargs ls -ld 2>/dev/null | awk '{print $5, $9, $10, $11}'
+echo
+echo "--- pkg-config file ---"
+cat "$STAGING/usr/lib/pkgconfig/zlib.pc" 2>/dev/null
+echo
+echo "--- zlib version macros ---"
+grep -E "^#define ZLIB_VERSION|^#define ZLIB_VERNUM" zlib.h
+} 2>&1 | tee "$LOGD/04-build.log"

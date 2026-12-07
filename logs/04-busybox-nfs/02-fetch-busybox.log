@@ -1,0 +1,82 @@
+=== fetch busybox 2026-12-06T16:40:45+08:00 ===
+--- labs data package reachability (optional, for busybox .config & www) ---
+200 0 len=
+    HTTP/1.1 200 OK
+    Content-Length: 24220468
+404 0 len=
+    HTTP/1.1 404 Not Found
+
+--- download busybox 1.38.0 ---
+#=#=#                                                                         ##O#-#                                                                        ##O=#  #                                                                      #=#=-#  #                                                                                                                                                0.3%                                                                           0.6%                                                                           1.2%#                                                                          1.5%#                                                                          1.8%#                                                                          2.1%#                                                                          2.4%#                                                                          2.7%##                                                                         3.0%##                                                                         3.3%##                                                                         3.6%##                                                                         3.9%##                                                                         4.1%###                                                                        4.4%###                                                                        4.7%###                                                                        5.0%###                                                                        5.3%####                                                                       5.6%####                                                                       5.9%####                                                                       6.2%####                                                                       6.5%####                                                                       6.8%#####                                                                      7.1%#####                                                                      7.4%#####                                                                      7.7%#####                                                                      8.0%#####                                                                      8.3%######                                                                     8.6%######                                                                     8.9%######                                                                     9.2%######                                                                     9.5%#######                                                                    9.8%#######                                                                   10.1%#######                                                                   10.4%#######                                                                   10.7%#######                                                                   11.0%########                                                                  11.3%########                                                                  11.6%########                                                                  11.9%########                                                                  12.2%########                                                                  12.5%#########                                                                 12.8%#########                                                                 13.1%#########                                                                 13.3%#########                                                                 13.6%##########                                                                13.9%##########                                                                14.2%##########                                                                14.5%##########                                                                14.8%##########                                                                15.1%###########                                                               15.4%###########                                                               15.7%###########                                                               16.0%###########                                                               16.3%###########                                                               16.6%############                                                              16.9%############                                                              17.2%############                                                              17.5%############                                                              17.8%#############                                                             18.1%#############                                                             18.4%#############                                                             18.7%#############                                                             19.0%#############                                                             19.3%##############                                                            19.6%##############                                                            19.9%##############                                                            20.2%##############                                                            20.5%##############                                                            20.8%###############                                                           21.1%###############                                                           21.4%###############                                                           21.7%###############                                                           22.0%################                                                          22.3%################                                                          22.5%################                                                          22.8%################                                                          23.1%################                                                          23.4%#################                                                         23.7%#################                                                         24.0%#################                                                         24.3%#################                                                         24.6%#################                                                         24.9%##################                                                        25.2%##################                                                        25.5%##################                                                        25.8%##################                                                        26.1%###################                                                       26.4%###################                                                       26.7%###################                                                       27.0%###################                                                       27.3%###################                                                       27.6%####################                                                      27.9%####################                                                      28.2%####################                                                      28.5%####################                                                      28.8%####################                                                      29.1%#####################                                                     29.4%curl: (56) OpenSSL SSL_read: Connection reset by peer, errno 104
+
+curl rc=56
+-rw-r--r-- 1 root root 791840 Dec  6 16:42 busybox-1.38.0.tar.bz2
+--- verify archive integrity ---
+bunzip2: busybox-1.38.0.tar.bz2: file ends unexpectedly
+
+You can use the `bzip2recover' program to attempt to recover
+data from undamaged sections of corrupted files.
+
+cb40330dd93f4164b4f8b3a344de09144c93c8e892ba48f1611bcf8973b81980  busybox-1.38.0.tar.bz2
+
+bzip2: Compressed file ends unexpectedly;
+	perhaps it is corrupted?  *Possible* reason follows.
+bzip2: Inappropriate ioctl for device
+	Input file = (stdin), output file = (stdout)
+
+It is possible that the compressed file(s) have become corrupted.
+You can use the -tvv option to test integrity of such files.
+
+You can use the `bzip2recover' program to attempt to recover
+data from undamaged sections of corrupted files.
+
+tar: Unexpected EOF in archive
+tar: Unexpected EOF in archive
+tar: Error is not recoverable: exiting now
+busybox-1.38.0
+head: cannot open 'busybox-1.38.0/Makefile' for reading: No such file or directory
+grep: busybox-1.38.0/Makefile: No such file or directory
+grep: busybox-1.38.0/Makefile: No such file or directory
+grep: busybox-1.38.0/Makefile: No such file or directory
+
+=== resume download 2026-12-06T16:45:24+08:00 target=2695723 ===
+[try 1] have=791840
+curl: (28) Operation timed out after 150000 milliseconds with 1767782 out of 1903883 bytes received
+curl: (28) Operation timed out after 150000 milliseconds with 1655782 out of 1903883 bytes received
+curl: (28) Operation timed out after 150000 milliseconds with 1895782 out of 1903883 bytes received
+  curl rc=28 now=2687622
+[try 2] have=2687622
+  curl rc=0 now=2695723
+size reached: 2695723
+
+final size: 2695723
+bzip2 integrity: OK
+34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2  busybox-1.38.0.tar.bz2
+extract: OK
+version lines:
+VERSION = 1
+PATCHLEVEL = 38
+SUBLEVEL = 0
+EXTRAVERSION =
+source tree top:
+AUTHORS
+Config.in
+INSTALL
+LICENSE
+Makefile
+Makefile.custom
+Makefile.flags
+Makefile.help
+NOFORK_NOEXEC.lst
+NOFORK_NOEXEC.sh
+README
+TODO
+TODO_unicode
+applets
+applets_sh
+arch
+archival
+busybox_ldscript.README.txt
+configs
+console-tools
+configs avail: 9

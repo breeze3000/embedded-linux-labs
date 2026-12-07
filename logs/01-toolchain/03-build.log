@@ -1,0 +1,112 @@
+[INFO ]  Performing some trivial sanity checks
+[INFO ]  Build started 20261206.124726
+[INFO ]  Building environment variables
+[EXTRA]  Preparing working directories
+[EXTRA]  Installing user-supplied crosstool-NG configuration
+[EXTRA]  =================================================================
+[EXTRA]  Dumping internal crosstool-NG configuration
+[EXTRA]    Building a toolchain for:
+[EXTRA]      build  = x86_64-pc-linux-gnu
+[EXTRA]      host   = x86_64-pc-linux-gnu
+[EXTRA]      target = arm-training-linux-musleabihf
+[EXTRA]  Dumping internal crosstool-NG configuration: done in 0.02s (at 00:08)
+[INFO ]  =================================================================
+[INFO ]  Retrieving needed toolchain components' tarballs
+[INFO ]  Retrieving needed toolchain components' tarballs: done in 0.28s (at 00:09)
+[INFO ]  =================================================================
+[INFO ]  Extracting and patching toolchain components
+[INFO ]  Extracting and patching toolchain components: done in 0.32s (at 00:09)
+[INFO ]  =================================================================
+[INFO ]  Installing zlib for host
+[EXTRA]    Configuring zlib
+[EXTRA]    Building zlib
+[EXTRA]    Installing zlib
+[INFO ]  Installing zlib for host: done in 1.35s (at 00:10)
+[INFO ]  =================================================================
+[INFO ]  Installing zstd for host
+[EXTRA]    Building zstd
+[EXTRA]    Installing zstd
+[INFO ]  Installing zstd for host: done in 9.22s (at 00:19)
+[INFO ]  =================================================================
+[INFO ]  Installing GMP for host
+[EXTRA]    Configuring GMP
+[EXTRA]    Building GMP
+[EXTRA]    Installing GMP
+[INFO ]  Installing GMP for host: done in 40.42s (at 01:00)
+[INFO ]  =================================================================
+[INFO ]  Installing MPFR for host
+[EXTRA]    Configuring MPFR
+[EXTRA]    Building MPFR
+[EXTRA]    Installing MPFR
+[INFO ]  Installing MPFR for host: done in 26.55s (at 01:26)
+[INFO ]  =================================================================
+[INFO ]  Installing ISL for host
+[EXTRA]    Configuring ISL
+[EXTRA]    Building ISL
+[EXTRA]    Installing ISL
+[INFO ]  Installing ISL for host: done in 32.20s (at 01:59)
+[INFO ]  =================================================================
+[INFO ]  Installing MPC for host
+[EXTRA]    Configuring MPC
+[EXTRA]    Building MPC
+[EXTRA]    Installing MPC
+[INFO ]  Installing MPC for host: done in 15.48s (at 02:14)
+[INFO ]  =================================================================
+[INFO ]  Installing binutils for host
+[EXTRA]    Configuring binutils
+[EXTRA]    Building binutils
+[EXTRA]    Installing binutils
+[INFO ]  Installing binutils for host: done in 110.44s (at 04:05)
+[INFO ]  =================================================================
+[INFO ]  Installing kernel headers
+[EXTRA]    Installing kernel headers
+[INFO ]  Installing kernel headers: done in 13.44s (at 04:18)
+[INFO ]  =================================================================
+[INFO ]  Installing core C gcc compiler
+[EXTRA]    Configuring core C gcc compiler
+[EXTRA]    Building gcc
+[EXTRA]    Installing gcc
+[EXTRA]    Housekeeping for core gcc compiler
+[EXTRA]       '' --> lib (gcc)   lib (os)
+[INFO ]  Installing core C gcc compiler: done in 717.20s (at 16:15)
+[INFO ]  =================================================================
+[INFO ]  Installing C library
+[INFO ]    =================================================================
+[INFO ]    Building for multilib 1/1: ''
+[EXTRA]      Building C library
+[EXTRA]      Installing C library
+[INFO ]    Building for multilib 1/1: '': done in 34.24s (at 16:50)
+[INFO ]  Installing C library: done in 34.33s (at 16:50)
+[INFO ]  =================================================================
+[INFO ]  Installing final gcc compiler
+[EXTRA]    Configuring final gcc compiler
+[EXTRA]    Building final gcc compiler
+[EXTRA]    Installing final gcc compiler
+[EXTRA]    Housekeeping for final gcc compiler
+[EXTRA]       '' --> lib (gcc)   lib (os)
+[INFO ]  Installing final gcc compiler: done in 977.22s (at 33:07)
+[INFO ]  =================================================================
+[INFO ]  Checking dynamic linker symlinks
+[EXTRA]    Checking dynamic linker for multilib ''
+[INFO ]  Checking dynamic linker symlinks: done in 0.23s (at 33:07)
+[INFO ]  =================================================================
+[INFO ]  Installing binutils for target
+[EXTRA]    Configuring binutils for target
+[EXTRA]    Building binutils' libraries (bfd opcodes libiberty) for target
+[EXTRA]    Installing binutils' libraries (bfd opcodes libiberty) for target
+[INFO ]  Installing binutils for target: done in 89.89s (at 34:37)
+[INFO ]  =================================================================
+[INFO ]  Finalizing the toolchain's directory
+[INFO ]    Stripping all toolchain executables
+[EXTRA]    Installing the populate helper
+[EXTRA]    Installing a cross-ldd helper
+[EXTRA]    Installing a cmake toolchain file
+[EXTRA]    Creating toolchain aliases
+[EXTRA]    Removing installed documentation
+[EXTRA]    Collect license information from: /home/user/embedded-linux-labs/build/ctng-src/.build/arm-training-linux-musleabihf/src
+[EXTRA]    Put the license information to: /home/user/x-tools/arm-training-linux-musleabihf/share/licenses
+[INFO ]  Finalizing the toolchain's directory: done in 9.29s (at 34:46)
+[INFO ]  Build completed at 20261206.132211
+[INFO ]  (elapsed: 34:45.52)
+[INFO ]  Finishing installation (may take a few seconds)...
+BUILD_RC=0

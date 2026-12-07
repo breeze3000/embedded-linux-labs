@@ -1,0 +1,129 @@
+=== lab8 inheritance check 2026-12-06T19:20:13+08:00 ===
+--- logs/05-devices-blockfs ---
+total 336
+-rw-r--r-- 1 user user  1784 Dec  6 19:12 00-INDEX.md
+-rw-r--r-- 1 user user  2060 Dec  6 17:05 01-precheck.log
+-rw-r--r-- 1 user user 42810 Dec  6 17:11 01-run.out
+-rw-r--r-- 1 user user 42713 Dec  6 17:11 02-lab7-device-exploration.log
+-rw-r--r-- 1 user user 22715 Dec  6 17:15 03-lab7-device-tree-detail.log
+-rw-r--r-- 1 user user 22812 Dec  6 17:15 03-run.out
+-rw-r--r-- 1 user user   834 Dec  6 17:21 04-lab8-prepare.log
+-rw-r--r-- 1 user user  2912 Dec  6 17:26 05-lab8-sdrootfs.log
+-rw-r--r-- 1 user user  2329 Dec  6 17:42 06-lab8-images.log
+-rw-r--r-- 1 user user 21703 Dec  6 17:47 07-lab8-sd-boot-session.log
+-rw-r--r-- 1 user user 21797 Dec  6 17:47 07-run.out
+-rw-r--r-- 1 user user 17654 Dec  6 18:58 08-lab8-sd-reboot-persistence.log
+-rw-r--r-- 1 user user 17754 Dec  6 18:58 08-run.out
+-rw-r--r-- 1 user user 30561 Dec  6 19:01 09-lab8-data-persistence.log
+-rw-r--r-- 1 user user 30656 Dec  6 19:01 09-run.out
+-rwxr-xr-x 1 user user  9330 Dec  6 19:07 10-lab7-summary.md
+-rwxr-xr-x 1 user user  7297 Dec  6 19:10 11-lab8-summary.md
+-rwxr-xr-x 1 user user  4152 Dec  6 19:12 12-nfs-vs-block-root.md
+
+--- sdrootfs tree (top 2 levels) ---
+total 76
+drwxr-xr-x 17 user user 4096 Dec  6 17:26 .
+drwxr-xr-x  7 user user 4096 Dec  6 17:26 ..
+-rw-------  1 user user 5924 Dec  6 17:15 .ash_history
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 bin
+drwxr-xr-x  2 user user 4096 Dec  6 17:26 data
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 dev
+drwxr-xr-x  3 user user 4096 Dec  6 16:56 etc
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 lib
+lrwxrwxrwx  1 user user   11 Dec  6 16:56 linuxrc -> bin/busybox
+drwxr-xr-x  2 user user 4096 Dec  6 17:26 mnt
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 proc
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 root
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 run
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 sbin
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 sys
+drwxrwxrwt  2 user user 4096 Dec  6 16:56 tmp
+drwxr-xr-x  4 user user 4096 Dec  6 16:56 usr
+drwxr-xr-x  5 user user 4096 Dec  6 16:56 var
+drwxr-xr-x  2 user user 4096 Dec  6 16:56 www
+
+/home/user/embedded-linux-labs/build/sdrootfs
+/home/user/embedded-linux-labs/build/sdrootfs/etc
+/home/user/embedded-linux-labs/build/sdrootfs/etc/group
+/home/user/embedded-linux-labs/build/sdrootfs/etc/fstab
+/home/user/embedded-linux-labs/build/sdrootfs/etc/inittab
+/home/user/embedded-linux-labs/build/sdrootfs/etc/profile
+/home/user/embedded-linux-labs/build/sdrootfs/etc/passwd
+/home/user/embedded-linux-labs/build/sdrootfs/etc/init.d
+/home/user/embedded-linux-labs/build/sdrootfs/etc/hostname
+/home/user/embedded-linux-labs/build/sdrootfs/.ash_history
+/home/user/embedded-linux-labs/build/sdrootfs/mnt
+/home/user/embedded-linux-labs/build/sdrootfs/var
+/home/user/embedded-linux-labs/build/sdrootfs/var/run
+/home/user/embedded-linux-labs/build/sdrootfs/var/log
+/home/user/embedded-linux-labs/build/sdrootfs/var/www
+/home/user/embedded-linux-labs/build/sdrootfs/linuxrc
+/home/user/embedded-linux-labs/build/sdrootfs/sbin
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/ipneigh
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/loadkmap
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/getty
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/hdparm
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/lsmod
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/freeramdisk
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/klogd
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/blkid
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/ifdown
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/udhcpc
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/hwclock
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/adjtimex
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/halt
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/sulogin
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/makedevs
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/modprobe
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/ifup
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/raidautorun
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/swapoff
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/ifconfig
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/route
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/acpid
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/devmem
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/init
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/sysctl
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/logread
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/setconsole
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/fsck.minix
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/uevent
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/insmod
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/fsck
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/ipaddr
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/vconfig
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/fstrim
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/watchdog
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/tunctl
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/mkswap
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/poweroff
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/iprule
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/pivot_root
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/mkfs.vfat
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/mke2fs
+/home/user/embedded-linux-labs/build/sdrootfs/sbin/syslogd
+
+--- squashfs image candidates ---
+-rw-r--r-- 1 root   root       745472 Dec  6 17:42 /home/user/embedded-linux-labs/images/rootfs.squashfs
+-rw-r--r-- 1 user user 1073741824 Dec  6 19:01 /home/user/embedded-linux-labs/images/sd.img
+
+--- p2 blob type (offset 133120*512) ---
+00000000: 6873 7173 b801 0000 f02d 156b 0000 0200  hsqs.....-.k....
+00000010: 0100 0000 0100 1100 c000 0100 0400 0000  ................
+
+--- existing nfsroot lib state ---
+total 0
+
+--- uboot env bootcmd record (if any) ---
+total 395164
+-rw-r--r-- 1 root   root    136154460 Dec  6 16:03 linux-6.1.193.tar.xz
+-rwxr-xr-x 1 user user        227 Dec  6 15:31 qemu-myifup
+-rw-r--r-- 1 root   root       745472 Dec  6 17:42 rootfs.squashfs
+-rw-r--r-- 1 user user 1073741824 Dec  6 19:01 sd.img
+-rw-r--r-- 1 root   root       262315 Dec  6 16:04 sha256sums.asc
+-rwxr-xr-x 1 user user    4583908 Dec  6 15:22 u-boot-vexpress-v2023.01
+-rw-r--r-- 1 user user      14081 Dec  6 16:13 vexpress-v2p-ca9-6.1.193.dtb
+-rwxr-xr-x 1 user user  159474044 Dec  6 16:13 vmlinux-6.1.193
+-rwxr-xr-x 1 user user        214 Dec  6 15:31 wsl-net-down.sh
+-rwxr-xr-x 1 user user        694 Dec  6 15:31 wsl-net-up.sh
+-rwxr-xr-x 1 user user    5525688 Dec  6 16:13 zImage-6.1.193-vexpress

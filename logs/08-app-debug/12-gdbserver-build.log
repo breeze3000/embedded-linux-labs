@@ -1,0 +1,44 @@
+=== gdbserver cross-compile 2026-12-06T22:59:35+08:00 ===
+--- configure ---
+configure rc=0
+checking where to find the target nm... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target objcopy... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target objdump... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target otool... pre-installed
+checking where to find the target ranlib... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target readelf... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target strip... pre-installed in /home/user/x-tools/arm-training-linux-musleabihf/lib/gcc/arm-training-linux-musleabihf/16.2.0/../../../../arm-training-linux-musleabihf/bin
+checking where to find the target windres... pre-installed
+checking where to find the target windmc... pre-installed
+checking whether to enable maintainer-specific portions of Makefiles... no
+configure: creating ./config.status
+config.status: creating Makefile
+--- make all-gdbserver -j12 ---
+make rc=0
+  CXX    tracepoint.o
+In function 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<pid_pgid_entry*, vector<pid_pgid_entry> >; _Compare = less<void>]',
+    inlined from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<pid_pgid_entry*, vector<pid_pgid_entry> >]' at /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:4817:18,
+    inlined from 'std::string linux_xfer_osdata_processgroups()' at ../../gdb-14.2/gdbserver/../gdb/nat/linux-osdata.c:465:17:
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:1913:32: note: parameter passing for argument of type '__gnu_cxx::__normal_iterator<pid_pgid_entry*, std::vector<pid_pgid_entry> >' changed in GCC 7.1
+ 1913 |           std::__introsort_loop(__first, __last,
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+ 1914 |                                 std::__lg(__last - __first) * 2,
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1915 |                                 __comp);
+      |                                 ~~~~~~~
+In function 'constexpr void std::__final_insertion_sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<pid_pgid_entry*, vector<pid_pgid_entry> >; _Compare = less<void>]',
+    inlined from 'constexpr void std::__sort(_RandomAccessIterator, _RandomAccessIterator, _Compare) [with _RandomAccessIterator = __gnu_cxx::__normal_iterator<pid_pgid_entry*, vector<pid_pgid_entry> >; _Compare = less<void>]' at /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:1916:31,
+    inlined from 'constexpr void std::sort(_RAIter, _RAIter) [with _RAIter = __gnu_cxx::__normal_iterator<pid_pgid_entry*, vector<pid_pgid_entry> >]' at /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:4817:18,
+    inlined from 'std::string linux_xfer_osdata_processgroups()' at ../../gdb-14.2/gdbserver/../gdb/nat/linux-osdata.c:465:17:
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:1821:32: note: parameter passing for argument of type '__gnu_cxx::__normal_iterator<pid_pgid_entry*, std::vector<pid_pgid_entry> >' changed in GCC 7.1
+ 1821 |           std::__insertion_sort(__first, __first + __threshold, __comp);
+      |           ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/include/c++/16.2.0/bits/stl_algo.h:1826:30: note: parameter passing for argument of type '__gnu_cxx::__normal_iterator<pid_pgid_entry*, std::vector<pid_pgid_entry> >' changed in GCC 7.1
+ 1826 |         std::__insertion_sort(__first, __last, __comp);
+      |         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+  CXX    version.o
+  CXXLD  gdbreplay
+  CXXLD  gdbserver
+make[1]: Leaving directory '/home/user/embedded-linux-labs/build/gdb-arm/gdbserver'
+--- locate gdbserver ---
+-rwxr-xr-x 1 root root 6611588 Dec  6 23:01 /home/user/embedded-linux-labs/build/gdb-arm/gdbserver/gdbserver

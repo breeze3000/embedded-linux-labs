@@ -1,0 +1,50 @@
+set -u
+BASE=/home/user/embedded-linux-labs
+LOGD=$BASE/logs/06-libs
+IMG=$BASE/images/sd.img
+R=$BASE/build/sdrootfs
+TGT=$BASE/build/target-lab9
+{
+echo "=== lab9: add musl ldd wrapper + rebuild p2 $(date -Is) ==="
+echo "--- busybox ldd applet check (host-side, on the static busybox binary) ---"
+HOME_BB=$BASE/nfsroot/bin/busybox
+if [ -x "$HOME_BB" ]; then
+  qemu-arm "$HOME_BB" --list 2>/dev/null | tr ',' '\n' | grep -x "ldd" && echo "ldd applet: present" || echo "ldd applet: ABSENT in busybox build"
+fi
+echo
+echo "--- writable copy of busybox to confirm applet list ---"
+cp "$BASE/build/sdrootfs/bin/busybox" /tmp/bb9 2>/dev/null && chmod +x /tmp/bb9
+qemu-arm /tmp/bb9 --list 2>/dev/null | grep -x "ldd" || echo "=> busybox has no ldd applet; providing standalone wrapper"
+echo
+echo "--- write /usr/bin/ldd (musl style: delegate to ld-musl --list) ---"
+cat > "$R/usr/bin/ldd" <<'EOS'
+#!/bin/sh
+# ldd for musl libc: the dynamic loader implements --list
+exec /lib/ld-musl-armhf.so.1 --list "$@"
+EOS
+chmod 755 "$R/usr/bin/ldd"
+cp -a "$R/usr/bin/ldd" "$TGT/usr/bin/ldd"
+cat "$R/usr/bin/ldd"
+echo
+echo "--- rebuild squashfs ---"
+rm -f "$BASE/images/rootfs.squashfs"
+mksquashfs "$R" "$BASE/images/rootfs.squashfs" -comp gzip -noappend -all-root 2>&1 | grep -E "Number of files|^Filesystem size|^Pseudo|Number of symlinks|Number of directories"
+ls -l "$BASE/images/rootfs.squashfs"
+unsquashfs -l "$BASE/images/rootfs.squashfs" 2>/dev/null | grep -E "usr/bin/ldd|zlib-demo|libz.so|ld-musl-armhf.path"
+echo
+echo "--- rewrite p2 ---"
+pgrep -a qemu-system-arm || echo "no qemu running"
+LOOP=$(losetup -f --show --partscan "$IMG"); echo "loop=$LOOP"; sleep 1
+SZ=$(stat -c %s "$BASE/images/rootfs.squashfs")
+dd if="$BASE/images/rootfs.squashfs" of="${LOOP}p2" bs=1M conv=notrunc 2>&1 | tail -2
+sync
+echo "p2 head: "; dd if="$IMG" bs=512 skip=133120 count=1 2>/dev/null | hexdump -C | head -2
+echo -n "verify sha256: "; dd if="${LOOP}p2" bs=1 count="$SZ" 2>/dev/null | sha256sum | cut -d' ' -f1
+echo -n "source sha256: "; sha256sum "$BASE/images/rootfs.squashfs" | cut -d' ' -f1
+blkid "${LOOP}p2"
+losetup -d "$LOOP"; echo "loop detached"
+echo
+echo "--- staging vs target space record ---"
+echo "[STAGING] $BASE/build/staging-zlib:"; find "$BASE/build/staging-zlib" \( -type f -o -type l \) -printf '%10s  %p\n' | sort -k2
+echo "[TARGET ] $BASE/build/target-lab9:"; find "$BASE/build/target-lab9" \( -type f -o -type l \) -printf '%10s  %p\n' | sort -k2
+} 2>&1 | tee "$LOGD/09-ldd-and-image.log"

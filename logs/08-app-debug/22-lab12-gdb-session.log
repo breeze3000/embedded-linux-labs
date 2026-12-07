@@ -1,0 +1,71 @@
+
+===== STEP 1: load host-side unstripped symbols =====
+
+===== STEP 2: set sysroot to the cross toolchain sysroot =====
+
+===== STEP 3: connect to gdbserver over TCP =====
+0x76fc3cb0 in _dlstart () from /home/user/x-tools/arm-training-linux-musleabihf/arm-training-linux-musleabihf/sysroot/lib/ld-musl-armhf.so.1
+
+===== STEP 4: breakpoint at main, continue =====
+Breakpoint 1 at 0x10f34: file /home/user/embedded-linux-labs/build/lab11/app.c, line 217.
+
+Breakpoint 1, main (argc=2, argv=0x7efffe74) at /home/user/embedded-linux-labs/build/lab11/app.c:217
+217		if (argc > 1 && strcmp(argv[1], "--demo") == 0)
+argc = 2
+argv = 0x7efffe74
+$1 = 2
+$2 = 0x7effff62 "/data/lab11/app-dbg"
+$3 = 0x7effff76 "--demo"
+
+===== STEP 5: breakpoint at move_player, continue =====
+Breakpoint 2 at 0x10960: file /home/user/embedded-linux-labs/build/lab11/app.c, line 102.
+
+Breakpoint 2, move_player (g=0x7efffe04, dir=82) at /home/user/embedded-linux-labs/build/lab11/app.c:102
+102		int nx = g->px, ny = g->py;
+g = 0x7efffe04
+dir = 82
+nx = 6
+ny = 69796
+hit = 69152
+$4 = {
+  px = 4,
+  py = 2,
+  tx = 6,
+  ty = 3,
+  score = 0,
+  steps = 0,
+  quit = 0
+}
+
+===== STEP 6: single stepping inside move_player =====
+103		int hit = 0;
+105		switch (dir) {
+nx = 4
+ny = 2
+hit = 0
+$5 = 4
+$6 = 2
+$7 = 0
+
+===== STEP 7: backtrace =====
+#0  move_player (g=0x7efffe04, dir=82) at /home/user/embedded-linux-labs/build/lab11/app.c:105
+#1  0x00010e54 in run_demo () at /home/user/embedded-linux-labs/build/lab11/app.c:205
+#2  0x00010f6c in main (argc=2, argv=0x7efffe74) at /home/user/embedded-linux-labs/build/lab11/app.c:218
+#0  move_player (g=0x7efffe04, dir=82) at /home/user/embedded-linux-labs/build/lab11/app.c:105
+#1  0x00010e54 in run_demo () at /home/user/embedded-linux-labs/build/lab11/app.c:205
+#2  0x00010f6c in main (argc=2, argv=0x7efffe74) at /home/user/embedded-linux-labs/build/lab11/app.c:218
+
+===== STEP 8: run to the next move_player hit, inspect score =====
+
+Breakpoint 2, move_player (g=0x7efffe04, dir=82) at /home/user/embedded-linux-labs/build/lab11/app.c:102
+102		int nx = g->px, ny = g->py;
+nx = 82
+ny = 69840
+hit = 69304
+$8 = 0
+$9 = 1
+
+===== STEP 9: remove breakpoints and run to completion =====
+[Inferior 1 (process 86) exited normally]
+
+===== DEBUG SESSION END =====
