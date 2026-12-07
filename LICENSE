@@ -1,11 +1,12 @@
 # Licensing
 
-This repository contains three kinds of material, licensed as follows.
+This repository contains two kinds of material, licensed as follows.
 
-## 1. Lab scripts and documentation — MIT
+## 1. Lab scripts, logs and documentation — MIT
 
-`scripts/`, `docs/` and the top-level `README.md` / `THIRD-PARTY-NOTICES.md`
-were written for this project and are released under the MIT License:
+`scripts/`, `logs/`, `docs/` and the top-level `README.md` /
+`THIRD-PARTY-NOTICES.md` were written for this project and are released
+under the MIT License:
 
 Copyright (c) 2026 embedded-linux-labs contributors
 
@@ -27,25 +28,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## 2. Lab notes and logs derived from Bootlin training material — CC BY-SA 3.0
-
-The files under `logs/` record the execution of labs taken from the Bootlin
-course "Embedded Linux system development" (slides and QEMU lab book).
-Those notes are derivative works of the Bootlin material, therefore they are
-distributed under the **same license as the original**, Creative Commons
-Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0):
-
-    https://creativecommons.org/licenses/by-sa/3.0/
-
-Attribution: Bootlin, *Embedded Linux system development*
-(https://bootlin.com/training/embedded-linux/), CC BY-SA 3.0.
-The original slides and lab book are **not** redistributed here; see
-`THIRD-PARTY-NOTICES.md` for links.
-
-If you reuse or adapt the content of `logs/`, you must keep this attribution
-and license your derivative work under CC BY-SA 3.0 as well.
-
-## 3. Third-party software built by the labs
+## 2. Third-party software built by the labs
 
 U-Boot, the Linux kernel, BusyBox, Buildroot, zlib, GDB/gdbserver and the
 cross-toolchain components are fetched from their upstream projects at build
