@@ -1,4 +1,4 @@
-F=/home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/l9-demo.sh
+F=/home/user/workspace/temp/l9-demo.sh
 bash -n "$F" 2>&1 | head -5
 echo "--- lines 40..60 raw ---"
 awk 'NR>=40 && NR<=60 {printf "%3d|%s\n", NR, $0}' "$F"

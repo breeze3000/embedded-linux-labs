@@ -14745,7 +14745,7 @@ table='/home/user/embedded-linux-labs/build/buildroot-2023.02.11/output/build/bu
 mke2fs 1.46.5 (30-Dec-2021)
 Creating regular file /home/user/embedded-linux-labs/build/buildroot-2023.02.11/output/images/rootfs.ext2
 Creating filesystem with 122880 1k blocks and 30720 inodes
-Filesystem UUID: a477851c-b15b-4e7b-9f8c-125e299f1f00
+Filesystem UUID: 00000000-0000-4000-8000-000000000003
 Superblock backups stored on blocks: 
 	8193, 24577, 40961, 57345, 73729
 

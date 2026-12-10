@@ -16,7 +16,7 @@ umount /mnt/lab9data
 losetup -d "$LOOP"; echo "loop detached"
 echo
 echo "--- archive helper scripts into log dir ---"
-for f in /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/l9-*.sh; do
+for f in /home/user/workspace/temp/l9-*.sh; do
   [ -f "$f" ] && cp "$f" "$LOGD/$(basename "$f" .sh).sh.txt" && echo "archived $(basename "$f")"
 done
 cp "$BASE/build/lab9-app/zlib-demo.c" "$LOGD/zlib-demo.c"

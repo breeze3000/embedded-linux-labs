@@ -6,7 +6,7 @@
 --- identity details ---
 PID=435
   exe : /usr/bin/qemu-system-arm
-  cwd : /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp
+  cwd : /home/user/workspace/temp
   cmd : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
   start: Sun Dec  6 15:26:22 2026
   parent: /init
@@ -14,7 +14,7 @@ PID=435
   open tun  : 0 fd(s)
 PID=447
   exe : /usr/bin/qemu-system-arm
-  cwd : /home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp
+  cwd : /home/user/workspace/temp
   cmd : qemu-system-arm -M vexpress-a9 -m 128M -nographic -kernel /home/user/embedded-linux-labs/build/u-boot/u-boot -drive file=/home/user/embedded-linux-labs/images/sd.img,format=raw,if=sd 
   start: Sun Dec  6 15:26:33 2026
   parent: /init
@@ -77,7 +77,7 @@ tap0             DOWN           fe80::ac71:47ff:fefa:f6a0/64
 4: tap0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 master br0 state disabled priority 32 cost 2 
 [tuntap list]
 4: tap0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel master br0 state DOWN mode DEFAULT group default qlen 1000
-    link/ether ae:71:47:fa:f6:a0 brd ff:ff:ff:ff:ff:ff promiscuity 1 minmtu 68 maxmtu 65521 
+    link/ether 52:54:00:12:34:57 brd ff:ff:ff:ff:ff:ff promiscuity 1 minmtu 68 maxmtu 65521 
     tun type tap pi off vnet_hdr on persist on user user 
     bridge_slave state disabled priority 32 cost 2 hairpin off guard off root_block off fastleave off learning on flood on port_id 0x8001 port_no 0x1 designated_port 32769 designated_cost 0 designated_bridge 8000.2:15:f1:d7:ce:5 designated_root 8000.2:15:f1:d7:ce:5 hold_timer    0.00 message_age_timer    0.00 forward_delay_timer    0.00 topology_change_ack 0 config_pending 0 proxy_arp off proxy_arp_wifi off mcast_router 1 mcast_fast_leave off mcast_flood on mcast_to_unicast off neigh_suppress off group_fwd_mask 0 group_fwd_mask_str 0x0 vlan_tunnel off isolated off addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 
 [non-standard ifaces besides lo/eth0/br0/tap0]

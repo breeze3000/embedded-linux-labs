@@ -90,3 +90,20 @@ FAT UUID                       0    ext4 / u1 / u2 UUID           0
    文档、README 与许可文件中的来源指代表述已全部清理。
    仅出现在 Buildroot 配置项名中的词（如 `BR2_TOOLCHAIN_EXTERNAL_*`）属上游命名，
    是技术事实，不视为来源指代。
+
+## 补充脱敏（第二轮，公开前收口）
+
+首轮脱敏的声明与仓库实际产物存在偏差，复核发现以下残留，已全部修复：
+
+| 类别 | 位置 | 替换为 |
+| --- | --- | --- |
+| WSL2 主网卡 MAC | `logs/02-uboot/09-tap-probe.log` | `52:54:00:12:34:56` |
+| TAP 虚拟网卡 MAC | `logs/02-uboot/10-tap-setup.log`、`logs/02-uboot/13-network-scripts.log`、`logs/03-kernel/06-tftp-deploy.log`、`logs/03-kernel/08-qemu-cleanup.log` | `52:54:00:12:34:57` |
+| 容器主机名 | `logs/00-env.log` | `root@wsl-host` |
+| ext4 文件系统 UUID | `logs/07-buildroot/10-build.log` | `00000000-0000-4000-8000-000000000003` |
+| 平台工作目录路径 | `logs/03-kernel/06-tftp-deploy.log`、`logs/03-kernel/08-qemu-cleanup.log`、`logs/06-libs/l9-dbg.sh.txt`、`logs/06-libs/l9-demo-run.sh.txt`、`logs/06-libs/l9-wrap.sh.txt` | `/home/user/workspace/temp` |
+| 本地仓库绝对路径 | `docs/docker-reproduction-guide.md` | `/home/user/embedded-linux-labs` |
+
+复核方式：对全部跟踪文件检索本机用户名、邮箱、平台路径、主机名、网卡 MAC 与文件系统 UUID，均无命中。
+
+同时修复 `docker/Dockerfile` 的中文注释双重编码损坏。原文件注释行因编码错乱吞掉换行，导致紧随其后的 `ENV HOME / REPO / TOOLCHAIN` 整段被并入注释而失效；现已重写为正确 UTF-8，并恢复该段环境变量定义。

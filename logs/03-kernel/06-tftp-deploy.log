@@ -5,8 +5,8 @@ total 5420
 -rw-r--r-- 1 root root 5525688 Dec  6 16:14 zImage
 
 --- local tftp fetch self-test ---
-/home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/k-tftp.sh: line 15: tftp: command not found
+/home/user/workspace/temp/k-tftp.sh: line 15: tftp: command not found
 
 --- tap/bridge now ---
 br0              DOWN           192.168.0.1/24 fe80::15:f1ff:fed7:ce05/64 
-tap0             DOWN           ae:71:47:fa:f6:a0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+tap0             DOWN           52:54:00:12:34:57 <NO-CARRIER,BROADCAST,MULTICAST,UP> 

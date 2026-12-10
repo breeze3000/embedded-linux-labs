@@ -1,4 +1,4 @@
-F=/home/user/AppData/Roaming/Tencent/Marvis/User/LOCALUSERID/workspace/SESSIONID/temp/l9-demo.sh
+F=/home/user/workspace/temp/l9-demo.sh
 python3 - "$F" <<'PY'
 import sys
 p = sys.argv[1]

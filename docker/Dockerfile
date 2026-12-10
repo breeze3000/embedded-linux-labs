@@ -1,4 +1,4 @@
-# Embedded Linux 瀹為獙闀滃儚锛氫笌 logs/ 涓湡瀹炴墽琛岀幆澧冨榻愶紙Ubuntu 22.04 + QEMU 6.x + musl 浜ゅ弶閾炬瀯寤轰緷璧栵級
+# Embedded Linux 实验镜像：与 logs/ 中的真实执行环境对齐（Ubuntu 22.04 + QEMU 6.x + musl 交叉工具链依赖）
 FROM ubuntu:22.04
 
 ARG DEBIAN_FRONTEND=noninteractive
@@ -6,7 +6,7 @@ ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     TZ=Asia/Shanghai
 
-# 鍖呭垎缁勶紙璇﹁涓嬫柟璇存槑锛夛紝鍗曞眰瀹夎鍚庢竻鐞?apt 缂撳瓨
+# 依赖包按用途分组：构建基础、源码获取、镜像与文件系统工具、QEMU 与调试、网络实验
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential bc flex bison libncurses-dev libssl-dev libelf-dev \
       autoconf automake libtool-bin pkg-config gawk gettext texinfo help2man gperf \
@@ -19,7 +19,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       python3 python3-dev python3-pip \
     && rm -rf /var/lib/apt/lists/*
 
-# 涓?logs/ 涓€鑷寸殑缁濆璺緞绾﹀畾锛堣剼鏈?BASE 鑷姩鎺ㄥ锛屽伐鍏烽摼榛樿鍦?$HOME/x-tools锛?ENV HOME=/home/user \
+# 与 logs/ 一致的绝对路径约定：脚本的 BASE 自动推导，工具链默认位于 $HOME/x-tools
+ENV HOME=/home/user \
     REPO=/home/user/embedded-linux-labs \
     TOOLCHAIN=/home/user/x-tools/arm-training-linux-musleabihf \
     TFTPROOT=/srv/tftp
