@@ -8,7 +8,7 @@
 每个实验都保留三样东西：可复现的脚本、完整的执行日志、以及结论性总结。
 目标不是"跑通一次"，而是把每一层的构建细节、失败现象与修复路径都留成证据。
 
-- 许可：脚本与文档 MIT；`logs/` 的许可范围见 [LICENSE](LICENSE)。
+- 许可：根许可 MIT（[LICENSE](LICENSE)）；各部分适用范围见 [LICENSING.md](LICENSING.md)，第三方组件版本与许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 仓库只分发自建的脚本、日志与文档，不随附任何第三方教材或手册本体。
 
 ---
@@ -18,7 +18,8 @@
 ```
 .
 ├── README.md                 本文件：总览、环境、复现步骤、实验索引
-├── LICENSE                   许可条款
+├── LICENSE                   MIT 许可证全文
+├── LICENSING.md              许可适用范围说明
 ├── THIRD-PARTY-NOTICES.md    第三方组件版本与许可
 ├── .gitignore                排除 build/downloads/x-tools/nfsroot/镜像等大目录
 ├── docs/

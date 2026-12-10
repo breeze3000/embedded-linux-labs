@@ -1,14 +1,6 @@
-# Licensing
+MIT License
 
-This repository contains two kinds of material, licensed as follows.
-
-## 1. Lab scripts, logs and documentation — MIT
-
-`scripts/`, `logs/`, `docs/` and the top-level `README.md` /
-`THIRD-PARTY-NOTICES.md` were written for this project and are released
-under the MIT License:
-
-Copyright (c) 2026 embedded-linux-labs contributors
+Copyright (c) 2026 breeze3000
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -27,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-## 2. Third-party software built by the labs
-
-U-Boot, the Linux kernel, BusyBox, Buildroot, zlib, GDB/gdbserver and the
-cross-toolchain components are fetched from their upstream projects at build
-time and are **not** committed to this repository. Each keeps its own license;
-see `THIRD-PARTY-NOTICES.md`.
